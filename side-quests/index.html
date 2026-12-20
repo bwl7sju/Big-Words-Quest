@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Words Quest: Side Quests</title>
+<meta name="claude:search" content="A vocabulary trivia game with 22 themed side quests, from geology and chemistry to 80s pop culture and birds. Players study five big words per quest, then answer multiple-choice trivia while Sage the Owl, dressed as a wizard, casts a named spell for every right answer and fumbles a magic trick for every miss. Dark plum night theme with yellow and pink tiles, like a word quiz or trivia board game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#160D1F;--card:#24152F;--card2:#2F1D3D;--line:#3A2550;--ink:#FFF7FB;--soft:#E6D7EE;--quiet:#C9B6D3;--pink:#FF5C93;--yel:#FFD23F;--mint:#3DDC97;--red:#FF6B6B;--vio:#6C3BD1;--dark:#1B0F24;--qc:#FFD23F}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;padding:8px 16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+a{color:var(--yel)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.main{background:var(--pink);border-color:var(--pink);color:var(--dark);font-weight:800}
+.ghost{background:transparent}
+.sample{color:var(--quiet);font-size:13px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(22,13,31,.95);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{font-family:Outfit,sans-serif;font-size:20px}.logo small{display:block;color:var(--quiet);font-size:12px;font-weight:600;line-height:1}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{color:var(--soft);text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--card2);color:var(--ink)}
+nav a b{color:var(--yel);margin-left:6px}
+@media(max-width:700px){nav{width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none}}
+
+section.view{display:none;padding-bottom:56px}section.view.on{display:block}
+
+/* map hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,4vw,48px) 0 20px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.hero .lead{font-size:18px;color:var(--soft);max-width:540px;margin-top:14px}
+.tally{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.tally div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
+.tally b{display:block;font-family:Outfit,sans-serif;font-size:30px;color:var(--yel);line-height:1.1}
+.tally span{color:var(--quiet);font-size:13px;font-weight:600}
+
+/* Sage stage */
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 100%,#3B2257 0%,#1E1129 70%);border:2px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 18px 16px;min-height:360px}
+.stage .stars{position:absolute;inset:0;pointer-events:none}
+.stage .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFF2B8;opacity:.7}
+.stage .floor{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#2A1740,#1A0E24);border-top:2px solid #3E2660}
+.sage{position:relative;width:min(240px,62%);height:auto;overflow:visible;z-index:1;margin-top:auto}
+.bubble{position:relative;z-index:2;background:var(--ink);color:var(--dark);border-radius:18px;padding:10px 14px;font-weight:700;max-width:320px;text-align:center;font-size:15px;margin-bottom:10px}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.spellname{position:absolute;z-index:3;left:50%;top:38%;transform:translate(-50%,-50%) scale(.4);opacity:0;font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(26px,4.4vw,38px);color:var(--qc);text-align:center;white-space:nowrap;text-shadow:0 3px 0 #0B0610;pointer-events:none}
+.spellname.go{animation:pop 1.9s ease-out forwards}
+.spellname.oops{color:#B8A9C2}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
+.fx{position:absolute;inset:0;pointer-events:none;z-index:2}
+.spark{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:burst 1s ease-out forwards}
+@keyframes burst{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(180deg);opacity:0}}
+.puff{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#8A7F93;animation:puff 1.3s ease-out forwards}
+@keyframes puff{0%{transform:translate(0,0) scale(.3);opacity:.9}100%{transform:translate(var(--dx),-80px) scale(2.2);opacity:0}}
+.feather{position:absolute;width:10px;height:22px;margin-left:-5px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:#D9B48C;animation:fall 1.8s ease-in forwards}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),160px) rotate(220deg);opacity:0}}
+
+/* Sage parts */
+.sage .hat,.sage .wand,.sage .body,.sage .eyes,.sage .frog,.sage .robe,.sage .beard,.sage .soot{transform-box:fill-box}
+.sage .hat{transform-origin:50% 100%}
+.sage .wand{transform-origin:0% 100%}
+.sage .body{transform-origin:50% 100%}
+.sage .eyes{transform-origin:50% 50%;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.sage .frog{opacity:0;transform-origin:50% 100%}
+.sage .soot{opacity:0}
+.sage .robe,.sage .beard,.sage .wand{transform-origin:50% 0%}
+.sage.suitup .robe{animation:suit .7s ease-out both}
+.sage.suitup .beard{animation:suit .7s .25s ease-out both}
+.sage.suitup .wand{animation:suitw .7s .45s ease-out both}
+@keyframes suit{0%{transform:scaleY(0);opacity:0}100%{transform:scaleY(1);opacity:1}}
+@keyframes suitw{0%{transform:rotate(-80deg);opacity:0}100%{transform:rotate(0);opacity:1}}
+.sage.cast .wand{animation:wave .9s ease-out}
+.sage.cast .body{animation:hop .9s ease-out}
+.sage.cast .hat{animation:hatup .9s ease-out}
+@keyframes wave{0%{transform:rotate(0)}30%{transform:rotate(-38deg)}60%{transform:rotate(12deg)}100%{transform:rotate(0)}}
+@keyframes hop{0%,100%{transform:translateY(0)}35%{transform:translateY(-16px)}}
+@keyframes hatup{0%,100%{transform:translateY(0)}35%{transform:translateY(-12px) rotate(-6deg)}}
+.sage.f-fizzle .wand{animation:droop 1.6s ease-in-out}
+@keyframes droop{0%{transform:rotate(0)}30%{transform:rotate(-30deg)}60%,85%{transform:rotate(55deg)}100%{transform:rotate(0)}}
+.sage.f-hat .hat{animation:flop 1.8s ease-in-out}
+@keyframes flop{0%{transform:translate(0,0) rotate(0)}30%,80%{transform:translate(-4px,34px) rotate(-22deg)}100%{transform:translate(0,0) rotate(0)}}
+.sage.f-frog .frog{animation:frog 1.8s ease-out}
+.sage.f-frog .hat{animation:hatup 1.2s ease-out}
+@keyframes frog{0%{opacity:0;transform:translate(0,10px) scale(.4)}25%{opacity:1;transform:translate(10px,-40px) scale(1)}55%{transform:translate(70px,10px)}75%{opacity:1;transform:translate(110px,-14px)}100%{opacity:0;transform:translate(150px,30px)}}
+.sage.f-sneeze .body{animation:shake .9s ease-in-out}
+@keyframes shake{0%,100%{transform:translateX(0)}15%{transform:translateX(-8px) rotate(-3deg)}30%{transform:translateX(8px) rotate(3deg)}45%{transform:translateX(-6px)}60%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.sage.f-soot .soot{animation:soot 2s ease-out}
+.sage.f-soot .body{animation:dizzy 1.4s ease-in-out}
+@keyframes soot{0%{opacity:0}15%,75%{opacity:.92}100%{opacity:0}}
+@keyframes dizzy{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+
+/* quest grid */
+.grp{margin-top:34px}
+.grp h2{font-size:28px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.qc{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 16px 14px;position:relative;overflow:hidden}
+.qc::before{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:var(--c);opacity:.9}
+.qc h3{font-size:21px;margin:0 0 4px;position:relative;padding-right:52px}
+.qc p{color:var(--quiet);font-size:14px}
+.qc .ini{position:absolute;right:10px;top:8px;font-family:Outfit,sans-serif;font-weight:800;font-size:20px;color:var(--dark);width:40px;text-align:center}
+.pips{display:flex;gap:5px;margin-top:10px}
+.pips i{width:16px;height:16px;border-radius:50%;border:2px solid #6B5180}
+.pips i.on{background:var(--c);border-color:var(--c)}
+.qc.done{border-color:var(--c)}
+
+/* quest view */
+.qhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:26px 0 18px}
+.qhead h1{font-size:clamp(32px,5vw,48px)}
+.qhead .kicker{color:var(--qc);font-weight:800;margin-bottom:6px}
+.play{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}.play .stage{min-height:260px;padding-top:12px}.play .sage{width:min(170px,48%)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,28px)}
+.panel h2{font-size:28px}
+.vocab{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:10px}
+.vocab li{background:var(--card2);border-radius:16px;padding:12px 14px}
+.vocab b{font-family:Outfit,sans-serif;font-size:22px;color:var(--qc);display:block;line-height:1.2}
+.vocab span{color:var(--soft)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:var(--quiet);font-weight:700;font-size:14px}
+.dots{display:flex;gap:6px}.dots i{width:14px;height:14px;border-radius:50%;border:2px solid #6B5180}
+.dots i.ok{background:var(--mint);border-color:var(--mint)}.dots i.no{background:var(--red);border-color:var(--red)}.dots i.now{background:var(--yel);border-color:var(--yel)}
+.word{display:inline-block;margin-top:16px;font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(28px,5vw,40px);background:var(--qc);color:var(--dark);border-radius:16px;padding:4px 16px;line-height:1.2}
+.def{color:var(--soft);margin-top:8px}
+.ques{font-family:Outfit,sans-serif;font-weight:600;font-size:clamp(20px,3vw,25px);line-height:1.25;margin:18px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opts button{text-align:left;min-height:60px;font-size:16px;display:flex;gap:10px;align-items:center}
+.opts button em{font-style:normal;flex:none;width:28px;height:28px;border-radius:8px;background:var(--card2);display:grid;place-items:center;font-size:14px;color:var(--yel)}
+.opts button.right{background:var(--mint);border-color:var(--mint);color:#0E2A1D}.opts button.right em{background:#0E2A1D;color:var(--mint)}
+.opts button.wrong{background:var(--red);border-color:var(--red);color:#2A0A0A}.opts button.wrong em{background:#2A0A0A;color:var(--red)}
+.opts button:disabled{cursor:default}
+.opts button:disabled:not(.right):not(.wrong){opacity:.55}
+.fb{margin-top:16px;background:var(--card2);border-radius:18px;padding:14px 16px;display:none}
+.fb.show{display:block}
+.fb h3{font-size:22px}.fb h3.ok{color:var(--mint)}.fb h3.no{color:var(--red)}
+.fb p{color:var(--soft);margin-top:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.row button,.row a{flex:1 1 180px}
+.row a{display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:44px;border-radius:14px;border:2px solid var(--line);color:var(--ink);font-weight:700;padding:8px 16px}
+.big{font-family:Outfit,sans-serif;font-size:clamp(48px,9vw,72px);color:var(--qc);line-height:1}
+.res{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.res li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--card2);border-radius:14px;padding:10px 14px;flex-wrap:wrap}
+.res b{font-family:Outfit,sans-serif;font-size:19px}
+.tag{font-size:13px;font-weight:800;padding:3px 10px;border-radius:8px}
+.tag.ok{background:var(--mint);color:#0E2A1D}.tag.no{background:var(--red);color:#2A0A0A}
+
+/* lists */
+.lists{columns:3 320px;column-gap:14px;margin-top:20px}
+.lists article{break-inside:avoid;background:var(--card);border:2px solid var(--line);border-top:8px solid var(--c);border-radius:20px;padding:16px;margin-bottom:14px}
+.lists h3{font-size:22px;margin-bottom:8px}
+.lists dl{margin:0}.lists dt{font-weight:800;color:var(--ink);margin-top:8px}.lists dd{margin:0;color:var(--quiet);font-size:15px}
+.lists dt small{font-weight:700;color:var(--c);font-size:13px;margin-left:6px}
+.lists .locked{color:#7E6A8C}
+.pagehead{padding:28px 0 4px}
+.pagehead h1{font-size:clamp(32px,5vw,48px)}
+.pagehead p{color:var(--soft);margin-top:10px;max-width:640px}
+footer{border-top:1px solid var(--line);color:var(--quiet);font-size:14px;padding:22px 0 40px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="owl" viewBox="0 0 120 150"><path d="M18 74Q60 46 102 74L114 144Q60 152 6 144Z" fill="#6C3BD1" stroke="#0B0610" stroke-width="4"/><ellipse cx="60" cy="96" rx="38" ry="44" fill="#B98A63" stroke="#0B0610" stroke-width="4"/><ellipse cx="60" cy="110" rx="24" ry="26" fill="#F3D9B1"/><circle cx="46" cy="84" r="12" fill="#fff" stroke="#0B0610" stroke-width="3"/><circle cx="74" cy="84" r="12" fill="#fff" stroke="#0B0610" stroke-width="3"/><circle cx="47" cy="85" r="5" fill="#2A1640"/><circle cx="73" cy="85" r="5" fill="#2A1640"/><path d="M55 98h10l-5 8z" fill="#FF9F43"/><path d="M34 54L60 4l26 50z" fill="#6C3BD1" stroke="#0B0610" stroke-width="4"/><path d="M60 20l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#FFD23F"/><ellipse cx="60" cy="56" rx="36" ry="8" fill="#6C3BD1" stroke="#0B0610" stroke-width="4"/></symbol>
+</defs></svg>
+
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#map"><svg width="34" height="42" aria-hidden="true"><use href="#owl"/></svg><span><small>Big Words Quest</small><b>Side Quests</b></span></a>
+  <nav aria-label="Sections">
+   <a href="#map" data-v="map">Quest map</a><a href="#words" data-v="words">Vocabulary lists</a><a href="#spellbook" data-v="spellbook">Sage's spellbook <b id="spellCount">0</b></a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="view" id="v-map" aria-labelledby="mapH">
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <h1 id="mapH">Sage the Wizard's side quests</h1>
+    <p class="lead">22 quests, 5 big words each. Study the words, then answer the trivia. Every right answer lets Sage cast a new spell. Every miss? Sage's magic goes hilariously wrong.</p>
+    <div class="tally"><div><b id="tQuests">0</b><span>quests cleared</span></div><div><b id="tSpells">0</b><span>of 110 spells learned</span></div><div><b id="tWords">110</b><span>words to master</span></div></div>
+   </div>
+   <div class="stage" id="mapStage"></div>
+  </div>
+  <div id="groups"></div>
+ </div>
+</section>
+
+<section class="view" id="v-quest" aria-live="polite">
+ <div class="wrap">
+  <div class="qhead"><div><p class="kicker" id="qKick"></p><h1 id="qTitle"></h1></div><a href="#map" style="font-weight:700">Back to the quest map</a></div>
+  <div class="play">
+   <div class="stage" id="qStage"></div>
+   <div class="panel" id="qPanel"></div>
+  </div>
+ </div>
+</section>
+
+<section class="view" id="v-words">
+ <div class="wrap">
+  <div class="pagehead"><h1>Vocabulary lists</h1><p>All 110 words for every side quest, with their meanings. Study here, then go cast some spells.</p></div>
+  <div class="lists" id="wordLists"></div>
+ </div>
+</section>
+
+<section class="view" id="v-spellbook">
+ <div class="wrap">
+  <div class="pagehead"><h1>Sage's spellbook</h1><p>Each right answer adds a spell to the book. Spells you haven't earned yet stay hidden until you get that question right.</p></div>
+  <div class="lists" id="spellList"></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap">Big Words Quest · Side Quests. Your progress is saved in this browser only.</div></footer>
+
+<script>
+{
+// [word, meaning, question, correct answer, wrong, wrong, wrong, spell]
+const QUESTS=[
+{id:'geology',name:'Geology',grp:'Science',c:'#E0975A',blurb:'Rocks, magma and caves',w:[
+['Sedimentary','Rock formed from layers of sand, mud and shells pressed together over time.','Which U.S. landmark shows almost two billion years of rock layers stacked in its walls?','The Grand Canyon','Mount St. Helens','Devils Tower','Old Faithful','Strata Stackus!'],
+['Magma','Melted rock found deep below Earth\u2019s surface.','What is magma called once it pours out onto Earth\u2019s surface?','Lava','Basalt','Granite','Pumice','Magma Burst!'],
+['Stalactite','An icicle-shaped mineral formation that hangs from a cave ceiling.','Memory trick: stalaCtites hold tight to the\u2026','Ceiling','Ground','Riverbed','Cave entrance','Dripstone Dazzle!'],
+['Tectonic','Having to do with the giant moving plates of Earth\u2019s crust.','The Himalayas keep rising because the Indian plate is crashing into which plate?','The Eurasian plate','The Pacific plate','The African plate','The Nazca plate','Plate Shift Shazam!'],
+['Igneous','Rock formed when magma or lava cools and hardens.','Which glassy igneous rock was chipped into razor-sharp blades by ancient peoples?','Obsidian','Marble','Sandstone','Limestone','Obsidian Spark!']]},
+{id:'earth-science',name:'Earth science',grp:'Science',c:'#4FB3E8',blurb:'Sky, storms and seasons',w:[
+['Atmosphere','The layer of gases surrounding a planet.','Which gas makes up about 78% of Earth\u2019s atmosphere?','Nitrogen','Oxygen','Carbon dioxide','Helium','Sky Shield!'],
+['Meteorology','The science of weather and forecasting it.','Meteorologists know that in the Southern Hemisphere, hurricanes (cyclones) spin which way?','Clockwise','Counterclockwise','Straight up and down','They don\u2019t spin at all','Storm Swirl!'],
+['Aurora','Colorful natural light displays in the sky near the poles.','What causes the Northern Lights?','Particles from the Sun hitting the upper atmosphere','Moonlight bouncing off polar ice','City lights reflecting off clouds','Ash from volcanoes glowing','Aurora Ribbon!'],
+['Tsunami','A giant ocean wave usually caused by an undersea earthquake.','The word \u201Ctsunami\u201D comes from Japanese. What does it mean?','Harbor wave','Angry sea','Moon tide','Giant storm','Wave Whoosh!'],
+['Equinox','One of two days a year when day and night are about equal in length.','How many equinoxes happen each year?','Two','One','Four','Twelve','Daylight Balance!']]},
+{id:'chemistry',name:'Chemistry',grp:'Science',c:'#3DDC97',blurb:'Reactions and elements',w:[
+['Catalyst','A substance that speeds up a chemical reaction without being used up.','Which natural catalysts in your body help digest food?','Enzymes','Vitamins','Hormones','Calories','Reactio Rapido!'],
+['Isotope','A version of an element whose atoms have a different number of neutrons.','The isotope carbon-14 is famous for helping scientists do what?','Find the age of ancient remains','Make diamonds','Power cars','Color fireworks','Neutron Nudge!'],
+['Sublimation','When a solid turns straight into a gas without melting first.','Which substance sublimates and makes spooky stage fog?','Dry ice','Table salt','Sugar','Butter','Vapor Vanish!'],
+['Inert','Not chemically reactive; it rarely combines with other substances.','Which inert gas makes classic shop signs glow red-orange?','Neon','Oxygen','Hydrogen','Chlorine','Neon Glowsplosion!'],
+['Oxidation','A reaction where a substance combines with oxygen, like iron rusting.','The Statue of Liberty turned green when the metal of its skin oxidized. Which metal?','Copper','Iron','Silver','Aluminum','Verdigris Veil!']]},
+{id:'biology',name:'Biology',grp:'Science',c:'#7BD66A',blurb:'Cells and living things',w:[
+['Photosynthesis','How plants turn sunlight, water and carbon dioxide into food.','Photosynthesis happens in which part of a plant cell?','Chloroplasts','Mitochondria','Nucleus','Cell wall','Sunbeam Sprout!'],
+['Mitochondria','Tiny parts inside cells that turn food into energy.','Mitochondria are nicknamed the ___ of the cell.','Powerhouse','Brain','Trash can','Skin','Power-Cell Pulse!'],
+['Symbiosis','A close relationship between two different species, often helping both.','Which pair is a classic example of symbiosis?','Clownfish and sea anemone','Lion and zebra','Cat and mouse','Hawk and rabbit','Buddy Bond!'],
+['Metamorphosis','A dramatic change in body form as an animal grows up.','During metamorphosis, what does a caterpillar form before becoming a butterfly?','A chrysalis','A nest','A shell','A web','Wing Unfurl!'],
+['Chromosome','A thread-like bundle of DNA that carries genes.','How many chromosomes are in most human cells?','46','23','64','12','Double Helix Twirl!']]},
+{id:'engineering',name:'Engineering',grp:'Building and making',c:'#FF9F43',blurb:'Forces, beams and machines',w:[
+['Cantilever','A beam supported at only one end that sticks out into space.','Frank Lloyd Wright\u2019s house Fallingwater has cantilevered terraces hanging over what?','A waterfall','A canyon','A highway','A glacier','Balancio Beamus!'],
+['Torque','A twisting force that makes something rotate.','Which everyday tool is made to apply torque?','A wrench','A ruler','A funnel','A level','Twistorquo!'],
+['Fulcrum','The fixed point a lever pivots on.','On a playground seesaw, where is the fulcrum?','The pivot in the middle','The seats','The handles','The ends touching the ground','Leverage Levitas!'],
+['Prototype','A first working model built to test an idea.','In 1901 the Wright brothers tested model wing shapes with what homemade device?','A wind tunnel','A jet engine','A computer','A parachute','Blueprint Bloom!'],
+['Tensile','Related to stretching or pulling forces.','The main cables of the Golden Gate Bridge mostly resist which force?','Tension (pulling)','Compression (squeezing)','Friction (rubbing)','Magnetism','Steel Cable Snap!']]},
+{id:'architecture',name:'Architecture',grp:'Building and making',c:'#C9B6D3',blurb:'Domes, temples and towers',w:[
+['Buttress','A support built against a wall to hold it up.','Gothic cathedrals like Notre-Dame de Paris use flying buttresses to do what?','Hold up tall, thin walls','Ring the bells','Collect rainwater','Keep birds away','Flying Buttress Boost!'],
+['Facade','The front face of a building.','Which Barcelona church, under construction since 1882, has a famous Nativity Facade?','La Sagrada Fam\u00EDlia','St. Peter\u2019s Basilica','Hagia Sophia','Westminster Abbey','Grand Facade Glimmer!'],
+['Cupola','A small dome on top of a roof or tower.','Brunelleschi built Florence Cathedral\u2019s giant dome without which usual support?','A full wooden frame underneath','Bricks','Any workers','Windows','Dome-a-Lumos!'],
+['Minimalism','A style that keeps only what\u2019s essential, with no clutter.','Architect Mies van der Rohe summed up minimalism with which phrase?','\u201CLess is more\u201D','\u201CForm follows function\u201D','\u201CGo big or go home\u201D','\u201CHome sweet home\u201D','Less-Is-More-Ium!'],
+['Ziggurat','A stepped pyramid-shaped temple tower.','Ziggurats were built by people in which ancient land?','Mesopotamia (modern Iraq)','Ancient Greece','Japan','Peru','Stair-to-the-Stars!']]},
+{id:'women-artists',name:'Women artists',grp:'Art',c:'#FF5C93',blurb:'Painters who broke the rules',w:[
+['Surrealism','An art style full of strange, dreamlike images.','Which Mexican painter, often linked to Surrealism, painted 55 self-portraits?','Frida Kahlo','Georgia O\u2019Keeffe','Mary Cassatt','Yayoi Kusama','Dreamscape Dazzle!'],
+['Impressionism','A style using quick, visible brushstrokes to capture light and moments.','Which American painter showed work with the French Impressionists and often painted mothers and children?','Mary Cassatt','Frida Kahlo','Georgia O\u2019Keeffe','Artemisia Gentileschi','Brushstroke Shimmer!'],
+['Baroque','A dramatic 1600s art style with bold light, shadow and motion.','Baroque painter Artemisia Gentileschi was the first woman admitted to which school, in 1616?','Florence\u2019s Academy of the Arts of Drawing','London\u2019s Royal Academy','The Bauhaus','The Paris Louvre School','Chiaroscuro Flash!'],
+['Installation','A large artwork built to fill or transform a whole space.','Yayoi Kusama\u2019s mirrored Infinity Rooms are filled with which pattern she loves?','Polka dots','Stripes','Plaid','Zigzags','Infinity Dots!'],
+['Modernism','A movement that broke from tradition to try bold new forms.','Modernist painter Georgia O\u2019Keeffe is best known for giant close-ups of what?','Flowers','Cars','Clocks','Ships','Petal Bloom Blast!']]},
+{id:'men-artists',name:'Men artists',grp:'Art',c:'#6C9BFF',blurb:'Masters and movements',w:[
+['Cubism','An art style showing objects from many angles at once using geometric shapes.','Which Spanish artist co-founded Cubism?','Pablo Picasso','Salvador Dal\u00ED','Claude Monet','Andy Warhol','Cubic Kaboom!'],
+['Fresco','A painting made on wet plaster so the colors dry into the wall.','Michelangelo spent about four years painting frescoes on which ceiling?','The Sistine Chapel','The Louvre','The Parthenon','The Eiffel Tower','Plaster Paint Splash!'],
+['Pointillism','Painting with thousands of tiny dots of color.','Georges Seurat\u2019s \u201CA Sunday on La Grande Jatte\u201D is made of what?','Thousands of tiny dots','Torn newspaper','Spray paint','Glass tiles','Dot-Dot-Dazzle!'],
+['Silkscreen','A printing method that pushes ink through a mesh stencil.','Andy Warhol made famous silkscreen prints of which canned food?','Campbell\u2019s soup','Baked beans','Tuna','Peaches','Soup Can Sparkle!'],
+['Post-Impressionism','A movement that pushed past Impressionism with bold color and emotion.','Which Post-Impressionist painted \u201CThe Starry Night\u201D in 1889?','Vincent van Gogh','Leonardo da Vinci','Rembrandt','Jackson Pollock','Starry Swirl!']]},
+{id:'prefix',name:'Prefixes',grp:'Word parts',c:'#FFD23F',blurb:'Word starts with meaning',w:[
+['Antebellum','Before a war, especially before the U.S. Civil War. (ante- = before)','The prefix ante- in \u201Cantebellum\u201D means what?','Before','Against','After','Under','Before-Times Beam!'],
+['Circumnavigate','To sail or travel all the way around. (circum- = around)','Whose expedition was first to circumnavigate the globe, finishing in 1522?','Ferdinand Magellan\u2019s','Christopher Columbus\u2019s','Marco Polo\u2019s','Captain Cook\u2019s','Round-the-World Whirl!'],
+['Malfunction','To fail to work properly. (mal- = bad)','Which word also uses the prefix mal- meaning \u201Cbad\u201D?','Malnutrition','Mallard','Malt','Mallet','Fix-It Flash!'],
+['Omnivore','An animal that eats both plants and meat. (omni- = all)','Which of these animals is an omnivore?','Bear','Cow','Lion','Koala','Omni-Everything!'],
+['Hyperactive','Much more active than normal. (hyper- = over, above)','Which prefix means the opposite of hyper-?','Hypo-','Mega-','Ultra-','Super-','Hyper Zoom!']]},
+{id:'suffix',name:'Suffixes',grp:'Word parts',c:'#FFB23F',blurb:'Word endings with meaning',w:[
+['Arachnophobia','An intense fear of spiders. (-phobia = fear)','If -phobia means fear, what is acrophobia a fear of?','Heights','Spiders','Water','Crowds','Fear-Be-Gone!'],
+['Paleontology','The study of fossils and ancient life. (-ology = study of)','A paleontologist would most likely study what?','Dinosaur bones','Old buildings','Ocean tides','Ancient languages','Fossil Finder!'],
+['Democracy','Government by the people. (-cracy = rule)','In \u201Cdemocracy,\u201D -cracy means rule. What does demo- mean?','The people','The king','The rich','The gods','Ballot Burst!'],
+['Fungicide','A substance that kills fungi such as mold. (-cide = kill)','If -cide means kill, what does a pesticide kill?','Pests like insects','Plants','Fish','Germs on your hands','Mold-Melt Mist!'],
+['Periscope','A tube with mirrors for seeing over obstacles. (-scope = viewing tool)','What does a periscope let a submarine crew do?','See above the water\u2019s surface','Measure the ocean depth','Hear other ships','Steer the boat','Peek-a-Scope!']]},
+{id:'finance',name:'Finance',grp:'Money',c:'#3DDC97',blurb:'Saving, investing and borrowing',w:[
+['Compounding','Earning returns on your earlier returns, so money grows faster over time.','$100 earns 10% interest, compounded once a year. About how much is it worth after 2 years?','$121','$120','$110','$200','Money Multiplyus!'],
+['Dividend','A share of a company\u2019s profits paid out to its owners.','Who usually receives a company\u2019s dividends?','Its shareholders','Its customers','Its suppliers','The government','Profit Pour!'],
+['Inflation','The general rise in prices over time, so money buys less.','During extreme inflation, Zimbabwe printed a banknote worth 100 ___ dollars.','Trillion','Thousand','Million','Billion','Price-Freeze Frost!'],
+['Collateral','Something valuable pledged to guarantee a loan.','For a typical home mortgage, what serves as the collateral?','The house itself','Your car','Your paycheck','Your credit card','Secure-o-Shield!'],
+['Diversification','Spreading money across different investments to lower risk.','Which saying sums up diversification?','Don\u2019t put all your eggs in one basket','A penny saved is a penny earned','Time is money','Money doesn\u2019t grow on trees','Basket Spread!']]},
+{id:'cities',name:'Cities',grp:'Places',c:'#FF8FA3',blurb:'Famous streets and skylines',w:[
+['Metropolis','A very large, busy and important city.','Which metropolis is nicknamed \u201CThe Big Apple\u201D?','New York City','Chicago','Boston','Los Angeles','Skyline Sparkle!'],
+['Lagoon','A shallow body of water separated from the sea by sandbars or islands.','Venice, Italy is built on islands in a lagoon. How do many locals get around?','By boat on canals','By subway','By cable car','By camel','Gondola Glide!'],
+['Cosmopolitan','Full of people, cultures and ideas from all over the world.','Which cosmopolitan city sits on two continents and was once called Constantinople?','Istanbul','Athens','Cairo','Rome','Bridge-of-Continents!'],
+['Altitude','Height above sea level.','Which city is the world\u2019s highest seat of government, at about 3,600 m (11,900 ft)?','La Paz, Bolivia','Denver, USA','Kathmandu, Nepal','Mexico City, Mexico','Sky-High Hover!'],
+['Citadel','A fortress on high ground protecting a city.','Athens\u2019 Acropolis, a hilltop citadel, is crowned by which temple?','The Parthenon','The Colosseum','The Pantheon','The Taj Mahal','Citadel Shine!']]},
+{id:'countries',name:'Countries',grp:'Places',c:'#FFD23F',blurb:'Islands, borders and crowns',w:[
+['Archipelago','A group or chain of islands.','Which country is the largest archipelago nation, with over 17,000 islands?','Indonesia','Japan','Greece','Iceland','Island Hop!'],
+['Landlocked','Completely surrounded by land, with no coastline.','Which of these countries is landlocked?','Switzerland','Italy','Spain','Portugal','Mountain Moat!'],
+['Monarchy','A country ruled by a king, queen or emperor.','Which country has the world\u2019s oldest continuing hereditary monarchy, by tradition over 2,600 years old?','Japan','United Kingdom','Spain','Sweden','Crown Glow!'],
+['Peninsula','Land surrounded by water on three sides.','Which country is shaped like a boot on a peninsula?','Italy','Greece','Spain','Denmark','Boot Kick!'],
+['Equatorial','Near or on the equator, the imaginary line around Earth\u2019s middle.','Which South American country is named after the equator?','Ecuador','Colombia','Peru','Brazil','Equator Spin!']]},
+{id:'american-history',name:'American history',grp:'History',c:'#FF6B6B',blurb:'From the founding on',w:[
+['Emancipation','Being set free from slavery or control.','In which year did Abraham Lincoln issue the Emancipation Proclamation?','1863','1776','1812','1901','Freedom Flare!'],
+['Suffrage','The right to vote in elections.','Which amendment guaranteed American women the right to vote in 1920?','The 19th','The 1st','The 13th','The 21st','Ballot Blaze!'],
+['Ratify','To formally approve, making something official.','Which state was first to ratify the U.S. Constitution, earning the nickname \u201CThe First State\u201D?','Delaware','Virginia','New York','Massachusetts','We-the-People Glow!'],
+['Prohibition','A ban by law, especially the U.S. ban on alcohol from 1920 to 1933.','Secret bars that sold alcohol during Prohibition were called what?','Speakeasies','Saloons','Diners','Drive-ins','Speakeasy Shimmer!'],
+['Expedition','A long journey made for exploring or a specific purpose.','Which Shoshone woman helped guide the Lewis and Clark expedition?','Sacagawea','Pocahontas','Harriet Tubman','Molly Pitcher','Trailblazer Trek!']]},
+{id:'european-history',name:'European history',grp:'History',c:'#6C9BFF',blurb:'Knights to world wars',w:[
+['Renaissance','\u201CRebirth\u201D: Europe\u2019s burst of art and learning from about 1300 to 1600.','The Renaissance began in which country?','Italy','France','England','Germany','Rebirth Radiance!'],
+['Feudalism','A medieval system where lords gave land in exchange for loyalty and service.','Under feudalism, what did a knight usually receive in exchange for loyalty to a lord?','Land','A vote in parliament','A university degree','His own kingdom','Knightly Oath!'],
+['Reformation','The 1500s movement that split Western Christianity and created Protestant churches.','In 1517 Martin Luther started the Reformation by publishing his Ninety-five\u2026','Theses','Laws','Recipes','Songs','Ninety-Five Sparks!'],
+['Revolution','A sudden, major change, often the overthrow of a government.','The storming of which Paris fortress on 14 July 1789 kicked off the French Revolution?','The Bastille','The Louvre','Notre-Dame','Versailles','Libert\u00E9 Lightning!'],
+['Armistice','An agreement to stop fighting.','The armistice ending World War I fighting took effect on which date?','11 November 1918','4 July 1918','1 January 1919','6 June 1944','Peace Dove Flutter!']]},
+{id:'asian-history',name:'Asian history',grp:'History',c:'#FF9F43',blurb:'Empires, warriors and wonders',w:[
+['Dynasty','A line of rulers from the same family.','Which Chinese dynasty built most of the Great Wall that tourists visit today?','Ming','Qin','Han','Tang','Great Wall Guard!'],
+['Samurai','Japan\u2019s warrior class, who served lords from medieval times to the 1800s.','What is the samurai code of honor called?','Bushid\u014D','Kabuki','Origami','Ikebana','Katana Gleam!'],
+['Mausoleum','A large, grand building that holds a tomb.','Emperor Shah Jahan built which mausoleum for his wife Mumtaz Mahal?','The Taj Mahal','Angkor Wat','The Forbidden City','The Red Fort','Marble Moonglow!'],
+['Terracotta','Baked brownish-red clay used for pottery and statues.','China\u2019s Terracotta Army was made to guard the tomb of which emperor?','Qin Shi Huang','Kublai Khan','Genghis Khan','Puyi','Clay Army Awaken!'],
+['Caravan','A group of traders or travelers journeying together, often across deserts.','Which Venetian merchant traveled the Silk Road to Kublai Khan\u2019s court?','Marco Polo','Ferdinand Magellan','Vasco da Gama','Christopher Columbus','Camel Caravan Charm!']]},
+{id:'pop-80s',name:'Pop culture: 80s',grp:'Pop culture',c:'#FF5C93',blurb:'Arcades, MTV and big hair',w:[
+['Arcade','A place full of coin-operated video games.','Which 1980 arcade hero gobbles dots while dodging ghosts?','Pac-Man','Q*bert','Donkey Kong','Frogger','Waka-Waka Whirl!'],
+['Synthesizer','An electronic keyboard that creates all kinds of sounds.','Which music TV channel launched in 1981 by playing \u201CVideo Killed the Radio Star\u201D?','MTV','VH1','HBO','CNN','Synthwave Surge!'],
+['Extraterrestrial','A being from beyond Earth; an alien.','In the 1982 film E.T., which candy does Elliott use to lure E.T.?','Reese\u2019s Pieces','M&amp;M\u2019s','Skittles','Jelly beans','Phone-Home Glow!'],
+['Permutation','One possible way to arrange a set of things.','The Rubik\u2019s Cube has about 43 ___ possible arrangements.','Quintillion','Million','Billion','Trillion','Cube Twist Twinkle!'],
+['Choreography','The planned steps and moves of a dance.','Michael Jackson first moonwalked on TV in 1983 while performing which song?','Billie Jean','Thriller','Beat It','Bad','Moonwalk Glide!']]},
+{id:'pop-90s',name:'Pop culture: 90s',grp:'Pop culture',c:'#3DDC97',blurb:'Sitcoms, pagers and Y2K',w:[
+['Phenomenon','Something remarkable that everyone is talking about.','The Harry Potter phenomenon began in 1997 with which book (UK title)?','The Philosopher\u2019s Stone','The Chamber of Secrets','The Goblet of Fire','The Half-Blood Prince','Lightning Scar Sparkle!'],
+['Nostalgia','A warm, wistful longing for the past.','Which pocket-sized digital pet became a craze in 1996 and 1997?','Tamagotchi','Rubik\u2019s Cube','Pet Rock','Cabbage Patch Kid','Pixel Pet Pop!'],
+['Blockbuster','A hugely popular, money-making movie.','Which 1997 blockbuster was the first film to earn over $1 billion in its original release?','Titanic','Jurassic Park','The Lion King','Toy Story','Iceberg Shatter!'],
+['Sitcom','A \u201Csituation comedy\u201D TV show about the same characters each week.','Which 90s sitcom\u2019s friends hung out at the Central Perk coffee shop?','Friends','Seinfeld','Frasier','The Fresh Prince of Bel-Air','Coffeehouse Charm!'],
+['Millennium','A period of one thousand years.','What was the \u201CY2K bug\u201D feared to do when the new millennium arrived?','Make computers misread the year 2000','Cause a comet strike','Spread a flu virus','Turn off all phones forever','Y2K Kaboom!']]},
+{id:'pop-2000s',name:'Pop culture: 2000s',grp:'Pop culture',c:'#6C9BFF',blurb:'iPods, YouTube and idols',w:[
+['Revolutionary','Bringing a huge, sweeping change.','In which year did Apple introduce the revolutionary first iPhone?','2007','2004','2010','2001','Touchscreen Twinkle!'],
+['Viral','Spreading quickly online from person to person.','YouTube\u2019s first video, \u201CMe at the zoo\u201D (2005), shows which animals?','Elephants','Lions','Penguins','Giraffes','Viral Vortex!'],
+['Trilogy','A set of three related books or films.','Which 2001 film began the Lord of the Rings film trilogy?','The Fellowship of the Ring','The Two Towers','The Return of the King','The Hobbit','Ring of Radiance!'],
+['Portable','Small and light enough to carry easily.','Apple advertised the first portable iPod (2001) as \u201C1,000 songs in your ___.\u201D','Pocket','Backpack','Car','Hand','Earbud Echo!'],
+['Contestant','A person who competes in a contest or show.','Which TV singing competition crowned Kelly Clarkson its first winner in 2002?','American Idol','The Voice','The X Factor','America\u2019s Got Talent','Spotlight Sparkle!']]},
+{id:'animals',name:'Animals',grp:'Nature',c:'#E0975A',blurb:'Clever creatures',w:[
+['Nocturnal','Active at night and asleep during the day.','Which of these animals is nocturnal, like Sage?','Bat','Butterfly','Squirrel','Horse','Moonlight Mist!'],
+['Camouflage','Colors or patterns that help an animal blend into its surroundings.','Which animal can change its skin color to blend in?','Chameleon','Elephant','Zebra','Giraffe','Now-You-See-Me!'],
+['Marsupial','A mammal whose babies grow in the mother\u2019s pouch.','Which of these animals is a marsupial?','Koala','Panda','Sloth','Otter','Pouch Pop!'],
+['Herbivore','An animal that eats only plants.','Which bear is a herbivore that eats almost nothing but bamboo?','Giant panda','Grizzly bear','Polar bear','Black bear','Bamboo Bloom!'],
+['Hibernation','A deep, long sleep some animals take to survive winter.','Which animal is famous for hibernating all winter?','Groundhog','Penguin','Camel','Dolphin','Winter Snooze!']]},
+{id:'insects',name:'Insects',grp:'Nature',c:'#B8E04F',blurb:'Six-legged wonders',w:[
+['Entomology','The scientific study of insects.','An entomologist knows every adult insect has how many legs?','Six','Eight','Four','Ten','Six-Leg Shuffle!'],
+['Larva','The young, wormlike stage of many insects after hatching.','A caterpillar is the larva of which insects?','Butterflies and moths','Beetles','Bees','Ants','Wriggle Rise!'],
+['Pollinator','An animal that carries pollen between flowers so plants can make seeds.','Honeybees do a \u201Cwaggle dance\u201D to tell other bees what?','Where to find flowers','That it\u2019s bedtime','The queen\u2019s name','To leave the hive forever','Pollen Puff!'],
+['Bioluminescence','Light made by a living thing.','Which insect uses bioluminescence to flash signals at night?','Firefly','Dragonfly','Housefly','Grasshopper','Firefly Flicker!'],
+['Exoskeleton','A hard outer shell that supports and protects an animal\u2019s body.','Insects shed their exoskeleton to grow bigger. What is this called?','Molting','Hibernating','Migrating','Pollinating','Shell Shed Shazam!']]},
+{id:'birds',name:'Birds',grp:'Nature',c:'#4FB3E8',blurb:'Feathered flyers',w:[
+['Migration','Moving from one region to another with the seasons.','The Arctic tern makes the longest migration of any animal. Between which places?','The Arctic and Antarctica','Canada and Mexico','Europe and Africa','Japan and Australia','Pole-to-Pole Soar!'],
+['Plumage','A bird\u2019s feathers.','Why does a male peacock fan out its colorful plumage?','To attract a mate','To cool down','To fly faster','To catch fish','Peacock Prism!'],
+['Raptor','A bird of prey that hunts with sharp talons and a hooked beak.','Which raptor is the fastest animal on Earth, diving at over 300 km/h (186 mph)?','Peregrine falcon','Bald eagle','Great horned owl','Red-tailed hawk','Falcon Dive!'],
+['Flightless','Unable to fly.','Which flightless bird is the largest living bird?','Ostrich','Emu','Penguin','Kiwi','Big Bird Boom!'],
+['Iridescent','Shimmering with colors that change as you look from different angles.','Which tiny bird with iridescent feathers can fly backwards?','Hummingbird','Owl','Parrot','Seagull','Rainbow Hover!']]}
+];
+const GROUPS=['Science','Building and making','Art','Word parts','Money','Places','History','Pop culture','Nature'];
+const FUMBLES=[
+['f-fizzle','Fizzle-dee-dud!','The wand sputters out a sad puff of smoke.'],
+['f-hat','Hat-a-Flop-a!','Sage\u2019s hat flops right down over the eyes.'],
+['f-frog','Ribbit-cadabra?','Oops! A frog hops out of the hat instead.'],
+['f-sneeze','Ah-ah-AH-CHOO!','Sage sneezes mid-spell and feathers fly everywhere.'],
+['f-soot','Ka-PFFT!','The spell backfires and covers Sage in soot.']];
+const CORRECT_LINES=['Spell mastered!','Bravo, apprentice!','Pure magic!','The spellbook glows!','Wand-erful!'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=Object.fromEntries(QUESTS.map(q=>[q.id,q]));
+
+// saved progress (best score per quest + spells learned)
+let save={best:{},spells:{}};
+try{const s=JSON.parse(localStorage.getItem('bwq-side-quests')||'null');if(s&&s.best&&s.spells)save=s}catch(e){}
+const persist=()=>{try{localStorage.setItem('bwq-side-quests',JSON.stringify(save))}catch(e){}};
+
+// in-progress quest state
+let st={qid:null,phase:'study',i:0,order:[],picks:[],score:0};
+
+const SAGE=`<svg class="sage" viewBox="0 0 240 250" role="img" aria-label="Sage the Owl dressed as a wizard">
+<ellipse cx="112" cy="240" rx="80" ry="9" fill="#0B0610" opacity=".5"/>
+<g class="body">
+ <g class="robe"><path d="M42 150Q112 118 182 150L204 236Q112 252 20 236Z" fill="#6C3BD1" stroke="#0B0610" stroke-width="4"/><path d="M112 140L112 244" stroke="#4E25A3" stroke-width="4"/><path d="M58 198l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1zM160 182l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1zM88 222l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1zM140 224l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#FFD23F"/><path d="M42 150Q112 118 182 150L178 162Q112 134 46 162Z" fill="#FFD23F" stroke="#0B0610" stroke-width="3"/></g>
+ <ellipse cx="112" cy="118" rx="52" ry="52" fill="#B98A63" stroke="#0B0610" stroke-width="4"/>
+ <path d="M68 92L60 66L84 80ZM156 92L164 66L140 80Z" fill="#8E6544" stroke="#0B0610" stroke-width="3"/>
+ <ellipse cx="112" cy="134" rx="34" ry="32" fill="#F3D9B1"/>
+ <g class="eyes"><circle cx="94" cy="112" r="14" fill="#fff" stroke="#0B0610" stroke-width="3"/><circle cx="130" cy="112" r="14" fill="#fff" stroke="#0B0610" stroke-width="3"/><circle cx="95" cy="114" r="6" fill="#2A1640"/><circle cx="129" cy="114" r="6" fill="#2A1640"/><circle cx="97" cy="111" r="2" fill="#fff"/><circle cx="131" cy="111" r="2" fill="#fff"/></g>
+ <circle cx="94" cy="112" r="19" fill="none" stroke="#FFD23F" stroke-width="3"/><circle cx="130" cy="112" r="19" fill="none" stroke="#FFD23F" stroke-width="3"/><path d="M113 110h-2" stroke="#FFD23F" stroke-width="3"/>
+ <path class="beard" d="M90 140Q96 172 112 182Q128 172 134 140Q124 150 112 146Q100 150 90 140Z" fill="#EFE7F7" stroke="#0B0610" stroke-width="3"/>
+ <path d="M104 130h16l-8 12z" fill="#FF9F43" stroke="#0B0610" stroke-width="2"/>
+ <g class="soot"><ellipse cx="112" cy="122" rx="46" ry="40" fill="#2B2530"/><circle cx="94" cy="112" r="9" fill="#fff"/><circle cx="130" cy="112" r="9" fill="#fff"/><circle cx="95" cy="113" r="4" fill="#2A1640"/><circle cx="129" cy="113" r="4" fill="#2A1640"/><path d="M98 140q14 8 28 0" stroke="#fff" stroke-width="3" fill="none"/></g>
+ <g class="wand"><path d="M174 182Q186 168 192 152L202 158Q196 176 184 192Z" fill="#6C3BD1" stroke="#0B0610" stroke-width="3"/><circle cx="196" cy="152" r="8" fill="#B98A63" stroke="#0B0610" stroke-width="3"/><path d="M196 150L214 92" stroke="#3B2416" stroke-width="6" stroke-linecap="round"/><path d="M214 92L214 92" stroke="#F3D9B1" stroke-width="6" stroke-linecap="round"/><path class="tip" d="M215 74l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z" fill="var(--qc)" stroke="#0B0610" stroke-width="2.5"/></g>
+ <g class="frog"><ellipse cx="112" cy="40" rx="20" ry="14" fill="#5ACB5A" stroke="#0B0610" stroke-width="3"/><circle cx="102" cy="28" r="7" fill="#5ACB5A" stroke="#0B0610" stroke-width="3"/><circle cx="122" cy="28" r="7" fill="#5ACB5A" stroke="#0B0610" stroke-width="3"/><circle cx="102" cy="28" r="3" fill="#0B0610"/><circle cx="122" cy="28" r="3" fill="#0B0610"/><path d="M102 44q10 6 20 0" stroke="#0B0610" stroke-width="2.5" fill="none"/></g>
+ <g class="hat"><path d="M66 76L104 8Q120 -6 140 8Q124 6 116 18L158 76Z" fill="#6C3BD1" stroke="#0B0610" stroke-width="4"/><path d="M112 34l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#FFD23F"/><path d="M90 58l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1zM134 56l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#FFD23F"/><ellipse cx="112" cy="76" rx="62" ry="13" fill="#6C3BD1" stroke="#0B0610" stroke-width="4"/><path d="M72 72Q112 84 152 72" stroke="#FFD23F" stroke-width="5" fill="none"/></g>
+</g></svg>`;
+const STARS=Array.from({length:22},(_,i)=>`<i style="left:${(i*37+11)%100}%;top:${(i*53+7)%70}%"></i>`).join('');
+const stageHTML=line=>`<div class="stars">${STARS}</div><div class="floor"></div><p class="bubble">${line}</p>${SAGE}<div class="spellname"></div><div class="fx"></div>`;
+
+function tipPos(stage){
+ const t=stage.querySelector('.tip').getBoundingClientRect(),s=stage.getBoundingClientRect();
+ return [t.left+t.width/2-s.left,t.top+t.height/2-s.top];
+}
+function play(stage,cls,ms){
+ const sv=stage.querySelector('.sage');
+ sv.classList.remove('cast','f-fizzle','f-hat','f-frog','f-sneeze','f-soot','suitup');
+ void sv.getBoundingClientRect();
+ sv.classList.add(cls);
+ clearTimeout(sv._t);sv._t=setTimeout(()=>sv.classList.remove(cls),ms);
+}
+function castSpell(stage,spell,color){
+ play(stage,'cast',950);
+ const fx=stage.querySelector('.fx');fx.innerHTML='';
+ setTimeout(()=>{
+  const [x,y]=tipPos(stage),cs=[color,'#FFD23F','#FFF7FB','#FF5C93'];
+  fx.innerHTML=Array.from({length:22},(_,i)=>{const a=i/22*6.283,r=70+(i%4)*28;return `<span class="spark" style="left:${x}px;top:${y}px;--c:${cs[i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${(i%3)*60}ms"></span>`}).join('');
+ },250);
+ const sn=stage.querySelector('.spellname');sn.className='spellname';sn.textContent=spell;void sn.offsetWidth;sn.classList.add('go');
+}
+function fumble(stage,f){
+ play(stage,f[0],2000);
+ const fx=stage.querySelector('.fx');fx.innerHTML='';
+ const [x,y]=tipPos(stage);
+ if(f[0]==='f-fizzle'||f[0]==='f-soot')fx.innerHTML=Array.from({length:6},(_,i)=>`<span class="puff" style="left:${x-20+i*6}px;top:${y+(f[0]==='f-soot'?40:0)}px;--dx:${(i-3)*14}px;animation-delay:${i*120+300}ms"></span>`).join('');
+ if(f[0]==='f-sneeze'){const s=stage.getBoundingClientRect().width/2;fx.innerHTML=Array.from({length:8},(_,i)=>`<span class="feather" style="left:${s-60+i*16}px;top:${y+20}px;--dx:${(i-4)*18}px;animation-delay:${i*70+200}ms"></span>`).join('')}
+ const sn=stage.querySelector('.spellname');sn.className='spellname oops';sn.textContent=f[1];void sn.offsetWidth;sn.classList.add('go');
+}
+
+// ----- map -----
+function renderMap(){
+ const cleared=QUESTS.filter(q=>save.best[q.id]===5).length,spells=Object.keys(save.spells).length;
+ $('tQuests').textContent=cleared;$('tSpells').textContent=spells;$('spellCount').textContent=spells;
+ const ms=$('mapStage');
+ if(!ms.firstChild){ms.innerHTML=stageHTML('Pick a quest, apprentice. Every word you know becomes a spell I can cast!');ms.querySelector('.sage').classList.add('suitup')}
+ $('groups').innerHTML=GROUPS.map(g=>`<div class="grp"><h2>${g}</h2><div class="grid">${QUESTS.filter(q=>q.grp===g).map(q=>{const b=save.best[q.id]||0,got=q.w.filter((_,i)=>save.spells[q.id+':'+i]).length;return `<a class="qc${b===5?' done':''}" href="#q-${q.id}" style="--c:${q.c}"><span class="ini" aria-hidden="true">${got}/5</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><div class="pips" aria-label="${got} of 5 spells learned">${q.w.map((_,i)=>`<i class="${save.spells[q.id+':'+i]?'on':''}"></i>`).join('')}</div></a>`}).join('')}</div></div>`).join('');
+}
+
+// ----- quest -----
+function startQuest(id,keep){
+ const q=byId[id];
+ if(!keep||st.qid!==id)st={qid:id,phase:'study',i:0,order:q.w.map(w=>shuffle([0,1,2,3])),picks:[],score:0};
+ document.documentElement.style.setProperty('--qc',q.c);
+ $('qKick').textContent=q.grp+' side quest';$('qTitle').textContent=q.name;
+ const stg=$('qStage');stg.innerHTML=stageHTML('');
+ renderQuest();
+ if(st.phase==='study')stg.querySelector('.sage').classList.add('suitup');
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function say(t){$('qStage').querySelector('.bubble').textContent=t}
+function snap(){window.claude?.hot?.snapshot?.(()=>st)}
+function renderQuest(){
+ const q=byId[st.qid],P=$('qPanel');
+ if(st.phase==='study'){
+  say(`*Swish!* Sage swirls on a wizard robe. "Study these ${q.name.toLowerCase()} words. Each one you get right becomes a spell!"`);
+  P.innerHTML=`<h2>Study the spellbook</h2><p class="def">Read all five words and their meanings. The trivia comes next.</p><ul class="vocab">${q.w.map(w=>`<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul><button class="main" id="begin" style="width:100%">Begin the trivia</button>`;
+  $('begin').onclick=()=>{st.phase='play';st.i=0;st.picks=[];st.score=0;renderQuest();snap();$('qPanel').scrollIntoView({block:'nearest'})};
+ }else if(st.phase==='play'){
+  const w=q.w[st.i],ord=st.order[st.i],picked=st.picks[st.i];
+  if(picked===undefined)say(`Question ${st.i+1} of 5. Choose wisely, and I\u2019ll cast a spell!`);
+  P.innerHTML=`<div class="meta"><span>Question ${st.i+1} of 5</span><div class="dots">${q.w.map((_,i)=>`<i class="${i<st.picks.length?(st.picks[i]===0?'ok':'no'):(i===st.i?'now':'')}"></i>`).join('')}</div></div>
+  <span class="word">${esc(w[0])}</span><p class="def">${esc(w[1])}</p><p class="ques">${esc(w[2])}</p>
+  <div class="opts">${ord.map((o,k)=>`<button data-o="${o}"${picked!==undefined?' disabled':''} class="${picked!==undefined?(o===0?'right':(o===picked?'wrong':'')):''}"><em>${'ABCD'[k]}</em><span>${w[3+o]}</span></button>`).join('')}</div>
+  <div class="fb${picked!==undefined?' show':''}" id="fb"></div>`;
+  P.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(+b.dataset.o));
+  if(picked!==undefined)feedback(picked,false);
+ }else{
+  const s=st.score;
+  say(s===5?'A perfect quest! My spellbook is overflowing!':s>=3?'Well done! A few fizzles, but mostly magic.':'Hmm, my wand needs practice. Shall we try again?');
+  const next=QUESTS[(QUESTS.indexOf(q)+1)%QUESTS.length];
+  P.innerHTML=`<h2>Quest complete</h2><p class="big" style="margin-top:12px">${s}/5</p><p class="def">${s} spell${s===1?'':'s'} cast, ${5-s} fumble${5-s===1?'':'s'}.</p>
+  <ul class="res">${q.w.map((w,i)=>`<li><span><b>${esc(w[0])}</b><br><span class="sample">${st.picks[i]===0?esc(w[7]):'Answer: '+w[3]}</span></span><span class="tag ${st.picks[i]===0?'ok':'no'}">${st.picks[i]===0?'Spell cast':'Fumbled'}</span></li>`).join('')}</ul>
+  <div class="row"><button class="main" id="again">Try this quest again</button><a href="#q-${next.id}">Next quest: ${esc(next.name)}</a></div>`;
+  $('again').onclick=()=>{st.qid=null;startQuest(q.id)};
+  if(s>=3)setTimeout(()=>castSpell($('qStage'),s===5?'Grand Finale!':'Well Cast!',q.c),200);
+ }
+}
+function answer(o){
+ const q=byId[st.qid];if(st.picks[st.i]!==undefined)return;
+ st.picks[st.i]=o;
+ if(o===0){st.score++;save.spells[q.id+':'+st.i]=1;persist()}
+ $('spellCount').textContent=Object.keys(save.spells).length;
+ renderQuest();feedback(o,true);snap();
+ if(innerWidth<860)$('qStage').scrollIntoView({block:'start',behavior:'smooth'});
+}
+function feedback(o,animate){
+ const q=byId[st.qid],w=q.w[st.i],stg=$('qStage'),last=st.i===4;
+ let h;
+ if(o===0){
+  const line=CORRECT_LINES[st.i%CORRECT_LINES.length];
+  h=`<h3 class="ok">${line} Sage casts \u201C${esc(w[7])}\u201D</h3><p>${esc(w[0])}: ${esc(w[1])}</p>`;
+  if(animate){say(`\u201C${w[7]}\u201D \u2014 ${line}`);castSpell(stg,w[7],q.c)}
+ }else{
+  const f=FUMBLES[(st.i+st.picks.filter(p=>p!==0).length)%FUMBLES.length];
+  h=`<h3 class="no">${f[1]} Sage fumbled the spell.</h3><p>${f[2]} The answer was <b>${w[3]}</b>.</p>`;
+  if(animate){say(`${f[1]} ${f[2]}`);fumble(stg,f)}
+ }
+ const fb=$('fb');fb.innerHTML=h+`<div class="row"><button class="main" id="nxt">${last?'See my results':'Next question'}</button></div>`;fb.classList.add('show');
+ $('nxt').onclick=()=>{if(last){st.phase='done';const b=save.best[q.id]||0;if(st.score>b){save.best[q.id]=st.score;persist()}}else st.i++;renderQuest();snap();$('qPanel').scrollIntoView({block:'nearest'})};
+ if(animate)$('nxt').focus({preventScroll:true});
+}
+
+// ----- lists -----
+function renderWords(){
+ $('wordLists').innerHTML=QUESTS.map(q=>`<article style="--c:${q.c}"><h3>${esc(q.name)}</h3><dl>${q.w.map(w=>`<dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd>`).join('')}</dl><div class="row"><a href="#q-${q.id}">Play this quest</a></div></article>`).join('');
+}
+function renderSpells(){
+ $('spellList').innerHTML=QUESTS.map(q=>`<article style="--c:${q.c}"><h3>${esc(q.name)}</h3><dl>${q.w.map((w,i)=>save.spells[q.id+':'+i]?`<dt>${esc(w[7])}<small>${esc(w[0])}</small></dt>`:`<dt class="locked">Hidden spell<small>${esc(w[0])}</small></dt>`).join('')}</dl></article>`).join('');
+}
+addEventListener('claude:export',e=>e.detail.setRows('#wordLists',QUESTS.flatMap(q=>q.w.map(w=>({'Side quest':q.name,'Word':w[0],'Meaning':w[1],'Trivia question':w[2].replace('&amp;','&'),'Answer':w[3].replace('&amp;','&'),'Spell':w[7]})))));
+
+// ----- routing -----
+function route(){
+ const h=location.hash.slice(1)||'map';
+ const isQ=h.startsWith('q-')&&byId[h.slice(2)];
+ const v=isQ?'quest':(['words','spellbook'].includes(h)?h:'map');
+ document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='quest')startQuest(h.slice(2),st.qid===h.slice(2));
+ else document.documentElement.style.setProperty('--qc','#FFD23F');
+ if(v==='map')renderMap();
+ if(v==='words')renderWords();
+ if(v==='spellbook')renderSpells();
+ $('spellCount').textContent=Object.keys(save.spells).length;
+ scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+const boot=d=>{if(d&&d.qid&&byId[d.qid]&&Array.isArray(d.order))st=d;route()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
