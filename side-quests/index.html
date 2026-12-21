@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big Words Quest: Side Quests</title>
-<meta name="claude:search" content="A vocabulary trivia game with 22 themed side quests, from geology and chemistry to 80s pop culture and birds. Players study five big words per quest, then answer multiple-choice trivia while Sage the Owl, dressed as a wizard, casts a named spell for every right answer and fumbles a magic trick for every miss. Dark plum night theme with yellow and pink tiles, like a word quiz or trivia board game.">
+<meta name="claude:search" content="A vocabulary trivia game with 22 themed side quests, from geology and chemistry to 80s pop culture and birds. Players study five big words per quest, then answer multiple-choice trivia while Sage the Owl, dressed as a wizard, casts a named spell for every right answer, fills a pentagon of stars that becomes a shooting star on a perfect quest, and fumbles a magic trick for every miss. Dark plum night theme with yellow and pink tiles, like a word quiz or trivia board game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -225,6 +225,85 @@ footer{border-top:1px solid var(--line);color:var(--quiet);font-size:14px;paddin
 
 <footer><div class="wrap">Big Words Quest · Side Quests. Your progress is saved in this browser only.</div></footer>
 
+<!-- sage-magic:start -->
+<style>
+/* Sage magic: idle motion, random wand stars, star pentagon, shooting star */
+.sage,.sq-sage{animation:mgbob 3.2s ease-in-out infinite}
+@keyframes mgbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sage .wand,.sq-sage .wand{animation:mgwand 4s ease-in-out infinite}
+@keyframes mgwand{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-16deg)}80%{transform:rotate(6deg)}90%{transform:rotate(-8deg)}}
+.mg-star{position:absolute;z-index:2;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);background:var(--c);pointer-events:none;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);animation:mgfly var(--d) cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes mgfly{0%{transform:translate(0,0) rotate(0) scale(.2);opacity:1}25%{transform:translate(calc(var(--dx)*.35),calc(var(--dy)*.35 - 10px)) rotate(calc(var(--r)*.4)) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6);opacity:0}}
+.mg-penta{position:absolute;z-index:2;left:3%;top:38%;width:clamp(78px,22%,112px);aspect-ratio:1;pointer-events:none}
+.mg-penta svg.mg-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mg-lines polygon{fill:none;stroke:#8F78B0;stroke-width:1.5;stroke-dasharray:3 4;transition:stroke .4s}
+.mg-penta.full .mg-lines polygon{stroke:#FFD23F;stroke-dasharray:none;stroke-width:2.5}
+.mg-slot{position:absolute;width:28%;aspect-ratio:1;transform:translate(-50%,-50%);transition:left .6s ease-in,top .6s ease-in,opacity .3s}
+.mg-slot svg{display:block;width:100%;height:100%;overflow:visible}
+.mg-slot path{fill:#24152F;stroke:#8F78B0;stroke-width:5;stroke-linejoin:round}
+.mg-slot.on path{fill:#FFD23F;stroke:#FFF2B8}
+.mg-slot.pop svg{animation:mgpop .7s ease-out}
+@keyframes mgpop{0%{transform:scale(.2) rotate(-90deg)}60%{transform:scale(1.5) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.mg-penta.gather .mg-slot{left:50%!important;top:50%!important}
+.mg-penta.gather .mg-lines{opacity:0;transition:opacity .3s}
+.mg-penta.gone .mg-slot{opacity:0}
+.mg-shoot{position:absolute;z-index:4;width:0;height:0;pointer-events:none;animation:mgshoot 1.5s cubic-bezier(.5,0,.8,.6) forwards}
+@keyframes mgshoot{0%{transform:translate(0,0);opacity:1}85%{opacity:1}100%{transform:translate(var(--tx),var(--ty));opacity:0}}
+.mg-shoot>div{position:absolute;left:0;top:0;transform:rotate(var(--a))}
+.mg-shoot i{position:absolute;right:0;top:-5px;width:150px;height:10px;border-radius:10px;background:linear-gradient(90deg,rgba(255,210,63,0),rgba(255,210,63,.55) 60%,#FFF2B8)}
+.mg-shoot svg{position:absolute;left:-26px;top:-26px;width:52px;height:52px;animation:mgspin 1.5s linear}
+.mg-shoot path{fill:#FFD23F;stroke:#FFF7FB;stroke-width:4;stroke-linejoin:round}
+@keyframes mgspin{0%{transform:scale(.4) rotate(0)}20%{transform:scale(1.3) rotate(90deg)}100%{transform:scale(1) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mg-star,.mg-shoot{display:none}}
+</style>
+<script>
+window.MG=(()=>{
+ const STAR='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4l13 30 33 3-25 22 8 33-29-17-29 17 8-33-25-22 33-3z"/></svg>';
+ const COLORS=['#FFD23F','#FFF2B8','#FF5C93','#3DDC97','#6C9BFF','#FFFFFF'];
+ const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const rnd=(a,b)=>a+Math.random()*(b-a);
+ const api={spawned:0};
+ const tipOf=st=>{const t=st&&st.querySelector('.tip');if(!t||!t.getClientRects().length)return null;const a=t.getBoundingClientRect(),s=st.getBoundingClientRect();return [a.left+a.width/2-s.left,a.top+a.height/2-s.top]};
+ // n stars fly off the wand tip in random directions, sizes, spins and speeds
+ api.stars=(st,n,far)=>{
+  if(still())return;const p=tipOf(st);if(!p)return;
+  for(let i=0;i<n;i++){
+   const e=document.createElement('span'),ang=rnd(0,Math.PI*2),dist=rnd(30,far||90);
+   e.className='mg-star';
+   e.style.cssText=`left:${p[0]}px;top:${p[1]}px;--s:${rnd(7,17).toFixed(1)}px;--c:${COLORS[Math.floor(Math.random()*COLORS.length)]};--dx:${(Math.cos(ang)*dist).toFixed(1)}px;--dy:${(Math.sin(ang)*dist+rnd(-10,40)).toFixed(1)}px;--r:${rnd(-540,540).toFixed(0)}deg;--d:${rnd(.8,1.8).toFixed(2)}s;animation-delay:${(i*rnd(20,70)).toFixed(0)}ms`;
+   e.addEventListener('animationend',()=>e.remove());st.appendChild(e);api.spawned++;
+  }
+ };
+ // a few stars while the wand idles, on every Sage that is on screen
+ setInterval(()=>{document.querySelectorAll('svg .tip').forEach(t=>{const st=t.closest('.stage,.sq-stage');if(st&&t.getClientRects().length&&Math.random()<.75)api.stars(st,1+Math.floor(Math.random()*3),70)})},900);
+ const PTS=[0,1,2,3,4].map(i=>{const a=(-90+i*72)*Math.PI/180;return [50+40*Math.cos(a),50+40*Math.sin(a)]});
+ // star pentagon: slot i lights when question i was answered right (picks[i]===0)
+ api.penta=(st,picks,pop)=>{
+  if(!st)return;let pe=st.querySelector('.mg-penta');
+  if(!pe){pe=document.createElement('div');pe.className='mg-penta';pe.setAttribute('aria-hidden','true');
+   pe.innerHTML=`<svg class="mg-lines" viewBox="0 0 100 100"><polygon points="${PTS.map(p=>p.join(',')).join(' ')}"/></svg>`+PTS.map(p=>`<span class="mg-slot" style="left:${p[0]}%;top:${p[1]}%">${STAR}</span>`).join('');
+   st.appendChild(pe)}
+  if(pe.classList.contains('busy'))return;
+  const on=[0,1,2,3,4].map(i=>picks[i]===0);
+  pe.querySelectorAll('.mg-slot').forEach((s,i)=>{s.classList.toggle('on',on[i]);s.classList.toggle('pop',i===pop&&on[i])});
+  pe.classList.toggle('full',on.every(Boolean));
+ };
+ // all five stars gather into one, which shoots across Sage's sky
+ api.shoot=st=>{
+  const pe=st&&st.querySelector('.mg-penta');if(!pe)return;
+  pe.classList.add('busy','gather');
+  setTimeout(()=>{
+   const s=st.getBoundingClientRect(),r=pe.getBoundingClientRect(),cx=r.left+r.width/2-s.left,cy=r.top+r.height/2-s.top;
+   const tx=s.width+80-cx,ty=-cy-60,e=document.createElement('div');
+   e.className='mg-shoot';e.style.cssText=`left:${cx}px;top:${cy}px;--tx:${tx}px;--ty:${ty}px;--a:${Math.atan2(ty,tx)*180/Math.PI}deg`;
+   e.innerHTML='<div><i></i>'+STAR+'</div>';st.appendChild(e);pe.classList.add('gone');
+   setTimeout(()=>{e.remove();pe.classList.remove('gather','gone','busy')},3000);
+  },650);
+ };
+ return api;
+})();
+</script>
+<!-- sage-magic:end -->
 <script>
 {
 // [word, meaning, question, correct answer, wrong, wrong, wrong, spell]
@@ -413,7 +492,7 @@ function play(stage,cls,ms){
  clearTimeout(sv._t);sv._t=setTimeout(()=>sv.classList.remove(cls),ms);
 }
 function castSpell(stage,spell,color){
- play(stage,'cast',950);
+ play(stage,'cast',950);MG.stars(stage,14,130);
  const fx=stage.querySelector('.fx');fx.innerHTML='';
  setTimeout(()=>{
   const [x,y]=tipPos(stage),cs=[color,'#FFD23F','#FFF7FB','#FF5C93'];
@@ -422,7 +501,7 @@ function castSpell(stage,spell,color){
  const sn=stage.querySelector('.spellname');sn.className='spellname';sn.textContent=spell;void sn.offsetWidth;sn.classList.add('go');
 }
 function fumble(stage,f){
- play(stage,f[0],2000);
+ play(stage,f[0],2000);MG.stars(stage,5,50);
  const fx=stage.querySelector('.fx');fx.innerHTML='';
  const [x,y]=tipPos(stage);
  if(f[0]==='f-fizzle'||f[0]==='f-soot')fx.innerHTML=Array.from({length:6},(_,i)=>`<span class="puff" style="left:${x-20+i*6}px;top:${y+(f[0]==='f-soot'?40:0)}px;--dx:${(i-3)*14}px;animation-delay:${i*120+300}ms"></span>`).join('');
@@ -452,8 +531,10 @@ function startQuest(id,keep){
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function say(t){$('qStage').querySelector('.bubble').textContent=t}
 function snap(){window.claude?.hot?.snapshot?.(()=>st)}
+let popI=-1;
 function renderQuest(){
  const q=byId[st.qid],P=$('qPanel');
+ MG.penta($('qStage'),st.picks,popI);popI=-1;
  if(st.phase==='study'){
   say(`*Swish!* Sage swirls on a wizard robe. "Study these ${q.name.toLowerCase()} words. Each one you get right becomes a spell!"`);
   P.innerHTML=`<h2>Study the spellbook</h2><p class="def">Read all five words and their meanings. The trivia comes next.</p><ul class="vocab">${q.w.map(w=>`<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul><button class="main" id="begin" style="width:100%">Begin the trivia</button>`;
@@ -483,8 +564,9 @@ function answer(o){
  st.picks[st.i]=o;
  if(o===0){st.score++;save.spells[q.id+':'+st.i]=1;persist()}
  $('spellCount').textContent=Object.keys(save.spells).length;
- renderQuest();feedback(o,true);snap();
- if(innerWidth<860)$('qStage').scrollIntoView({block:'start',behavior:'smooth'});
+ popI=st.i;renderQuest();feedback(o,true);snap();
+ if(o===0&&st.score===5)setTimeout(()=>MG.shoot($('qStage')),700);
+ if(innerWidth<860)$('qStage').scrollIntoView({block:'center',behavior:'smooth'});
 }
 function feedback(o,animate){
  const q=byId[st.qid],w=q.w[st.i],stg=$('qStage'),last=st.i===4;

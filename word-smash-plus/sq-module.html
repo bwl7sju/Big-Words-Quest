@@ -182,12 +182,12 @@ const stage=(el,line)=>{el.innerHTML=`<div class="sq-stars">${STARS}</div><div c
 const tip=el=>{const t=el.querySelector('.tip').getBoundingClientRect(),s=el.getBoundingClientRect();return [t.left+t.width/2-s.left,t.top+t.height/2-s.top]};
 function anim(el,cls,ms){const sv=el.querySelector('.sq-sage');sv.classList.remove('cast','f-fizzle','f-hat','f-frog','f-sneeze','f-soot','suitup');void sv.getBoundingClientRect();sv.classList.add(cls);clearTimeout(sv._t);sv._t=setTimeout(()=>sv.classList.remove(cls),ms)}
 function cast(el,spell,color){
- anim(el,'cast',950);const fx=el.querySelector('.sq-fx');fx.innerHTML='';
+ anim(el,'cast',950);MG.stars(el,14,130);const fx=el.querySelector('.sq-fx');fx.innerHTML='';
  setTimeout(()=>{const [x,y]=tip(el),cs=[color,'#FFD23F','#FFF7FB','#FF5C93'];fx.innerHTML=Array.from({length:22},(_,i)=>{const a=i/22*6.283,r=70+(i%4)*28;return `<span class="sq-spark" style="left:${x}px;top:${y}px;--c:${cs[i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;animation-delay:${(i%3)*60}ms"></span>`}).join('')},250);
  const sn=el.querySelector('.sq-spell');sn.className='sq-spell';sn.style.color=color;sn.textContent=spell;void sn.offsetWidth;sn.classList.add('go');
 }
 function fumble(el,f){
- anim(el,f[0],2000);const fx=el.querySelector('.sq-fx');fx.innerHTML='';const [x,y]=tip(el);
+ anim(el,f[0],2000);MG.stars(el,5,50);const fx=el.querySelector('.sq-fx');fx.innerHTML='';const [x,y]=tip(el);
  if(f[0]==='f-fizzle'||f[0]==='f-soot')fx.innerHTML=Array.from({length:6},(_,i)=>`<span class="sq-puff" style="left:${x-20+i*6}px;top:${y+(f[0]==='f-soot'?40:0)}px;--dx:${(i-3)*14}px;animation-delay:${i*120+300}ms"></span>`).join('');
  if(f[0]==='f-sneeze'){const w=el.getBoundingClientRect().width/2;fx.innerHTML=Array.from({length:8},(_,i)=>`<span class="sq-feather" style="left:${w-60+i*16}px;top:${y+20}px;--dx:${(i-4)*18}px;animation-delay:${i*70+200}ms"></span>`).join('')}
  const sn=el.querySelector('.sq-spell');sn.className='sq-spell oops';sn.style.color='';sn.textContent=f[1];void sn.offsetWidth;sn.classList.add('go');
@@ -253,8 +253,10 @@ function quest(id){
  stage($('sqStage'),'');draw();
  if(st.phase==='study')$('sqStage').querySelector('.sq-sage').classList.add('suitup');
 }
+let popI=-1;
 function draw(){
  const q=byId[st.qid],P2=$('sqPanel');
+ MG.penta($('sqStage'),st.picks,popI);popI=-1;
  if(st.phase==='study'){
   say(`*Swish!* Sage swirls on a wizard robe. "Study these ${q.name.toLowerCase()} words. Each one you get right becomes a spell!"`);
   P2.innerHTML=`<h2>Study the spellbook</h2><p class="sq-def">Read all five words and their meanings. The trivia comes next.</p><ul class="sq-vocab">${q.w.map(w=>`<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul><button class="btn-main" id="sqBegin" style="width:100%">Begin the trivia</button>`;
@@ -281,8 +283,9 @@ function draw(){
 function answer(o){
  const q=byId[st.qid];if(st.picks[st.i]!==undefined)return;
  st.picks[st.i]=o;if(o===0){st.score++;P.spells[q.id+':'+st.i]=1;saveP()}
- draw();feedback(o,true);
- if(innerWidth<860)$('sqStage').scrollIntoView({block:'start',behavior:'smooth'});
+ popI=st.i;draw();feedback(o,true);
+ if(o===0&&st.score===5)setTimeout(()=>MG.shoot($('sqStage')),700);
+ if(innerWidth<860)$('sqStage').scrollIntoView({block:'center',behavior:'smooth'});
 }
 function feedback(o,live){
  const q=byId[st.qid],w=q.w[st.i],el=$('sqStage'),last=st.i===4;let h;
