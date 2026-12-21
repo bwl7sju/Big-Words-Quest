@@ -11,7 +11,7 @@ async function run(b, name, url, prep, sel) {
   await p.addInitScript(prep);
   await p.goto(url); await p.waitForTimeout(700);
   const stage = sel.stage;
-  ok(await p.locator(stage + ' .mg-penta .mg-slot').count() === 5, name + ': pentagon has 5 star slots');
+  ok(await p.locator(stage + ' .mg-penta .mg-slot').count() === 5, name + ': star shape has 5 star slots');
   ok(await p.locator(stage + ' .mg-slot.on').count() === 0, name + ': no stars before answering');
   await p.waitForTimeout(2600);
   ok(await p.evaluate(() => window.MG && window.MG.spawned > 0), name + ': idle wand throws random stars');
