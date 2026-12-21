@@ -21,7 +21,7 @@ def swap(s, old, new):
 
 SEARCH = ('<meta name="claude:search" content="Word Smash+, a word game of Greek, Latin and English prefixes and suffixes '
           'with a free daily puzzle, Root Hunt and Frankenword. Big Words+ members unlock Side Quests, 22 subject '
-          'vocabulary trivia quests where Sage the Owl casts wizard spells and fills a big star shape with stars, collecting one new quest each month. '
+          'vocabulary trivia quests where Sage the Owl casts wizard spells and earns a pentagon of stars, collecting one new quest each month. '
           'Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">')
 s = base
 s = swap(s, '<title>Big Words Quest: Word Smash</title>', '<title>Big Words Quest: Word Smash+</title>\n' + SEARCH)

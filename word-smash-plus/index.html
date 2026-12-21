@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big Words Quest: Word Smash+</title>
-<meta name="claude:search" content="Word Smash+, a word game of Greek, Latin and English prefixes and suffixes with a free daily puzzle, Root Hunt and Frankenword. Big Words+ members unlock Side Quests, 22 subject vocabulary trivia quests where Sage the Owl casts wizard spells and fills a big star shape with stars, collecting one new quest each month. Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">
+<meta name="claude:search" content="Word Smash+, a word game of Greek, Latin and English prefixes and suffixes with a free daily puzzle, Root Hunt and Frankenword. Big Words+ members unlock Side Quests, 22 subject vocabulary trivia quests where Sage the Owl casts wizard spells and earns a pentagon of stars, collecting one new quest each month. Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -493,7 +493,7 @@ body.u13{background:#FFF7EC}body.u13 .kids{display:block}body.u13 #topbar,body.u
 
 <!-- sage-magic:start -->
 <style>
-/* Sage magic: idle motion, random wand stars, big star of 5 stars, shooting star */
+/* Sage magic: idle motion, random wand stars, star pentagon, shooting star */
 .sage,.sq-sage{animation:mgbob 3.2s ease-in-out infinite}
 @keyframes mgbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .sage .wand,.sq-sage .wand{animation:mgwand 4s ease-in-out infinite}
@@ -503,7 +503,7 @@ body.u13{background:#FFF7EC}body.u13 .kids{display:block}body.u13 #topbar,body.u
 .mg-penta{position:absolute;z-index:2;left:3%;top:38%;width:clamp(78px,22%,112px);aspect-ratio:1;pointer-events:none}
 .mg-penta svg.mg-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .mg-lines polygon{fill:none;stroke:#8F78B0;stroke-width:1.5;stroke-dasharray:3 4;transition:stroke .4s}
-.mg-penta.full .mg-lines polygon{stroke:#FFD23F;stroke-dasharray:none;stroke-width:2.5;fill:rgba(255,210,63,.18)}
+.mg-penta.full .mg-lines polygon{stroke:#FFD23F;stroke-dasharray:none;stroke-width:2.5}
 .mg-slot{position:absolute;width:28%;aspect-ratio:1;transform:translate(-50%,-50%);transition:left .6s ease-in,top .6s ease-in,opacity .3s}
 .mg-slot svg{display:block;width:100%;height:100%;overflow:visible}
 .mg-slot path{fill:#24152F;stroke:#8F78B0;stroke-width:5;stroke-linejoin:round}
@@ -542,14 +542,12 @@ window.MG=(()=>{
  };
  // a few stars while the wand idles, on every Sage that is on screen
  setInterval(()=>{document.querySelectorAll('svg .tip').forEach(t=>{const st=t.closest('.stage,.sq-stage');if(st&&t.getClientRects().length&&Math.random()<.75)api.stars(st,1+Math.floor(Math.random()*3),70)})},900);
- const PTS=[0,1,2,3,4].map(i=>{const a=(-90+i*72)*Math.PI/180;return [50+42*Math.cos(a),50+42*Math.sin(a)]});
- // outline of a big five-pointed star: outer tips (where the little stars sit) alternate with inner corners
- const OUTLINE=[...Array(10)].map((_,k)=>{const a=(-90+k*36)*Math.PI/180,r=k%2?17:42;return (50+r*Math.cos(a)).toFixed(1)+','+(50+r*Math.sin(a)).toFixed(1)}).join(' ');
- // big star shape: slot i (one of its five points) lights when question i was answered right (picks[i]===0)
+ const PTS=[0,1,2,3,4].map(i=>{const a=(-90+i*72)*Math.PI/180;return [50+40*Math.cos(a),50+40*Math.sin(a)]});
+ // star pentagon: slot i lights when question i was answered right (picks[i]===0)
  api.penta=(st,picks,pop)=>{
   if(!st)return;let pe=st.querySelector('.mg-penta');
   if(!pe){pe=document.createElement('div');pe.className='mg-penta';pe.setAttribute('aria-hidden','true');
-   pe.innerHTML=`<svg class="mg-lines" viewBox="0 0 100 100"><polygon points="${OUTLINE}"/></svg>`+PTS.map(p=>`<span class="mg-slot" style="left:${p[0]}%;top:${p[1]}%">${STAR}</span>`).join('');
+   pe.innerHTML=`<svg class="mg-lines" viewBox="0 0 100 100"><polygon points="${PTS.map(p=>p.join(',')).join(' ')}"/></svg>`+PTS.map(p=>`<span class="mg-slot" style="left:${p[0]}%;top:${p[1]}%">${STAR}</span>`).join('');
    st.appendChild(pe)}
   if(pe.classList.contains('busy'))return;
   const on=[0,1,2,3,4].map(i=>picks[i]===0);
