@@ -1,0 +1,51 @@
+"""Build word-smash-plus/index.html = Word Smash base + Side Quests module.
+Run: python3 word-smash-plus/build.py
+Quest data and Sage art come from side-quests/index.html so they are written once."""
+import re, pathlib
+here = pathlib.Path(__file__).parent
+base = (here / 'word-smash-base.html').read_text()
+mod = (here / 'sq-module.html').read_text()
+sq = (here.parent / 'side-quests' / 'index.html').read_text()
+
+def part(name):
+    return re.search(r'<!--%s-->\n(.*?)<!--/%s-->' % (name, name), mod, re.S).group(1)
+
+quests = re.search(r'const QUESTS=(\[.*?\n\]);', sq, re.S).group(1)
+sage = re.search(r'const SAGE=`(.*?)`;', sq, re.S).group(1).replace('class="sage"', 'class="sq-sage"')
+js = part('JS').replace('/*QUESTS*/', quests).replace('/*SAGE*/', sage)
+
+def swap(s, old, new):
+    assert s.count(old) == 1, 'expected exactly one: ' + old[:70]
+    return s.replace(old, new)
+
+SEARCH = ('<meta name="claude:search" content="Word Smash+, a word game of Greek, Latin and English prefixes and suffixes '
+          'with a free daily puzzle, Root Hunt and Frankenword. Big Words+ members unlock Side Quests, 22 subject '
+          'vocabulary trivia quests where Sage the Owl casts wizard spells, collecting one new quest each month. '
+          'Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">')
+s = base
+s = swap(s, '<title>Big Words Quest: Word Smash</title>', '<title>Big Words Quest: Word Smash+</title>\n' + SEARCH)
+s = swap(s, '<b>Word Smash</b></span></a>', '<b>Word Smash+</b></span></a>')
+s = swap(s, '<a href="#frankenword" data-v="frankenword">Frankenword</a>',
+         '<a href="#frankenword" data-v="frankenword">Frankenword</a><a href="#side-quests" data-v="side-quests">Side Quests</a>')
+s = swap(s, '<a class="mode" href="#plus"><h3>Big Words+</h3><p>No ads, unlimited practice, the full archive and test-prep packs.</p></a>',
+         '<a class="mode" href="#side-quests"><h3>Side Quests</h3><p>22 subject quests with Sage the Wizard. Big Words+ members collect a new one every month.</p></a>'
+         '<a class="mode" href="#plus"><h3>Big Words+</h3><p>No ads, unlimited practice, the full archive and a new Side Quest every month.</p></a>')
+s = swap(s, '<li>Test-prep packs: SAT, GRE, LSAT and medical terms</li>',
+         '<li>A new Side Quest every month until you\u2019ve collected all 22</li>')
+s = swap(s, '<button class="btn-main" style="width:100%;margin-top:16px;opacity:.7;cursor:not-allowed" aria-disabled="true">Coming soon</button>',
+         '<div id="sqPlus"></div>')
+s = swap(s, '   <p class="sample" style="margin-top:8px">Subscriptions open when the app launches. Prices shown are placeholders.</p>\n', '')
+s = swap(s, '</head>', part('CSS') + '</head>')
+s = swap(s, '</main>', part('HTML') + '</main>')
+s = swap(s, '<script>\n{\nconst SRC', js + '<script>\n{\nconst SRC')
+s = swap(s, 'const VIEWS = ["home","play","root-hunt","frankenword","leagues","profile","plus"];',
+         'const VIEWS = ["home","play","root-hunt","frankenword","leagues","profile","plus","side-quests","sq"];')
+s = swap(s, 'function route(){ const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";',
+         'function route(){ let h = location.hash.slice(1); if (h.startsWith("sq-")) { if (window.SQ && SQ.owns(h.slice(3))) h = "sq"; else { location.replace("#side-quests"); return; } } '
+         'const v = VIEWS.includes(h) ? h : "home";')
+s = swap(s, 'if (a.dataset.v === v) a.setAttribute', 'if (a.dataset.v === (v === "sq" ? "side-quests" : v)) a.setAttribute')
+s = swap(s, 'if (v === "root-hunt") rhInit(); window.scrollTo(0,0); }',
+         'if (v === "root-hunt") rhInit(); if (v === "side-quests") SQ.hub(); if (v === "sq") SQ.quest(location.hash.slice(4)); if (v === "plus") SQ.plus(); window.scrollTo(0,0); }')
+assert 'test-prep' not in s.lower()
+(here / 'index.html').write_text(s)
+print('built', len(s), 'bytes')
