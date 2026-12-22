@@ -3,17 +3,17 @@ Run: python3 word-smash-plus/build.py
 Quest data and Sage art come from side-quests/index.html, and shared code from shared/, so they are written once."""
 import re, pathlib
 here = pathlib.Path(__file__).parent
-base = (here / 'word-smash-base.html').read_text()
-mod = (here / 'sq-module.html').read_text()
-sq = (here.parent / 'side-quests' / 'index.html').read_text()
+base = (here / 'word-smash-base.html').read_text(encoding='utf-8')
+mod = (here / 'sq-module.html').read_text(encoding='utf-8')
+sq = (here.parent / 'side-quests' / 'index.html').read_text(encoding='utf-8')
 
 def part(name):
     return re.search(r'<!--%s-->\n(.*?)<!--/%s-->' % (name, name), mod, re.S).group(1)
 
 quests = re.search(r'const QUESTS=(\[.*?\n\]);', sq, re.S).group(1)
 sage = re.search(r'const SAGE=`(.*?)`;', sq, re.S).group(1).replace('class="sage"', 'class="sq-sage"')
-magic = (here.parent / 'shared' / 'sage-magic.html').read_text()
-daily = '<script>\n%s</script>\n' % (here.parent / 'shared' / 'daily-words.js').read_text()
+magic = (here.parent / 'shared' / 'sage-magic.html').read_text(encoding='utf-8')
+daily = '<script>\n%s</script>\n' % (here.parent / 'shared' / 'daily-words.js').read_text(encoding='utf-8')
 js = daily + magic + part('JS').replace('/*QUESTS*/', quests).replace('/*SAGE*/', sage)
 
 def swap(s, old, new):
@@ -32,13 +32,13 @@ SEARCH = ('<meta name="claude:search" content="Word Smash, a word game of Greek,
           'vocabulary trivia quests where Sage the Owl casts wizard spells and earns a pentagon of stars: all at once yearly, or one new quest each month. '
           'Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">')
 s = base
-s = splice(s, '<!-- legal:start -->', '<!-- legal:end -->', '\n' + (here.parent / 'shared' / 'legal.html').read_text())
+s = splice(s, '<!-- legal:start -->', '<!-- legal:end -->', '\n' + (here.parent / 'shared' / 'legal.html').read_text(encoding='utf-8'))
 s = swap(s, '<title>Big Words Quest: Word Smash</title>', '<title>Big Words Quest: Word Smash</title>\n' + SEARCH)
 s = swap(s, '<a href="#frankenword" data-v="frankenword">Frankenword</a>',
          '<a href="#frankenword" data-v="frankenword">Frankenword</a><a href="#side-quests" data-v="side-quests">Side Quests</a>')
-s = swap(s, '<a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads, unlimited practice, the full archive and test-prep packs.</p></a>',
+s = swap(s, '<a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads and test-prep packs.</p></a>',
          '<a class="mode" href="#side-quests"><h3>Side Quests</h3><p>39 subject quests with Sage the Wizard. Astronomy is free; Word Smash+ members get the rest.</p></a>'
-         '<a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads, unlimited practice, the full archive and Side Quests.</p></a>')
+         '<a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads and all Side Quests.</p></a>')
 s = swap(s, '<li>Test-prep packs: SAT, GRE, LSAT and medical terms</li>',
          '<li>Side Quests: all 39 with yearly, or a new one every month with monthly</li>')
 s = swap(s, '<button class="btn-main" style="width:100%;margin-top:16px;opacity:.7;cursor:not-allowed" aria-disabled="true">Coming soon</button>',
@@ -56,5 +56,5 @@ s = swap(s, 'if (a.dataset.v === v) a.setAttribute', 'if (a.dataset.v === (v ===
 s = swap(s, 'if (v === "root-hunt") rhInit(); window.scrollTo(0,0); }',
          'if (v === "root-hunt") rhInit(); if (v === "side-quests") SQ.hub(); if (v === "sq") SQ.quest(location.hash.slice(4)); if (v === "plus") SQ.plus(); window.scrollTo(0,0); }')
 assert 'test-prep' not in s.lower()
-(here / 'index.html').write_text(s)
+(here / 'index.html').write_text(s, encoding='utf-8')
 print('built', len(s), 'bytes')

@@ -1,5 +1,7 @@
 // Checks for the Legal panel (shared/legal.html), shared by shared/magic.check.js and word-smash-plus/tests/plus.check.js.
 // shown(p) describes the panel as the player sees it right now; open(p, ok, name) checks it is open and correct.
+// words that would promise something we have not built
+const BANNED = ['Big Words+', 'unlimited', 'archive', 'streak freeze', 'hints', 'referral', 'test-prep'];
 const shown = p => p.evaluate(() => {
   const el = document.getElementById('legal-panel');
   if (!el) return {exists: false};
@@ -23,10 +25,10 @@ async function open(p, ok, name) {
   ok(s.onTop, name + ': panel is on top of everything');
   ok(s.focus, name + ': focus moves into the panel');
   ok(s.h2.includes('Terms of Service') && s.h2.includes('Privacy Policy'), name + ': headings Terms of Service and Privacy Policy');
-  const need = ['Effective December 22, 2026', 'bigwordsquest@gmail.com', 'Big Words Quest', 'United States', '$29.99', '$4.99', '7-day', 'Astronomy', 'under 13', 'localStorage', 'Google Fonts', 'Wikipedia', 'CC BY-SA', 'Root Hunt best score', 'words and definitions you make', 'takes effect right away', 'standalone Side Quests page doesn’t ask anyone’s age', 'free for players 13 and older in Word Smash'];
+  const need = ['Effective December 22, 2026', 'bigwordsquest@gmail.com', 'Big Words Quest', 'United States', '$29.99', '$4.99', '7-day', 'Astronomy', 'under 13', 'localStorage', 'Google Fonts', 'Wikipedia', 'CC BY-SA', 'Root Hunt best score', 'words and definitions you make', 'takes effect right away', 'standalone Side Quests page doesn’t ask anyone’s age', 'free for players 13 and older in Word Smash', 'your puzzle answers for each day you play', 'word parts mastered and accuracy', 'no new monthly subjects arrive'];
   const missing = need.filter(x => !s.text.includes(x));
   ok(!missing.length, name + ': text names the facts ' + missing.join(' | '));
-  const banned = ['Big Words+', 'unlimited', 'archive', 'streak freeze', 'hints', 'referral', 'test-prep'].filter(x => s.text.toLowerCase().includes(x.toLowerCase()));
+  const banned = BANNED.filter(x => s.text.toLowerCase().includes(x.toLowerCase()));
   ok(!banned.length, name + ': text promises nothing unbuilt ' + banned.join(' | '));
   ok(s.fits, name + ': panel fits the screen with no sideways scroll');
   return s;
@@ -40,4 +42,4 @@ async function close(p, ok, name, how, back) {
   if (back) ok(await p.evaluate(sel => document.activeElement === document.querySelector(sel), back), name + ': focus returns to ' + back);
   return s;
 }
-module.exports = {shown, open, close};
+module.exports = {BANNED, shown, open, close};

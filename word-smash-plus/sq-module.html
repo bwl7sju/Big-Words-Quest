@@ -116,8 +116,9 @@ body.wsplus .ad{display:none}
 .sq-picks button{min-height:44px;max-width:100%;border-radius:12px;border:2px solid var(--line);border-left:6px solid var(--c);background:var(--card2);color:var(--ink);font-weight:700;padding:8px 12px}
 .sq-picks button[aria-pressed="true"]{background:var(--yel);border-color:var(--yel);color:var(--dark)}
 .sq-picks button:disabled{opacity:.45;cursor:default}
+.sq-picks button{scroll-margin-bottom:220px}
 .sq-pickbar{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:12px 0;margin-top:18px;z-index:2}
-.sq-new{background:var(--pink);color:var(--dark);border-radius:14px;padding:10px 14px;font-weight:800;margin-top:12px}
+.sq-new{font-size:16px;background:var(--pink);color:var(--dark);border-radius:14px;padding:10px 14px;font-weight:800;margin-top:12px}
 </style>
 <!--/CSS-->
 <!--HTML-->
@@ -175,11 +176,15 @@ const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return MONTHS[m-1]+' '+d+',
 const FREE='astronomy',PAID=QUESTS.filter(q=>q.id!==FREE);
 const paid=id=>id!==FREE&&Object.prototype.hasOwnProperty.call(byId,id);
 const ids=a=>Array.isArray(a)?[...new Set(a.filter(paid))]:[];
+const isDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+// one entry per subject; a month that is not a positive whole number is renumbered
+const ownedList=a=>a.filter((o,i)=>o&&paid(o.id)&&a.findIndex(x=>x&&x.id===o.id)===i)
+ .map((o,i)=>({id:o.id,month:Number.isInteger(o.month)&&o.month>0?o.month:i+1}));
 function loadM(){
  const s=get('bwq-plus')||{},kept=ids(s.kept);
- if(s.member!==true||!Array.isArray(s.owned)||typeof s.since!=='string')return {member:false,picks:[],owned:[],kept};
- return {member:true,plan:s.plan==='year'?'year':'month',since:s.since,trialEnds:typeof s.trialEnds==='string'?s.trialEnds:null,
-  picks:ids(s.picks).slice(0,5),owned:s.owned.filter(o=>o&&paid(o.id)),skip:Number.isInteger(s.skip)?s.skip:0,kept};
+ if(s.member!==true||!Array.isArray(s.owned)||!isDate(s.since))return {member:false,picks:[],owned:[],kept};
+ return {member:true,plan:s.plan==='year'?'year':'month',since:s.since,trialEnds:isDate(s.trialEnds)?s.trialEnds:null,
+  picks:ids(s.picks).slice(0,5),owned:ownedList(s.owned),skip:Number.isInteger(s.skip)?s.skip:0,kept};
 }
 const saveM=()=>put('bwq-plus',M);
 let M=loadM();
@@ -191,7 +196,8 @@ function unlocked(){
 const owns=id=>unlocked().has(id);
 const picksDue=()=>Math.min(5,PAID.filter(q=>!M.kept.includes(q.id)).length);
 const needPicks=()=>inTrial()&&M.picks.length<picksDue();
-function due(){const [y,m,d]=M.since.split('-').map(Number),n=new Date();let e=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)e--;return Math.min(PAID.length,1+Math.max(0,e)+M.skip)}
+function due(){const [y,m,d]=M.since.split('-').map(Number),n=new Date();let e=(n.getFullYear()-y)*12+(n.getMonth()+1-m);// joined on the 29th-31st: a shorter month's last day counts
+ if(n.getDate()<Math.min(d,new Date(n.getFullYear(),n.getMonth()+1,0).getDate()))e--;return Math.min(PAID.length,1+Math.max(0,e)+M.skip)}
 let fresh=null;
 function sync(){
  document.body.classList.toggle('wsplus',M.member);
@@ -208,6 +214,7 @@ const refresh=()=>{M=loadM();sync()};
 sync();
 function join(plan){
  const d=new Date(),end=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7);
+ ended=false;
  M={member:true,plan,since:today(),trialEnds:plan==='year'?ymd(end):null,picks:[],owned:[],skip:0,kept:M.kept};
  // nothing left to try: no trial needed
  if(plan==='year'&&!picksDue())M.trialEnds=null;
@@ -280,7 +287,8 @@ function hub(){
 function card(q,open){
  if(!open.has(q.id)){
   const why=needPicks()?`Trial: pick ${picksDue()}`:inTrial()?'Unlocks after your trial':M.member?'Arrives in a future month':'Word Smash+ only';
-  return `<div class="sq-card locked" style="--c:${q.c}"><span class="sq-badge">${LOCK}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><span class="sq-lock">${LOCK} ${why}</span></div>`;
+  const tag=M.member?'div':'a'; // free players can follow a locked card to the plans
+  return `<${tag} class="sq-card locked"${M.member?'':' href="#plus"'} style="--c:${q.c}"><span class="sq-badge">${LOCK}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><span class="sq-lock">${LOCK} ${why}</span></${tag}>`;
  }
  const o=M.owned.find(x=>x.id===q.id),badge=q.id===FREE?'Free':o&&M.plan==='month'?`Month<br>${o.month}`:M.kept.includes(q.id)?'Kept':inTrial()?'Trial':'Open';
  const now=new Date(),got=Object.keys(P.spells).filter(k=>k.startsWith(q.id+':')).length,five=DW.today(q,DW.setNo(q,now));
@@ -289,12 +297,14 @@ function card(q,open){
 
 // ---- Word Smash+ page ----
 const DEMO='Preview only. No charge is made.';
-const questLi=(q,tag)=>`<li style="--c:${q.c}"><a href="#sq-${q.id}">${esc(q.name)}</a><span>${tag}</span></li>`;
-const toTop=()=>$('sqPlus').scrollIntoView();
+const questLi=(q,tag)=>`<li style="--c:${q.c}"><a href="#sq-${q.id}">${esc(q.name)}</a><span>${esc(tag)}</span></li>`;
+// after an action re-renders the page: back to the top of the box, focus on its heading
+const toTop=()=>{$('sqPlus').scrollIntoView();$('sqPlus').querySelector('h2').focus({preventScroll:true})};
+let ended=false;
 function plus(){
  refresh();const box=$('sqPlus');
  if(!M.member){
-  box.innerHTML=`${M.kept.length?`<p class="sq-new">Membership ended. You keep ${M.kept.length} unlocked subject${M.kept.length===1?'':'s'}.</p>`:''}
+  box.innerHTML=`${ended||M.kept.length?`<h2 class="sq-new" tabindex="-1">Membership ended. ${M.kept.length?`You keep ${M.kept.length} unlocked subject${M.kept.length===1?'':'s'}.`:'Astronomy is still free.'}</h2>`:''}
   <div class="sq-row"><button class="btn-main" id="sqJoinYear">Start yearly free trial (demo)</button><button id="sqJoinMonth">Join monthly (demo)</button></div>
   <p class="sample" style="margin-top:8px">Yearly: pick 5 subjects for 7 days, then all 39 open. Monthly: a new subject at random each month. Cancel anytime; unlocked subjects stay yours.</p>
   <p class="sample" style="margin-top:8px">${DEMO} Real subscriptions open when the app launches.</p>`;
@@ -307,7 +317,7 @@ function plus(){
  const got=month?M.owned.slice().reverse().map(o=>questLi(byId[o.id],'Month '+o.month)):trial?M.picks.map(id=>questLi(byId[id],'Trial')):[];
  const full=n>=all;
  box.innerHTML=`<div class="sq-member"><div class="sq-stage" id="sqPlusStage"></div><div>
-  <h2 style="font-size:24px">${trial?'Your yearly free trial (demo)':month?'Word Smash+ monthly (demo)':'Word Smash+ yearly (demo)'}</h2>
+  <h2 tabindex="-1" style="font-size:24px">${trial?'Your yearly free trial (demo)':month?'Word Smash+ monthly (demo)':'Word Smash+ yearly (demo)'}</h2>
   <p class="sample" style="margin:4px 0 0">Member since ${esc(fmt(M.since))}${trial?` \u00b7 trial ends ${esc(fmt(M.trialEnds))}, then $29.99 / year`:month?' \u00b7 $4.99 / month':' \u00b7 $29.99 / year'}</p>
   ${fresh&&month?`<p class="sq-new">New quest arrived: ${esc(byId[fresh].name)}!</p>`:''}
   <div class="sq-coll" style="margin-top:12px"><div style="font-weight:700"><b>${n}</b> of ${all} quests unlocked</div><div class="sq-bar"><i style="width:${n/all*100}%"></i></div></div>
@@ -324,11 +334,11 @@ function plus(){
   $('sqYear').onclick=()=>{M.kept=[...unlocked()].filter(paid);M.plan='year';M.trialEnds=null;fresh=null;sync();plus();toTop()};
  }
  if(trial)$('sqEndTrial').onclick=()=>{M.trialEnds=null;sync();plus();toTop()};
- $('sqEnd').onclick=()=>{cancel();plus();toTop()};
+ $('sqEnd').onclick=()=>{cancel();ended=true;plus();toTop()};
 }
 function pickPage(box){
  const want=picksDue(),sel=new Set(M.picks);
- box.innerHTML=`<div id="sqPick"><h2 style="font-size:24px;margin-top:18px">Pick ${want} trial subjects</h2>
+ box.innerHTML=`<div id="sqPick"><h2 tabindex="-1" style="font-size:24px;margin-top:18px">Pick ${want} trial subjects</h2>
   <p class="sample" style="margin:4px 0 0">Play them free until ${esc(fmt(M.trialEnds))}. Then all 39 open. Astronomy is always free.</p>
   ${GROUPS.map(g=>{const list=PAID.filter(q=>q.grp===g);return list.length?`<h3>${g}</h3><div class="sq-picks">${list.map(q=>`<button type="button" data-id="${q.id}" aria-pressed="false" style="--c:${q.c}"${M.kept.includes(q.id)?' disabled':''}>${esc(q.name)}${M.kept.includes(q.id)?' (yours)':''}</button>`).join('')}</div>`:''}).join('')}
   <div class="sq-pickbar"><p id="sqPickN" aria-live="polite" style="margin:0;font-weight:700"></p><div class="sq-row" style="margin-top:8px"><button class="btn-main" id="sqPickGo">Start my trial</button><button id="sqEnd" class="ghost">Cancel trial (demo)</button></div><p class="sample" style="margin:8px 0 0">${DEMO}</p></div></div>`;
@@ -336,7 +346,7 @@ function pickPage(box){
  const paint=()=>{btns.forEach(b=>{const on=sel.has(b.dataset.id);b.setAttribute('aria-pressed',on);b.disabled=M.kept.includes(b.dataset.id)||(!on&&sel.size>=want)});$('sqPickN').textContent=`${sel.size} of ${want} picked`;$('sqPickGo').disabled=sel.size!==want};
  btns.forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!sel.delete(id))sel.add(id);paint()});
  $('sqPickGo').onclick=()=>{if(sel.size!==want)return;M.picks=[...sel];sync();plus();toTop()};
- $('sqEnd').onclick=()=>{cancel();plus();toTop()};
+ $('sqEnd').onclick=()=>{cancel();ended=true;plus();toTop()};
  paint();
 }
 

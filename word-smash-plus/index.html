@@ -145,8 +145,9 @@ body.wsplus .ad{display:none}
 .sq-picks button{min-height:44px;max-width:100%;border-radius:12px;border:2px solid var(--line);border-left:6px solid var(--c);background:var(--card2);color:var(--ink);font-weight:700;padding:8px 12px}
 .sq-picks button[aria-pressed="true"]{background:var(--yel);border-color:var(--yel);color:var(--dark)}
 .sq-picks button:disabled{opacity:.45;cursor:default}
+.sq-picks button{scroll-margin-bottom:220px}
 .sq-pickbar{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:12px 0;margin-top:18px;z-index:2}
-.sq-new{background:var(--pink);color:var(--dark);border-radius:14px;padding:10px 14px;font-weight:800;margin-top:12px}
+.sq-new{font-size:16px;background:var(--pink);color:var(--dark);border-radius:14px;padding:10px 14px;font-weight:800;margin-top:12px}
 </style>
 </head>
 <body>
@@ -226,7 +227,7 @@ section.view{display:none;padding-bottom:48px}section.view.on{display:block}
    <a class="mode" href="#frankenword"><h3>Frankenword Lab</h3><p>Spin a silly word from real parts, write what it means, vote on favorites.</p></a>
    <a class="mode" href="#leagues"><h3>Weekly leagues</h3><p>Earn XP from every puzzle and climb the table.</p></a>
    <a class="mode" href="#profile"><h3>Your stats</h3><p>Streaks, accuracy and how many of the 278 word parts you've mastered.</p></a>
-   <a class="mode" href="#side-quests"><h3>Side Quests</h3><p>39 subject quests with Sage the Wizard. Astronomy is free; Word Smash+ members get the rest.</p></a><a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads, unlimited practice, the full archive and Side Quests.</p></a>
+   <a class="mode" href="#side-quests"><h3>Side Quests</h3><p>39 subject quests with Sage the Wizard. Astronomy is free; Word Smash+ members get the rest.</p></a><a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads and all Side Quests.</p></a>
   </div>
  </div>
 </section>
@@ -408,7 +409,7 @@ section.view{display:none;padding-bottom:48px}section.view.on{display:block}
  <div class="wrap">
   <div class="board">
    <div style="display:flex;align-items:center;gap:16px"><svg width="90" height="112" aria-hidden="true"><use href="#owl"/></svg><div><h1 id="plH" style="font-size:38px">Go <span style="color:var(--pink)">Word Smash+</span></h1><p style="margin:6px 0 0;color:var(--soft)">Every mode. No ads. Learn faster.</p></div></div>
-   <ul class="perks"><li>No ads anywhere</li><li>Unlimited practice rounds and hints</li><li>The full archive of past puzzles</li><li>Side Quests: all 39 with yearly, or a new one every month with monthly</li><li>Streak freezes and detailed stats</li></ul>
+   <ul class="perks"><li>No ads anywhere</li><li>Side Quests: all 39 with yearly, or a new one every month with monthly</li><li>More member features over time</li></ul>
    <div class="plans">
     <div class="plan best"><h3 style="font-size:22px">Yearly</h3><p style="margin:6px 0 0;font-size:26px;font-weight:800;color:var(--yel)">$29.99 / year</p><p class="sample">Best value · 7-day free trial</p><p class="sample">All 39 Side Quests. Try 5 during the trial.</p></div>
     <div class="plan"><h3 style="font-size:22px">Monthly</h3><p style="margin:6px 0 0;font-size:26px;font-weight:800;color:var(--yel)">$4.99 / month</p><p class="sample">Cancel anytime</p><p class="sample">A new Side Quest at random each month.</p></div>
@@ -558,7 +559,7 @@ html.lg-open,html.lg-open body{overflow:hidden}
    <p>If you switch from Monthly to Yearly, all 39 subjects unlock at once, with no free trial. Prices are in US dollars, and taxes may be added where the law requires. Prices may change: we will tell you before a new price applies to your plan, so you can cancel first.</p>
 
    <h3>5. Cancelling</h3>
-   <p>You can cancel anytime, and you won’t be charged again. Cancelling takes effect right away: from that moment you are a free player, so ads come back and no new subjects arrive (on Monthly, the monthly subjects stop at once). Subjects you have already unlocked stay playable, and their daily word sets keep changing. If you cancel during the 7-day free trial, you are not charged and you keep none of the trial subjects.</p>
+   <p>You can cancel anytime, and you won’t be charged again. Cancelling takes effect right away: from that moment you are a free player, so ads come back and no new monthly subjects arrive. Subjects you have already unlocked stay playable, and their daily word sets keep changing. If you cancel during the 7-day free trial, you are not charged and you keep none of the trial subjects.</p>
    <p>For now, your membership and progress are saved only in your browser (see the Privacy Policy). Clearing your browser’s site data, or playing on another device, does not carry them over.</p>
 
    <h3>6. Refunds</h3>
@@ -594,7 +595,7 @@ html.lg-open,html.lg-open body{overflow:hidden}
    <h3>What is saved, and where</h3>
    <p>The game saves these things in your browser’s local storage (localStorage), on your device:</p>
    <ul>
-    <li>Word Smash: your level, today’s puzzle answers, your days played, streak, scores and weekly points, and your Root Hunt best score each day.</li>
+    <li>Word Smash: your level, your puzzle answers for each day you play, word parts mastered and accuracy, your days played, streak, scores and weekly points, and your Root Hunt best score each day.</li>
     <li>Frankenword: the words and definitions you make, and your vote.</li>
     <li>Side Quests: your quest progress, best scores and the spells you’ve learned.</li>
     <li>Word Smash+: your membership (preview) state, plan and unlocked subjects.</li>
@@ -1550,11 +1551,15 @@ const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return MONTHS[m-1]+' '+d+',
 const FREE='astronomy',PAID=QUESTS.filter(q=>q.id!==FREE);
 const paid=id=>id!==FREE&&Object.prototype.hasOwnProperty.call(byId,id);
 const ids=a=>Array.isArray(a)?[...new Set(a.filter(paid))]:[];
+const isDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+// one entry per subject; a month that is not a positive whole number is renumbered
+const ownedList=a=>a.filter((o,i)=>o&&paid(o.id)&&a.findIndex(x=>x&&x.id===o.id)===i)
+ .map((o,i)=>({id:o.id,month:Number.isInteger(o.month)&&o.month>0?o.month:i+1}));
 function loadM(){
  const s=get('bwq-plus')||{},kept=ids(s.kept);
- if(s.member!==true||!Array.isArray(s.owned)||typeof s.since!=='string')return {member:false,picks:[],owned:[],kept};
- return {member:true,plan:s.plan==='year'?'year':'month',since:s.since,trialEnds:typeof s.trialEnds==='string'?s.trialEnds:null,
-  picks:ids(s.picks).slice(0,5),owned:s.owned.filter(o=>o&&paid(o.id)),skip:Number.isInteger(s.skip)?s.skip:0,kept};
+ if(s.member!==true||!Array.isArray(s.owned)||!isDate(s.since))return {member:false,picks:[],owned:[],kept};
+ return {member:true,plan:s.plan==='year'?'year':'month',since:s.since,trialEnds:isDate(s.trialEnds)?s.trialEnds:null,
+  picks:ids(s.picks).slice(0,5),owned:ownedList(s.owned),skip:Number.isInteger(s.skip)?s.skip:0,kept};
 }
 const saveM=()=>put('bwq-plus',M);
 let M=loadM();
@@ -1566,7 +1571,8 @@ function unlocked(){
 const owns=id=>unlocked().has(id);
 const picksDue=()=>Math.min(5,PAID.filter(q=>!M.kept.includes(q.id)).length);
 const needPicks=()=>inTrial()&&M.picks.length<picksDue();
-function due(){const [y,m,d]=M.since.split('-').map(Number),n=new Date();let e=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)e--;return Math.min(PAID.length,1+Math.max(0,e)+M.skip)}
+function due(){const [y,m,d]=M.since.split('-').map(Number),n=new Date();let e=(n.getFullYear()-y)*12+(n.getMonth()+1-m);// joined on the 29th-31st: a shorter month's last day counts
+ if(n.getDate()<Math.min(d,new Date(n.getFullYear(),n.getMonth()+1,0).getDate()))e--;return Math.min(PAID.length,1+Math.max(0,e)+M.skip)}
 let fresh=null;
 function sync(){
  document.body.classList.toggle('wsplus',M.member);
@@ -1583,6 +1589,7 @@ const refresh=()=>{M=loadM();sync()};
 sync();
 function join(plan){
  const d=new Date(),end=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7);
+ ended=false;
  M={member:true,plan,since:today(),trialEnds:plan==='year'?ymd(end):null,picks:[],owned:[],skip:0,kept:M.kept};
  // nothing left to try: no trial needed
  if(plan==='year'&&!picksDue())M.trialEnds=null;
@@ -1670,7 +1677,8 @@ function hub(){
 function card(q,open){
  if(!open.has(q.id)){
   const why=needPicks()?`Trial: pick ${picksDue()}`:inTrial()?'Unlocks after your trial':M.member?'Arrives in a future month':'Word Smash+ only';
-  return `<div class="sq-card locked" style="--c:${q.c}"><span class="sq-badge">${LOCK}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><span class="sq-lock">${LOCK} ${why}</span></div>`;
+  const tag=M.member?'div':'a'; // free players can follow a locked card to the plans
+  return `<${tag} class="sq-card locked"${M.member?'':' href="#plus"'} style="--c:${q.c}"><span class="sq-badge">${LOCK}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><span class="sq-lock">${LOCK} ${why}</span></${tag}>`;
  }
  const o=M.owned.find(x=>x.id===q.id),badge=q.id===FREE?'Free':o&&M.plan==='month'?`Month<br>${o.month}`:M.kept.includes(q.id)?'Kept':inTrial()?'Trial':'Open';
  const now=new Date(),got=Object.keys(P.spells).filter(k=>k.startsWith(q.id+':')).length,five=DW.today(q,DW.setNo(q,now));
@@ -1679,12 +1687,14 @@ function card(q,open){
 
 // ---- Word Smash+ page ----
 const DEMO='Preview only. No charge is made.';
-const questLi=(q,tag)=>`<li style="--c:${q.c}"><a href="#sq-${q.id}">${esc(q.name)}</a><span>${tag}</span></li>`;
-const toTop=()=>$('sqPlus').scrollIntoView();
+const questLi=(q,tag)=>`<li style="--c:${q.c}"><a href="#sq-${q.id}">${esc(q.name)}</a><span>${esc(tag)}</span></li>`;
+// after an action re-renders the page: back to the top of the box, focus on its heading
+const toTop=()=>{$('sqPlus').scrollIntoView();$('sqPlus').querySelector('h2').focus({preventScroll:true})};
+let ended=false;
 function plus(){
  refresh();const box=$('sqPlus');
  if(!M.member){
-  box.innerHTML=`${M.kept.length?`<p class="sq-new">Membership ended. You keep ${M.kept.length} unlocked subject${M.kept.length===1?'':'s'}.</p>`:''}
+  box.innerHTML=`${ended||M.kept.length?`<h2 class="sq-new" tabindex="-1">Membership ended. ${M.kept.length?`You keep ${M.kept.length} unlocked subject${M.kept.length===1?'':'s'}.`:'Astronomy is still free.'}</h2>`:''}
   <div class="sq-row"><button class="btn-main" id="sqJoinYear">Start yearly free trial (demo)</button><button id="sqJoinMonth">Join monthly (demo)</button></div>
   <p class="sample" style="margin-top:8px">Yearly: pick 5 subjects for 7 days, then all 39 open. Monthly: a new subject at random each month. Cancel anytime; unlocked subjects stay yours.</p>
   <p class="sample" style="margin-top:8px">${DEMO} Real subscriptions open when the app launches.</p>`;
@@ -1697,7 +1707,7 @@ function plus(){
  const got=month?M.owned.slice().reverse().map(o=>questLi(byId[o.id],'Month '+o.month)):trial?M.picks.map(id=>questLi(byId[id],'Trial')):[];
  const full=n>=all;
  box.innerHTML=`<div class="sq-member"><div class="sq-stage" id="sqPlusStage"></div><div>
-  <h2 style="font-size:24px">${trial?'Your yearly free trial (demo)':month?'Word Smash+ monthly (demo)':'Word Smash+ yearly (demo)'}</h2>
+  <h2 tabindex="-1" style="font-size:24px">${trial?'Your yearly free trial (demo)':month?'Word Smash+ monthly (demo)':'Word Smash+ yearly (demo)'}</h2>
   <p class="sample" style="margin:4px 0 0">Member since ${esc(fmt(M.since))}${trial?` \u00b7 trial ends ${esc(fmt(M.trialEnds))}, then $29.99 / year`:month?' \u00b7 $4.99 / month':' \u00b7 $29.99 / year'}</p>
   ${fresh&&month?`<p class="sq-new">New quest arrived: ${esc(byId[fresh].name)}!</p>`:''}
   <div class="sq-coll" style="margin-top:12px"><div style="font-weight:700"><b>${n}</b> of ${all} quests unlocked</div><div class="sq-bar"><i style="width:${n/all*100}%"></i></div></div>
@@ -1714,11 +1724,11 @@ function plus(){
   $('sqYear').onclick=()=>{M.kept=[...unlocked()].filter(paid);M.plan='year';M.trialEnds=null;fresh=null;sync();plus();toTop()};
  }
  if(trial)$('sqEndTrial').onclick=()=>{M.trialEnds=null;sync();plus();toTop()};
- $('sqEnd').onclick=()=>{cancel();plus();toTop()};
+ $('sqEnd').onclick=()=>{cancel();ended=true;plus();toTop()};
 }
 function pickPage(box){
  const want=picksDue(),sel=new Set(M.picks);
- box.innerHTML=`<div id="sqPick"><h2 style="font-size:24px;margin-top:18px">Pick ${want} trial subjects</h2>
+ box.innerHTML=`<div id="sqPick"><h2 tabindex="-1" style="font-size:24px;margin-top:18px">Pick ${want} trial subjects</h2>
   <p class="sample" style="margin:4px 0 0">Play them free until ${esc(fmt(M.trialEnds))}. Then all 39 open. Astronomy is always free.</p>
   ${GROUPS.map(g=>{const list=PAID.filter(q=>q.grp===g);return list.length?`<h3>${g}</h3><div class="sq-picks">${list.map(q=>`<button type="button" data-id="${q.id}" aria-pressed="false" style="--c:${q.c}"${M.kept.includes(q.id)?' disabled':''}>${esc(q.name)}${M.kept.includes(q.id)?' (yours)':''}</button>`).join('')}</div>`:''}).join('')}
   <div class="sq-pickbar"><p id="sqPickN" aria-live="polite" style="margin:0;font-weight:700"></p><div class="sq-row" style="margin-top:8px"><button class="btn-main" id="sqPickGo">Start my trial</button><button id="sqEnd" class="ghost">Cancel trial (demo)</button></div><p class="sample" style="margin:8px 0 0">${DEMO}</p></div></div>`;
@@ -1726,7 +1736,7 @@ function pickPage(box){
  const paint=()=>{btns.forEach(b=>{const on=sel.has(b.dataset.id);b.setAttribute('aria-pressed',on);b.disabled=M.kept.includes(b.dataset.id)||(!on&&sel.size>=want)});$('sqPickN').textContent=`${sel.size} of ${want} picked`;$('sqPickGo').disabled=sel.size!==want};
  btns.forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!sel.delete(id))sel.add(id);paint()});
  $('sqPickGo').onclick=()=>{if(sel.size!==want)return;M.picks=[...sel];sync();plus();toTop()};
- $('sqEnd').onclick=()=>{cancel();plus();toTop()};
+ $('sqEnd').onclick=()=>{cancel();ended=true;plus();toTop()};
  paint();
 }
 
