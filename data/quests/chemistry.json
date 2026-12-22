@@ -48,7 +48,7 @@
   {"word":"Indicator","meaning":"A substance that changes color to signal a change in acidity or the end of a reaction."},
   {"word":"Electrolysis","meaning":"Using a current to force a chemical change, such as splitting water.","q":"In 1807 Humphry Davy used it to isolate which two metals?","a":["Potassium and sodium","Gold and silver","Iron and copper","Tin and lead"],"spell":"Current Cleaver!","src":"Humphry Davy"},
   {"word":"Chromatography","meaning":"Separating a mixture by how fast its parts travel through a material.","q":"Botanist Mikhail Tsvet developed this method to separate what?","a":["Plant pigments","Blood proteins","Metal ores","Perfume oils"],"spell":"Rainbow Race!","src":"Chromatography"},
-  {"word":"Reagent","meaning":"A chemical added to cause or test for a reaction."},
+  {"word":"Reagent","meaning":"A chemical of known purity that a lab keeps in stock for running tests and analyses."},
   {"word":"Colloid","meaning":"A blend with tiny particles spread evenly that do not settle, such as milk or fog."},
   {"word":"Anode","meaning":"The electrode where electrons are given up by a substance."},
   {"word":"Desiccant","meaning":"A drying agent that soaks up moisture.","q":"Which one commonly fills the little “do not eat” packets in shoe boxes?","a":["Silica gel","Table salt","Baking soda","Chalk"],"spell":"Damp Drinker!","src":"Silica gel"},
