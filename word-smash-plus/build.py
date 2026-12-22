@@ -1,6 +1,6 @@
 """Build word-smash-plus/index.html = Word Smash base + Side Quests module.
 Run: python3 word-smash-plus/build.py
-Quest data and Sage art come from side-quests/index.html so they are written once."""
+Quest data and Sage art come from side-quests/index.html, and shared code from shared/, so they are written once."""
 import re, pathlib
 here = pathlib.Path(__file__).parent
 base = (here / 'word-smash-base.html').read_text()
@@ -13,7 +13,8 @@ def part(name):
 quests = re.search(r'const QUESTS=(\[.*?\n\]);', sq, re.S).group(1)
 sage = re.search(r'const SAGE=`(.*?)`;', sq, re.S).group(1).replace('class="sage"', 'class="sq-sage"')
 magic = (here.parent / 'shared' / 'sage-magic.html').read_text()
-js = magic + part('JS').replace('/*QUESTS*/', quests).replace('/*SAGE*/', sage)
+daily = '<script>\n%s</script>\n' % (here.parent / 'shared' / 'daily-words.js').read_text()
+js = daily + magic + part('JS').replace('/*QUESTS*/', quests).replace('/*SAGE*/', sage)
 
 def swap(s, old, new):
     assert s.count(old) == 1, 'expected exactly one: ' + old[:70]

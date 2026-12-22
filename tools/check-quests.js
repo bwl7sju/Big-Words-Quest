@@ -17,6 +17,7 @@ files.forEach(f => {
 });
 const text = s => typeof s === 'string' && s.trim() !== '';
 const lower = s => String(s).trim().toLowerCase();
+const clean = v => typeof v === 'string' ? !/[^\P{Cc}\n\r]/u.test(v) : !v || typeof v !== 'object' || Object.values(v).every(clean);
 const distinct = list => new Set(list.map(lower)).size === list.length;
 const picked = q => !only.length || only.includes(q.file);
 only.forEach(id => ok(quests.some(q => q.file === id), 'no data file for ' + id));
@@ -35,6 +36,7 @@ if (!only.length) {
 quests.filter(picked).forEach(q => {
   const id = q.file;
   ok(q.id === id, id + ' id matches file name');
+  ok(clean(q), id + ' has no control characters');
   ok(text(q.name) && text(q.c) && text(q.blurb), id + ' has name, colour, blurb');
   ok(GROUPS.includes(q.grp), id + ' group ' + q.grp + ' exists');
   ok(Array.isArray(q.src) && q.src.length > 0, id + ' has sources');
