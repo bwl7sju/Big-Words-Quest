@@ -114,7 +114,7 @@
    <div>
     <p style="margin:0 0 10px;color:var(--yel);font-weight:800">Big Words+ members only</p>
     <h1 id="sqH">Side Quests with Sage the Wizard</h1>
-    <p class="sq-lead">22 subject quests, 5 big words each. Study the words, answer the trivia, and Sage casts a spell for every right answer. Members get a new quest at random every month until they've collected them all.</p>
+    <p class="sq-lead">39 subject quests, 5 big words each. Study the words, answer the trivia, and Sage casts a spell for every right answer. Members get a new quest at random every month until they've collected them all.</p>
     <div id="sqStatus"></div>
    </div>
    <div class="sq-stage" id="sqHubStage"></div>
@@ -137,7 +137,7 @@
 <script>
 {
 const QUESTS=/*QUESTS*/;
-const GROUPS=['Science','Building and making','Art','Word parts','Money','Places','History','Pop culture','Nature'];
+const GROUPS=['Science','Nature','Space','Math and logic','Technology','People and society','Building and making','Art','Money','Places','History','Pop culture'];
 const FUMBLES=[
 ['f-fizzle','Fizzle-dee-dud!','The wand sputters out a sad puff of smoke.'],
 ['f-hat','Hat-a-Flop-a!','Sage\u2019s hat flops right down over the eyes.'],
@@ -203,9 +203,9 @@ function hub(){
  M=loadM();sync();
  const n=M.member?M.owned.length:0;
  $('sqStatus').innerHTML=M.member
-  ?`<div class="sq-coll"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700"><span><b>${n}</b> of 22 quests collected</span><span class="sample">Member since ${esc(fmt(M.since))}</span></div><div class="sq-bar"><i style="width:${n/22*100}%"></i></div></div><a class="sq-cta" href="#plus" style="border:2px solid var(--line);color:var(--ink)">Manage membership</a>`
+  ?`<div class="sq-coll"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700"><span><b>${n}</b> of ${QUESTS.length} quests collected</span><span class="sample">Member since ${esc(fmt(M.since))}</span></div><div class="sq-bar"><i style="width:${n/QUESTS.length*100}%"></i></div></div><a class="sq-cta" href="#plus" style="border:2px solid var(--line);color:var(--ink)">Manage membership</a>`
   :`<a class="sq-cta btn-main" href="#plus">Join Big Words+ to unlock</a><p class="sample" style="margin:8px 0 0">Free players keep the daily Word Smash puzzle, Root Hunt and Frankenword.</p>`;
- const hs=$('sqHubStage');stage(hs,M.member?(n<22?`Your next quest arrives next month, apprentice. ${22-n} still to collect!`:'You collected every quest. My spellbook is complete!'):'These quests are for Big Words+ members. Join, and I\u2019ll conjure your first one!');
+ const hs=$('sqHubStage');stage(hs,M.member?(n<QUESTS.length?`Your next quest arrives next month, apprentice. ${QUESTS.length-n} still to collect!`:'You collected every quest. My spellbook is complete!'):'These quests are for Big Words+ members. Join, and I\u2019ll conjure your first one!');
  hs.querySelector('.sq-sage').classList.add('suitup');
  $('sqGroups').innerHTML=GROUPS.map(g=>`<div class="sq-grp"><h2>${g}</h2><div class="sq-grid">${QUESTS.filter(q=>q.grp===g).map(card).join('')}</div></div>`).join('');
 }
@@ -227,17 +227,17 @@ function plus(){
  const n=M.owned.length,last=M.owned[n-1],lq=byId[last.id];
  box.innerHTML=`<div class="sq-member"><div class="sq-stage" id="sqPlusStage"></div><div>
   <h2 style="font-size:24px">You're a Big Words+ member (demo)</h2>
-  <p class="sample" style="margin:4px 0 0">Member since ${esc(fmt(M.since))} · month ${n} of 22</p>
+  <p class="sample" style="margin:4px 0 0">Member since ${esc(fmt(M.since))} · month ${n} of ${QUESTS.length}</p>
   ${fresh?`<p class="sq-new">New quest arrived: ${esc(byId[fresh].name)}!</p>`:''}
-  <div class="sq-coll" style="margin-top:12px"><div style="font-weight:700"><b>${n}</b> of 22 quests collected</div><div class="sq-bar"><i style="width:${n/22*100}%"></i></div></div>
+  <div class="sq-coll" style="margin-top:12px"><div style="font-weight:700"><b>${n}</b> of ${QUESTS.length} quests collected</div><div class="sq-bar"><i style="width:${n/QUESTS.length*100}%"></i></div></div>
   <ul class="sq-got">${M.owned.slice().reverse().map(o=>{const q=byId[o.id];return `<li style="--c:${q.c}"><a href="#sq-${q.id}">${esc(q.name)}</a><span>Month ${o.month}</span></li>`}).join('')}</ul>
-  <div class="sq-row"><button id="sqSkip"${n>=22?' disabled':''}>${n>=22?'All 22 collected':'Skip to next month (demo)'}</button><button id="sqEnd" class="ghost">End demo membership</button></div>
+  <div class="sq-row"><button id="sqSkip"${n>=QUESTS.length?' disabled':''}>${n>=QUESTS.length?`All ${QUESTS.length} collected`:'Skip to next month (demo)'}</button><button id="sqEnd" class="ghost">End demo membership</button></div>
   <p class="sample" style="margin-top:8px">Preview only. No charge is made. Each month, a quest you don't have yet is picked at random.</p>
  </div></div>`;
  const ps=$('sqPlusStage');stage(ps,fresh?`*Poof!* Your new quest is ${lq.name}!`:`Next month I\u2019ll conjure another quest for you.`);
  document.querySelector('#v-plus').style.setProperty('--qc',lq.c);
  if(fresh){const f=fresh;fresh=null;setTimeout(()=>cast(ps,'New quest: '+byId[f].name+'!',byId[f].c),150)}
- $('sqSkip').onclick=()=>{if(M.owned.length>=22)return;M.skip++;sync();plus()};
+ $('sqSkip').onclick=()=>{if(M.owned.length>=QUESTS.length)return;M.skip++;sync();plus()};
  $('sqEnd').onclick=()=>{M={member:false};put('bwq-plus',M);plus()};
 }
 

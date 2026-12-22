@@ -14,21 +14,21 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   ok(await p.locator('nav.modes a[href="#side-quests"]').count() === 1, 'nav has Side Quests tab');
   ok(!(await p.content()).toLowerCase().includes('test-prep'), 'no test-prep text anywhere');
   await p.goto(URL + '#side-quests'); await p.waitForTimeout(300);
-  ok(await p.locator('.sq-card.locked').count() === 22, 'non-member sees 22 locked quests');
+  ok(await p.locator('.sq-card.locked').count() === 39, 'non-member sees 39 locked quests');
   if (shots) await p.screenshot({path: shots + '/hub-free.png'});
   await p.goto(URL + '#sq-geology'); await p.waitForTimeout(300);
   ok(await p.evaluate(() => location.hash) === '#side-quests', 'locked quest redirects to hub');
   await p.goto(URL + '#plus'); await p.waitForTimeout(300);
-  ok(await p.getByText('A new Side Quest every month until you\u2019ve collected all 22').count() >= 1, 'perk text present');
+  ok(await p.getByText('A new Side Quest every month until you\u2019ve collected all 39').count() >= 1, 'perk text present');
   if (shots) await p.screenshot({path: shots + '/plus-free.png'});
   await p.click('#sqJoin'); await p.waitForTimeout(300);
   let owned = await p.evaluate(() => JSON.parse(localStorage.getItem('bwq-plus')).owned);
   ok(owned.length === 1 && owned[0].month === 1, 'join gives month 1 quest');
   if (shots) await p.screenshot({path: shots + '/joined.png'});
-  for (let i = 0; i < 25; i++) { const btn = p.locator('#sqSkip'); if (await btn.isDisabled()) break; await btn.click(); }
+  for (let i = 0; i < 45; i++) { const btn = p.locator('#sqSkip'); if (await btn.isDisabled()) break; await btn.click(); }
   owned = await p.evaluate(() => JSON.parse(localStorage.getItem('bwq-plus')).owned);
-  ok(owned.length === 22 && new Set(owned.map(o => o.id)).size === 22, 'skipping collects all 22, no duplicates');
-  ok(await p.locator('#sqSkip').isDisabled(), 'skip disabled after 22');
+  ok(owned.length === 39 && new Set(owned.map(o => o.id)).size === 39, 'skipping collects all 39, no duplicates');
+  ok(await p.locator('#sqSkip').isDisabled(), 'skip disabled after 39');
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('bwq-plus')); s.owned = s.owned.slice(0, 3); s.skip = 2; localStorage.setItem('bwq-plus', JSON.stringify(s)); });
   const first = owned[0].id;
   await p.goto(URL + '#sq-' + first); await p.waitForTimeout(500);
@@ -42,10 +42,17 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++
   if (shots) await p.screenshot({path: shots + '/hub-member.png', fullPage: true});
   await p.goto(URL + '#plus'); await p.waitForTimeout(200); await p.click('#sqEnd'); await p.waitForTimeout(200);
   await p.goto(URL + '#side-quests'); await p.waitForTimeout(300);
-  ok(await p.locator('.sq-card.locked').count() === 22, 'ending membership locks all again');
+  ok(await p.locator('.sq-card.locked').count() === 39, 'ending membership locks all again');
+  const o = await b.newPage(); o.on('pageerror', e => errs.push(e.message));
+  await o.addInitScript(() => { localStorage.setItem('bwq-age', '"ok"'); localStorage.setItem('bwq-plus', JSON.stringify({member: true, since: '2026-12-01', skip: 0, owned: [{id: 'prefix', month: 1}, {id: 'geology', month: 2}]})); });
+  await o.goto(URL + '#side-quests'); await o.waitForTimeout(400);
+  const un = await o.locator('.sq-card:not(.locked)').count(), pre = await o.locator('a[href="#sq-prefix"]').count();
+  ok(un === 1 && pre === 0, 'old Prefixes quest dropped, member keeps Geology (' + un + ',' + pre + ')');
+  ok(!(await o.locator('.sq-grp h2').allTextContents()).includes('Word parts'), 'no Word parts group');
+  await o.close();
   await p.evaluate(() => localStorage.setItem('bwq-plus', '{broken'));
   await p.goto(URL + '#side-quests'); await p.waitForTimeout(300);
-  ok(await p.locator('.sq-card.locked').count() === 22, 'corrupt membership data treated as free');
+  ok(await p.locator('.sq-card.locked').count() === 39, 'corrupt membership data treated as free');
   const m = await b.newPage({viewport: {width: 390, height: 844}});
   m.on('pageerror', e => errs.push(e.message));
   await m.addInitScript(() => { localStorage.setItem('bwq-age', '"ok"'); });
