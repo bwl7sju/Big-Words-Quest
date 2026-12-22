@@ -101,7 +101,7 @@
   {"word":"Transect","meaning":"A straight line across an area along which observations are recorded."},
   {"word":"Halophyte","meaning":"A plant that thrives in salty soil or water."},
   {"word":"Biogeography","meaning":"The study of where living things are found around the world and why.","q":"The Wallace Line separates animals typical of Asia from those linked to which region?","a":["Australia","Africa","Europe","South America"],"spell":"Map of Life!","src":"Wallace Line"},
-  {"word":"Marine snow","meaning":"A steady drift of tiny bits of dead material sinking from the upper ocean.","q":"Which explorer named this drifting shower after watching it from a deep-diving bathysphere?","a":["William Beebe","Jacques Cousteau","Auguste Piccard","Robert Ballard"],"spell":"Deep Flurry!","src":"Marine snow"},
+  {"word":"Marine snow","meaning":"A steady drift of tiny bits of dead material sinking from the upper ocean.","q":"What name is given to the soft mud on the deep seafloor that uneaten bits of this material become part of?","a":["Ooze","Loam","Loess","Peat"],"spell":"Deep Flurry!","src":"Marine snow"},
   {"word":"Xerophyte","meaning":"A plant built to survive with very little water."},
   {"word":"Hydrophyte","meaning":"A plant adapted to living in water or in soaked soil."},
   {"word":"Nitrification","meaning":"The step in which soil microbes turn ammonia into a form plants readily take up."},
