@@ -1,5 +1,5 @@
-"""Rewrite the QUESTS block (from data/quests/*.json) and the daily engine (from shared/daily-words.js)
-in side-quests/index.html, then build Word Smash+.
+"""Rewrite the QUESTS block (from data/quests/*.json), the daily engine (from shared/daily-words.js)
+and the Legal panel (from shared/legal.html) in side-quests/index.html, then build Word Smash+.
 Run: python3 tools/build-quests.py"""
 import json, pathlib, re, subprocess, sys
 
@@ -59,6 +59,7 @@ engine = (root / 'shared' / 'daily-words.js').read_text(encoding='utf-8')
 html = page.read_text(encoding='utf-8')
 html = splice(html, START, END, block)
 html = splice(html, '<!-- daily-words:start -->', '<!-- daily-words:end -->', '\n<script>\n%s</script>\n' % engine)
+html = splice(html, '<!-- legal:start -->', '<!-- legal:end -->', '\n' + (root / 'shared' / 'legal.html').read_text(encoding='utf-8'))
 page.write_text(html, encoding='utf-8')
 print('wrote %d quests to %s' % (len(quests), page.relative_to(root)))
 subprocess.run([sys.executable, str(root / 'word-smash-plus' / 'build.py')], check=True)

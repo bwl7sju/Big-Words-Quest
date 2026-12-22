@@ -20,11 +20,19 @@ def swap(s, old, new):
     assert s.count(old) == 1, 'expected exactly one: ' + old[:70]
     return s.replace(old, new)
 
+def splice(s, start, end, inner):
+    """Replace the one block from start to end with start + inner + end."""
+    assert s.count(start) == 1 and s.count(end) == 1, 'expected exactly one %s ... %s block' % (start, end)
+    new, n = re.subn(re.escape(start) + '.*?' + re.escape(end), lambda m: start + inner + end, s, flags=re.S)
+    assert n == 1, 'expected exactly one %s ... %s block' % (start, end)
+    return new
+
 SEARCH = ('<meta name="claude:search" content="Word Smash, a word game of Greek, Latin and English prefixes and suffixes '
           'with a free daily puzzle, Root Hunt, Frankenword and a free Astronomy Side Quest. Word Smash+ members unlock 39 subject '
           'vocabulary trivia quests where Sage the Owl casts wizard spells and earns a pentagon of stars: all at once yearly, or one new quest each month. '
           'Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">')
 s = base
+s = splice(s, '<!-- legal:start -->', '<!-- legal:end -->', '\n' + (here.parent / 'shared' / 'legal.html').read_text())
 s = swap(s, '<title>Big Words Quest: Word Smash</title>', '<title>Big Words Quest: Word Smash</title>\n' + SEARCH)
 s = swap(s, '<a href="#frankenword" data-v="frankenword">Frankenword</a>',
          '<a href="#frankenword" data-v="frankenword">Frankenword</a><a href="#side-quests" data-v="side-quests">Side Quests</a>')

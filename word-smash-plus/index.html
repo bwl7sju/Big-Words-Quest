@@ -473,7 +473,7 @@ body.u13{background:#FFF7EC}body.u13 .kids{display:block}body.u13 #topbar,body.u
    <p id="kScore" style="font-size:18px"></p>
    <button id="kAgain" style="background:transparent;color:#2A1640;border-color:#2A1640">Play today's words again</button>
   </div>
-  <p style="text-align:center;color:#5A4A60;font-size:14px;margin-top:28px">This version doesn't save anything about you.</p>
+  <p style="text-align:center;color:#5A4A60;font-size:14px;margin-top:28px">This version doesn't save anything about you. <a href="#legal" style="color:#2A1640">Terms and Privacy</a></p>
  </div>
 </div>
 
@@ -494,16 +494,190 @@ body.u13{background:#FFF7EC}body.u13 .kids{display:block}body.u13 #topbar,body.u
    <div><label for="gY">Year</label><select id="gY"><option value="">Year</option></select></div>
   </div>
   <button class="btn-main" id="gGo" style="width:100%;margin-top:18px" disabled>Continue</button>
-  <p class="sample" style="margin:10px 0 0">We don't show your birthday to anyone.</p>
+  <p class="sample" style="margin:10px 0 0">We don't save or show your birthday. <a href="#legal" style="color:inherit">Terms and Privacy</a></p>
  </div>
 </div>
 
 <footer style="border-top:1px solid var(--line);padding:24px 0 40px">
  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--quiet);font-size:14px">
   <p style="margin:0">Big Words Quest · Word Smash. Word parts from the Big Words Quest list.</p>
-  <p style="margin:0">Questions or sponsorships: <a href="mailto:bigwordsquest@gmail.com" style="color:inherit">bigwordsquest@gmail.com</a></p>
+  <p style="margin:0">Questions or sponsorships: <a href="mailto:bigwordsquest@gmail.com" style="color:inherit">bigwordsquest@gmail.com</a> · <a href="#legal" style="color:inherit">Terms and Privacy</a></p>
  </div>
 </footer>
+
+<!-- legal:start -->
+<style>
+/* Legal panel (#legal): Terms of Service + Privacy Policy, one source for Word Smash and Side Quests */
+.lg{position:fixed;inset:0;z-index:1000;background:rgba(11,6,16,.94);display:flex;justify-content:center;padding:0}
+.lg[hidden]{display:none}
+html.lg-open,html.lg-open body{overflow:hidden}
+.lg-box{position:relative;width:100%;max-width:760px;height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:#24152F;color:#FFF7FB;border-inline:2px solid #3A2550;font:16px/1.6 Inter,system-ui,sans-serif;text-align:left;outline:none}
+.lg-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:#2F1D3D;border-bottom:1px solid #3A2550}
+.lg-head h1{margin:0;font:800 24px/1.1 Outfit,system-ui,sans-serif;color:#FFF7FB}
+.lg-head p{margin:2px 0 0;color:#C9B6D3;font-size:13px}
+.lg-close{flex:none;min-height:44px;border-radius:14px;border:2px solid #FF5C93;background:#FF5C93;color:#1B0F24;font:800 16px Inter,system-ui,sans-serif;padding:8px 18px;cursor:pointer}
+.lg-body{padding:8px 20px 48px}
+.lg h2{margin:28px 0 4px;font:800 28px/1.1 Outfit,system-ui,sans-serif;color:#FFD23F}
+.lg h3{margin:22px 0 6px;font:800 18px/1.2 Outfit,system-ui,sans-serif;color:#FFF7FB}
+.lg p,.lg li{margin:0 0 10px;color:#E6D7EE;overflow-wrap:anywhere}
+.lg ul{margin:0 0 10px;padding-left:22px}
+.lg a{color:#FFD23F}
+.lg .lg-note{background:#2F1D3D;border:2px solid #3A2550;border-radius:14px;padding:12px 14px;color:#FFF7FB}
+.lg-close:focus-visible,.lg a:focus-visible{outline:3px solid #FFD23F;outline-offset:2px}
+.lg-box:focus-visible{outline:3px solid #FFD23F;outline-offset:-3px}
+@media(max-width:480px){.lg-box{border-inline:0}.lg-head,.lg-body{padding-inline:16px}.lg h2{font-size:24px}}
+</style>
+<!-- not id="legal": a fragment target would steal focus from the panel -->
+<div class="lg" id="legal-panel" role="dialog" aria-modal="true" aria-labelledby="lgTitle" hidden>
+ <div class="lg-box" tabindex="-1">
+  <div class="lg-head">
+   <div><h1 id="lgTitle">Legal</h1><p>Big Words Quest · Effective December 22, 2026</p></div>
+   <button type="button" class="lg-close">Close</button>
+  </div>
+  <div class="lg-body">
+   <p class="lg-note">Payments are not live yet. Joining Word Smash+ today is a preview and no charge is made. Subscriptions open when the app launches. Before payments or real ads start, we will update this page to name the payment processor and any ad partners.</p>
+
+   <h2>Terms of Service</h2>
+   <p>Effective December 22, 2026</p>
+
+   <h3>1. Who we are</h3>
+   <p>Big Words Quest (“we”, “us”) makes the word game Word Smash, its paid membership Word Smash+, and the Side Quests vocabulary quests. By playing, you agree to these Terms and to the Privacy Policy below. If you don’t agree, please don’t use the game.</p>
+
+   <h3>2. Who can play</h3>
+   <p>Anyone can play free Word Smash. Players under 13 get a kids version that shows no ads and saves nothing about them. Word Smash+ is for players 13 and older. If you are under 18, you need a parent’s or guardian’s permission to join Word Smash+, and they agree to these Terms for you.</p>
+
+   <h3>3. Free Word Smash</h3>
+   <p>Free Word Smash includes the daily prefix and suffix puzzle, Root Hunt and Frankenword. The Astronomy Side Quest is free for everyone. Free players see space set aside for ads. We may change, add or remove free features at any time.</p>
+
+   <h3>4. Word Smash+</h3>
+   <p>Word Smash+ is a paid membership. Members get the Side Quests (39 subjects in all) and no ads. More member features may be added over time. There are two plans:</p>
+   <ul>
+    <li><b>Yearly: $29.99 / year.</b> It starts with a 7-day free trial. During the trial you choose 5 Side Quest subjects to play. When the trial ends, all 39 subjects open and the yearly payment starts. It renews each year until you cancel.</li>
+    <li><b>Monthly: $4.99 / month.</b> One new Side Quest subject, chosen at random, unlocks when you join, and one more each month you stay a member. It renews each month until you cancel.</li>
+   </ul>
+   <p>If you switch from Monthly to Yearly, all 39 subjects unlock at once, with no free trial. Prices are in US dollars, and taxes may be added where the law requires. Prices may change: we will tell you before a new price applies to your plan, so you can cancel first.</p>
+
+   <h3>5. Cancelling</h3>
+   <p>You can cancel anytime, and you won’t be charged again. Subjects you have already unlocked stay playable, and their daily word sets keep changing. No new subjects arrive, and you may see ads again as a free player. If you cancel during the 7-day free trial, you are not charged and you keep none of the trial subjects.</p>
+   <p>For now, your membership and progress are saved only in your browser (see the Privacy Policy). Clearing your browser’s site data, or playing on another device, does not carry them over.</p>
+
+   <h3>6. Refunds</h3>
+   <p>There are no refunds after a payment, including for part of a month or year, except where the law requires one. The 7-day free trial is the way to try Word Smash+ before you pay. If you buy through an app store, that store’s refund rules apply.</p>
+
+   <h3>7. Ads</h3>
+   <p>Free players see ad spaces. Word Smash+ members and the kids version show no ads. Today these spaces are placeholders: no ad network is connected.</p>
+
+   <h3>8. Fair play</h3>
+   <p>Please don’t copy, resell or republish the game or its content, use cheating tools or bots, or try to break, overload or attack the site.</p>
+
+   <h3>9. Our content</h3>
+   <p>The game, its design, Sage the Owl, the word lists, puzzles and questions belong to Big Words Quest. Word meanings are written in our own words. Trivia facts are drawn from Wikipedia articles, which are linked in each subject’s Sources line. They may contain mistakes, so please don’t rely on the game as a reference. Wikipedia text is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA license</a>. If you spot a mistake, tell us at the email below.</p>
+
+   <h3>10. No warranty</h3>
+   <p>The game is provided “as is” and “as available”. We don’t promise it will always work, be free of mistakes, or be available.</p>
+
+   <h3>11. Limit on our liability</h3>
+   <p>As far as the law allows, Big Words Quest is not liable for indirect or unexpected losses, or for lost progress or data. Our total liability for any claim is limited to what you paid us for Word Smash+ in the 12 months before the claim.</p>
+
+   <h3>12. Changes and law</h3>
+   <p>We may change these Terms. When we do, we will post the new version here with a new effective date. If you keep playing after that, the new Terms apply. These Terms are governed by the laws of the United States.</p>
+
+   <h3>13. Contact</h3>
+   <p>Questions? Email <a href="mailto:bigwordsquest@gmail.com">bigwordsquest@gmail.com</a>.</p>
+
+   <h2>Privacy Policy</h2>
+   <p>Effective December 22, 2026</p>
+
+   <h3>The short version</h3>
+   <p>There are no accounts. Your progress stays in your own browser and is never sent to us. We don’t sell data, and we don’t track you across other sites.</p>
+
+   <h3>What is saved, and where</h3>
+   <p>The game saves your progress, spells, scores, level, membership (preview) state and your age band in your browser’s local storage (localStorage), on your device. Nothing is sent to us, and we can’t see it.</p>
+
+   <h3>Your birthday</h3>
+   <p>Word Smash asks for your birth month and year only to choose the right version. It saves only whether you are under 13 or 13 and older. Your birthday itself is not saved or sent anywhere.</p>
+
+   <h3>Children</h3>
+   <p>Players under 13 get the kids version. It shows no ads and doesn’t save progress or anything else about the player. The only thing kept is the note that this browser should open the kids version. We don’t knowingly collect personal information from children. A parent can reset it by clearing the site data.</p>
+
+   <h3>Deleting your data</h3>
+   <p>Clear this site’s data (or cookies and site data) in your browser settings. That removes your progress, membership state and age band from that browser.</p>
+
+   <h3>Outside services</h3>
+   <ul>
+    <li><b>Google Fonts</b> loads the game’s fonts, so Google receives your IP address and browser information.</li>
+    <li>The pages are hosted on <b>claude.ai</b> and <b>GitHub Pages</b>. Their providers may log visits, such as your IP address.</li>
+    <li>Links to <b>Wikipedia</b> open an outside site with its own privacy policy.</li>
+   </ul>
+   <p>Each of these follows its own privacy policy.</p>
+
+   <h3>Payments and ads</h3>
+   <p>Payments and real ads are not live yet. Before they start, we will update this policy to name the payment processor and any ad partners, and to explain what they receive.</p>
+
+   <h3>Changes</h3>
+   <p>We may change this policy. We will post the new version here with a new effective date.</p>
+
+   <h3>Contact</h3>
+   <p>Big Words Quest, <a href="mailto:bigwordsquest@gmail.com">bigwordsquest@gmail.com</a>.</p>
+  </div>
+ </div>
+</div>
+<script>
+// Legal panel: #legal opens it over whatever is on screen; Close or Escape goes back. It handles #legal itself,
+// so the page's own hash routing never sees it (this listener is added before the page's).
+(function () {
+  var el = document.getElementById('legal-panel'), box = el.querySelector('.lg-box'), btn = el.querySelector('.lg-close');
+  var back = null, prev = '', viaHash = false, swallow = null, made = [];
+  function show() {
+    if (!el.hidden) return;
+    back = document.activeElement;
+    for (var i = 0; i < document.body.children.length; i++) {
+      var c = document.body.children[i];
+      if (c !== el && !c.inert && c.tagName !== 'SCRIPT' && c.tagName !== 'STYLE') { c.inert = true; made.push(c); }
+    }
+    el.hidden = false; document.documentElement.classList.add('lg-open');
+    void el.offsetWidth; box.scrollTop = 0; btn.focus();
+  }
+  function hide() {
+    if (el.hidden) return;
+    el.hidden = true; document.documentElement.classList.remove('lg-open');
+    made.forEach(function (c) { c.inert = false; }); made = []; void el.offsetWidth;
+    if (back && back.focus && document.contains(back)) back.focus({preventScroll: true});
+    back = null;
+  }
+  function close() {
+    if (el.hidden) return;
+    if (viaHash) { swallow = prev; hide(); history.back(); }
+    else {
+      hide();
+      // opened by a #legal link from outside: drop #legal without a reload, leaving the screen underneath as it is
+      try { history.replaceState(history.state, '', prev || location.href.split('#')[0]); } catch (e) { location.hash = prev; }
+    }
+  }
+  addEventListener('hashchange', function (e) {
+    if (location.hash === '#legal') {
+      e.stopImmediatePropagation();
+      if (el.hidden) { prev = new URL(e.oldURL).hash; viaHash = true; show(); }
+      return;
+    }
+    if (swallow !== null) { var s = swallow; swallow = null; if (location.hash === s) { e.stopImmediatePropagation(); return; } }
+    if (!el.hidden) { var same = location.hash === prev; hide(); if (same) e.stopImmediatePropagation(); }
+  }, true);
+  btn.addEventListener('click', close);
+  document.addEventListener('keydown', function (e) {
+    if (el.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = [].slice.call(el.querySelectorAll('a[href],button')), a = document.activeElement;
+    if (!el.contains(a) || a === box) { e.preventDefault(); (e.shiftKey ? f[f.length - 1] : f[0]).focus(); }
+    else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    else if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+  }, true);
+  function boot() { if (location.hash === '#legal') { prev = ''; viaHash = false; show(); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot);
+})();
+</script>
+<!-- legal:end -->
 
 <script>
 // Daily engine: which 5 words of a Side Quest are today's, and what each one asks.

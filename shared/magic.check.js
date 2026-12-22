@@ -246,6 +246,56 @@ async function daily(b) {
   await p.context().close();
   ok(errs.length === 0, 'daily: no page errors ' + errs.join(' | '));
 }
+// Side Quests: Legal panel from the footer and #legal, and the hero's free-sample wording.
+async function legal(b) {
+  const L = require('./legal.testkit.js');
+  const file = 'file://' + root + '/side-quests/index.html', html = fs.readFileSync(root + '/side-quests/index.html', 'utf8');
+  const errs = [];
+  const open = async (hash, save) => {
+    const p = await b.newPage({viewport: {width: 390, height: 844}});
+    p.on('pageerror', e => errs.push(e.message));
+    if (save) await p.addInitScript(s => localStorage.setItem('bwq-side-quests', s), JSON.stringify(save));
+    await p.goto(file + hash); await p.waitForTimeout(300);
+    return p;
+  };
+  const on = p => p.locator('section.view.on').getAttribute('id');
+  ok((html.match(/id="legal-panel"/g) || []).length === 1 && html.includes('<!-- legal:start -->') && html.includes('<!-- legal:end -->'), 'legal: one panel spliced between legal markers');
+  // footer, from the vocabulary list
+  let p = await open('#words');
+  ok(await p.locator('footer a[href="#legal"]').count() === 1, 'legal: footer links to Legal');
+  await p.click('footer a[href="#legal"]'); await p.waitForTimeout(200);
+  await L.open(p, ok, 'legal footer');
+  if (shots) await p.screenshot({path: shots + '/legal-side-quests.png'});
+  await L.close(p, ok, 'legal footer', 'Close', 'footer a[href="#legal"]');
+  ok(await p.evaluate(() => location.hash) === '#words' && await on(p) === 'v-words', 'legal footer: Close goes back to the vocabulary list');
+  await p.close();
+  // mid-quest: opening and closing Legal keeps the question where it was
+  p = await open('#q-astronomy');
+  await p.click('#begin'); await p.click('.opts button[data-o="0"]'); await p.waitForTimeout(300);
+  const before = await p.locator('#qPanel').innerHTML();
+  await p.evaluate(() => { location.hash = 'legal'; }); await p.waitForTimeout(200);
+  ok((await L.shown(p)).on && await on(p) === 'v-quest', 'legal quest: #legal opens over the quest');
+  await L.close(p, ok, 'legal quest', 'Escape');
+  ok(await p.evaluate(() => location.hash) === '#q-astronomy' && await p.locator('#qPanel').innerHTML() === before, 'legal quest: the quest is where the player left it');
+  await p.close();
+  // #legal on load: over the map, Close shows the map
+  p = await open('#legal');
+  await L.open(p, ok, 'legal load');
+  await L.close(p, ok, 'legal load', 'Close');
+  ok(await on(p) === 'v-map' && await p.evaluate(() => location.hash) !== '#legal', 'legal load: Close shows the quest map');
+  await p.close();
+  // hero: free sample link first, Join Word Smash+ last; "1 quest cleared"
+  p = await open('#map', {best: {'astronomy:0': 5}, spells: {}, done: {}});
+  const lead = p.locator('#v-map .hero .lead');
+  ok(await lead.locator('a[href="#q-astronomy"]').count() === 1 && (await lead.locator('a[href="#q-astronomy"]').innerText()).includes('Astronomy is free'), 'hero: "Astronomy is free" links to the Astronomy quest');
+  ok((await lead.innerText()).trim().endsWith('Join Word Smash+ to play all 39 subjects.'), 'hero: Join Word Smash+ comes last');
+  ok((await p.locator('.tally div').first().innerText()).replace(/\s+/g, ' ').trim() === '1 quest cleared', 'hero: "1 quest cleared", not "1 quests"');
+  await p.close();
+  p = await open('#map');
+  ok((await p.locator('.tally div').first().innerText()).replace(/\s+/g, ' ').trim() === '0 quests cleared', 'hero: "0 quests cleared"');
+  await p.close();
+  ok(errs.length === 0, 'legal: no page errors ' + errs.join(' | '));
+}
 (async () => {
   const b = await chromium.launch();
   await run(b, 'side-quests', 'file://' + root + '/side-quests/index.html#q-astronomy', () => {},
@@ -257,6 +307,7 @@ async function daily(b) {
   }, {stage: '#sqStage', begin: '#sqBegin', opt: '.sq-opts button', next: '#sqNext', again: '#sqAgain'});
   await daily(b);
   await teaser(b);
+  await legal(b);
   await b.close();
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 })();

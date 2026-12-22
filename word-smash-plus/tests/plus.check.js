@@ -293,6 +293,88 @@ async function plans(b) {
   await p.context().close();
   ok(errs.length === 0, 'plans: no page errors ' + errs.join(' | '));
 }
+// Legal panel: from the footer, the birthday question, the kids view, a #legal link and the home page.
+async function legal(b) {
+  const L = require('../../shared/legal.testkit.js');
+  const errs = [];
+  const open = async (hash, {age = 'ok', width = 390, url = URL} = {}) => {
+    const ctx = await b.newContext({viewport: {width, height: 844}});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errs.push(e.message));
+    if (age) await p.addInitScript(a => { if (!localStorage.getItem('bwq-age')) localStorage.setItem('bwq-age', a); }, JSON.stringify(age));
+    await p.goto(url + hash); await p.waitForTimeout(300);
+    return p;
+  };
+  const html = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
+  ok((html.match(/id="legal-panel"/g) || []).length === 1 && html.includes('<!-- legal:start -->') && html.includes('<!-- legal:end -->'), 'legal: one panel spliced between legal markers');
+
+  // footer, on a phone, from a game screen
+  let p = await open('#play');
+  ok(await p.locator('footer a[href="#legal"]').count() === 1, 'legal: footer links to Legal');
+  await p.click('footer a[href="#legal"]'); await p.waitForTimeout(200);
+  await L.open(p, ok, 'legal footer');
+  if (shots) await p.screenshot({path: shots + '/legal-phone.png'});
+  await L.close(p, ok, 'legal footer', 'Close', 'footer a[href="#legal"]');
+  ok(await p.evaluate(() => location.hash) === '#play' && await p.locator('#v-play').evaluate(e => e.classList.contains('on')), 'legal footer: Close goes back to the game screen');
+  // Escape, and opening by changing the hash
+  await p.evaluate(() => { location.hash = 'legal'; }); await p.waitForTimeout(200);
+  ok((await L.shown(p)).on && await p.locator('#v-play').evaluate(e => e.classList.contains('on')), 'legal: #legal opens the panel over the current screen');
+  await L.close(p, ok, 'legal hash', 'Escape');
+  ok(await p.evaluate(() => location.hash) === '#play', 'legal hash: Escape goes back to #play');
+  await p.context().close();
+
+  // birthday question, before an age is chosen
+  p = await open('', {age: null});
+  ok(await p.locator('#gate.on').count() === 1, 'legal gate: birthday question shown');
+  ok(await p.locator('#gate a[href="#legal"]').count() === 1, 'legal gate: birthday question links to Legal');
+  await p.click('#gate a[href="#legal"]'); await p.waitForTimeout(200);
+  await L.open(p, ok, 'legal gate');
+  if (shots) await p.screenshot({path: shots + '/legal-gate.png'});
+  await L.close(p, ok, 'legal gate', 'Escape', '#gate a[href="#legal"]');
+  ok(await p.locator('#gate.on').count() === 1 && await p.evaluate(() => localStorage.getItem('bwq-age')) === null, 'legal gate: back at the birthday question, nothing saved');
+  await p.context().close();
+
+  // #legal on load, before an age is chosen: shown above the birthday overlay
+  p = await open('#legal', {age: null});
+  await L.open(p, ok, 'legal gate load');
+  await L.close(p, ok, 'legal gate load', 'Close');
+  ok(await p.locator('#gate.on').count() === 1, 'legal gate load: Close shows the birthday question');
+  await p.context().close();
+
+  // kids view
+  p = await open('', {age: 'u13'});
+  ok(await p.locator('.kids a[href="#legal"]').isVisible(), 'legal kids: kids view links to Legal');
+  await p.click('.kids a[href="#legal"]'); await p.waitForTimeout(200);
+  await L.open(p, ok, 'legal kids');
+  if (shots) await p.screenshot({path: shots + '/legal-kids.png'});
+  await L.close(p, ok, 'legal kids', 'Close', '.kids a[href="#legal"]');
+  ok(await p.locator('#kids').isVisible(), 'legal kids: back in the kids view');
+  await p.context().close();
+
+  // #legal on load for a player who already answered: panel over Home, Close shows Home
+  p = await open('#legal', {width: 1200});
+  await L.open(p, ok, 'legal load');
+  await L.close(p, ok, 'legal load', 'Close');
+  ok(await p.locator('#v-home').evaluate(e => e.classList.contains('on')) && await p.evaluate(() => location.hash) !== '#legal', 'legal load: Close shows Home');
+  await p.context().close();
+
+  // home page: has a Legal link and passes #legal through to Word Smash (served over http so the folder URL works)
+  const root = path.resolve(__dirname, '..', '..'), home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  ok(home.includes('href="word-smash-plus/#legal"'), 'legal home: home page links to Legal');
+  const srv = require('http').createServer((q, r) => {
+    let f = path.join(root, decodeURIComponent(q.url.split('?')[0]));
+    if (!f.startsWith(root)) { r.writeHead(403); return r.end(); }
+    if (f.endsWith('/')) f += 'index.html';
+    fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); r.end(); } else { r.writeHead(200, {'content-type': 'text/html'}); r.end(d); } });
+  });
+  await new Promise(res => srv.listen(0, '127.0.0.1', res));
+  p = await open('#legal', {url: 'http://127.0.0.1:' + srv.address().port + '/index.html'});
+  await p.waitForTimeout(500);
+  ok(p.url().includes('/word-smash-plus/#legal'), 'legal home: #legal goes on to Word Smash');
+  await L.open(p, ok, 'legal home');
+  await p.context().close(); srv.close();
+  ok(errs.length === 0, 'legal: no page errors ' + errs.join(' | '));
+}
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({viewport: {width: 1200, height: 900}});
@@ -311,6 +393,7 @@ async function plans(b) {
   await p.close();
   await plans(b);
   await daily(b);
+  await legal(b);
   await b.close();
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 })();
