@@ -45,7 +45,7 @@
   {"word":"Amoeba","meaning":"A single-celled creature that keeps changing its shape as it creeps along.","q":"What are the temporary bulges it moves with called?","a":["Pseudopods","Cilia","Flagella","Tentacles"],"spell":"Blob Stretch!","src":"Amoeba"},
   {"word":"Diphtheria","meaning":"A bacterial throat infection that can form a thick coating and block breathing."},
   {"word":"Botulism","meaning":"A rare paralyzing illness often linked to badly preserved food."},
-  {"word":"Ringworm","meaning":"A fungal skin infection that makes a circular, itchy rash; no worm is involved."},
+  {"word":"Ringworm","meaning":"A fungal skin infection that makes a round, itchy rash."},
   {"word":"Paramecium","meaning":"A single-celled pond dweller covered in tiny beating hairs.","q":"Because of its shape, it was long nicknamed the what animalcule?","a":["Slipper","Bell","Trumpet","Sun"],"spell":"Pond Glide!","src":"Paramecium"},
   {"word":"Diatom","meaning":"A microscopic alga with a beautifully patterned, rigid wall.","q":"What is the wall of this alga made of?","a":["Silica","Chalk","Cellulose","Chitin"],"spell":"Glass House Glint!","src":"Diatom"},
   {"word":"Antigen","meaning":"A molecule that the immune system recognizes and reacts against."},
