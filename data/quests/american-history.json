@@ -34,7 +34,7 @@
   {"word":"Casualty","meaning":"A person killed, wounded or missing in a war or disaster."},
   {"word":"Musket","meaning":"A long gun loaded through the muzzle, carried by foot soldiers before the rifle."},
   {"word":"Tomahawk","meaning":"A light hand axe used as a tool and weapon by many Native American peoples."},
-  {"word":"Pony Express","meaning":"A short-lived mail service that relayed letters by riders on horseback.","q":"Its route ran from St. Joseph, Missouri, west to which city?","a":["Sacramento","Denver","Santa Fe","Portland"],"spell":"Saddlebag Sprint!","src":"Pony Express"},
+  {"word":"Pony Express","meaning":"A short-lived mail service that relayed letters by riders on horseback.","q":"Its route ran from St. Joseph west to which city?","a":["Sacramento","Denver","Santa Fe","Portland"],"spell":"Saddlebag Sprint!","src":"Pony Express"},
   {"word":"Wagon train","meaning":"A line of covered vehicles traveling together, often carrying settlers west.","q":"The Oregon Trail’s main starting point was the town of Independence, in which state?","a":["Missouri","Kansas","Iowa","Illinois"],"spell":"Rolling Canvas!","src":"Oregon Trail"},
   {"word":"Jim Crow","meaning":"The system of laws and customs that enforced racial separation in the South."},
   {"word":"Trapper","meaning":"A person who caught wild animals for their pelts, often far from any town."},
