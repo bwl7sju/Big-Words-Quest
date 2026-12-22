@@ -134,6 +134,165 @@ async function daily(b) {
   await p.context().close();
   ok(errs.length === 0, 'daily: no page errors ' + errs.join(' | '));
 }
+// Membership plans: free, yearly (5-subject trial), monthly, cancel, old saves, ads.
+async function plans(b) {
+  const errs = [];
+  const open = async (hash, {time = '2026-12-22T12:00:00', save, width = 1200, age = 'ok'} = {}) => {
+    const ctx = await b.newContext({viewport: {width, height: 844}});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errs.push(e.message));
+    await p.clock.setFixedTime(new Date(time));
+    // seeded before load (a write just before reload() can be lost on file://)
+    await p.addInitScript(([a, m]) => {
+      if (localStorage.getItem('bwq-age')) return;
+      localStorage.setItem('bwq-age', a); if (m) localStorage.setItem('bwq-plus', m);
+    }, [JSON.stringify(age), typeof save === 'string' ? save : save ? JSON.stringify(save) : null]);
+    await p.goto(URL + hash); await p.waitForTimeout(250);
+    return p;
+  };
+  const go = async (p, hash) => { await p.evaluate(h => { location.hash = h; }, hash); await p.waitForTimeout(150); };
+  const state = p => p.evaluate(() => JSON.parse(localStorage.getItem('bwq-plus')));
+  const openIds = async p => { await go(p, 'home'); await go(p, 'side-quests'); return (await p.locator('#sqGroups a.sq-card').evaluateAll(a => a.map(x => x.getAttribute('href').slice(4)))).sort(); };
+  const locks = p => p.locator('.sq-card.locked .sq-lock').allInnerTexts();
+  const hub = p => p.locator('#v-side-quests .sq-hero').innerText();
+  const shownAds = p => p.evaluate(() => [...document.querySelectorAll('.ad')].filter(e => getComputedStyle(e).display !== 'none').length);
+  const wide = p => p.evaluate(() => document.documentElement.scrollWidth);
+  const pick = async (p, ids) => { for (const id of ids) await p.click('#sqPick button[data-id="' + id + '"]'); };
+  const five = ['geology', 'chemistry', 'cities', 'finance', 'birds'];
+  const same = (a, c) => JSON.stringify([...a].sort()) === JSON.stringify([...c].sort());
+
+  // free player
+  let p = await open('#home');
+  ok(await p.title() === 'Big Words Quest: Word Smash', 'title is Big Words Quest: Word Smash');
+  ok(!(await p.content()).includes('Big Words+'), 'no "Big Words+" anywhere');
+  ok((await p.locator('.logo b').innerText()).trim() === 'Word Smash', 'logo says Word Smash');
+  const ads = await p.locator('.ad').count();
+  ok(ads === 2 && await shownAds(p) === 2, 'free player sees ad space');
+  ok(same(await openIds(p), ['astronomy']) && await p.locator('.sq-card.locked').count() === 38, 'free: only Astronomy open, 38 locked');
+  ok((await locks(p)).every(t => t.trim() === 'Word Smash+ only'), 'free: locked cards say Word Smash+ only');
+  ok((await hub(p)).includes('Astronomy is free'), 'free: hub says Astronomy is free');
+  await go(p, 'sq-astronomy');
+  ok(await p.evaluate(() => location.hash) === '#sq-astronomy' && await p.locator('#sqBegin').count() === 1, 'free player can open #sq-astronomy');
+  await go(p, 'sq-geology');
+  ok(await p.evaluate(() => location.hash) === '#side-quests', 'locked quest redirects to hub');
+  await go(p, 'plus');
+  ok(await p.locator('#sqJoinYear').count() === 1 && await p.locator('#sqJoinMonth').count() === 1, 'two plan buttons');
+  ok((await p.locator('#v-plus').innerText()).includes('Preview only. No charge is made.'), 'demo is labelled');
+  if (shots) await p.screenshot({path: shots + '/plus-free.png', fullPage: true});
+
+  // monthly
+  await p.click('#sqJoinMonth'); await p.waitForTimeout(150);
+  let m = await state(p);
+  ok(m.plan === 'month' && m.owned.length === 1 && m.owned[0].month === 1 && m.owned[0].id !== 'astronomy' && m.trialEnds === null, 'monthly join gives 1 random subject');
+  ok(await shownAds(p) === 0, 'member sees no ad space');
+  await p.click('#sqSkip');
+  m = await state(p);
+  ok(m.owned.length === 2 && new Set(m.owned.map(o => o.id)).size === 2, 'skip month gives a second subject');
+  ok((await openIds(p)).length === 3 && (await locks(p)).every(t => t.trim() === 'Arrives in a future month'), 'monthly: owned plus Astronomy open, others arrive later');
+  ok((await hub(p)).includes('3 of 39'), 'monthly: hub counts 3 of 39');
+  await go(p, 'plus'); await p.click('#sqEnd'); await p.waitForTimeout(150);
+  const kept2 = m.owned.map(o => o.id);
+  m = await state(p);
+  ok(m.member === false && same(m.kept, kept2), 'monthly cancel keeps unlocked subjects');
+  ok(await shownAds(p) === 2, 'ads return after cancelling');
+  ok(same(await openIds(p), [...kept2, 'astronomy']) && (await hub(p)).includes('keep'), 'cancelled: kept subjects stay playable and hub says so');
+  await go(p, 'sq-' + kept2[0]);
+  ok(await p.locator('#sqBegin').count() === 1, 'cancelled: kept subject deep link opens');
+  await go(p, 'plus'); await p.click('#sqJoinMonth'); await p.waitForTimeout(150);
+  m = await state(p);
+  ok(m.owned.length === 1 && !kept2.includes(m.owned[0].id) && same(m.kept, kept2) && (await openIds(p)).length === 4, 'rejoin monthly adds a new subject on top of kept, no duplicates');
+  for (let i = 0; i < 45; i++) { await go(p, 'plus'); if (await p.locator('#sqSkip').isDisabled()) break; await p.click('#sqSkip'); }
+  m = await state(p);
+  ok(new Set([...m.kept, ...m.owned.map(o => o.id)]).size === 38 && m.kept.length + m.owned.length === 38 && await p.locator('#sqSkip').isDisabled(), 'skipping collects all, then skip is disabled');
+  await p.context().close();
+
+  // monthly -> yearly
+  p = await open('#plus');
+  await p.click('#sqJoinMonth'); await p.click('#sqYear'); await p.waitForTimeout(150);
+  m = await state(p);
+  ok(m.plan === 'year' && m.trialEnds === null && (await openIds(p)).length === 39, 'monthly to yearly unlocks all 39 at once');
+  await go(p, 'plus'); await p.click('#sqEnd'); await p.waitForTimeout(150);
+  ok((await openIds(p)).length === 39, 'yearly cancel keeps all 39');
+  // rejoining with everything kept: nothing to pick or add
+  await go(p, 'plus'); await p.click('#sqJoinMonth'); await p.waitForTimeout(150);
+  ok((await state(p)).owned.length === 0 && await p.locator('#sqEnd').count() === 1, 'rejoin monthly with all kept works');
+  await p.click('#sqEnd'); await p.click('#sqJoinYear'); await p.waitForTimeout(150);
+  ok(await p.locator('#sqPick').count() === 0 && (await openIds(p)).length === 39, 'rejoin yearly with all kept skips picking');
+  await p.context().close();
+
+  // yearly trial
+  p = await open('#plus', {width: 390});
+  await p.click('#sqJoinYear'); await p.waitForTimeout(150);
+  m = await state(p);
+  ok(m.plan === 'year' && m.since === '2026-12-22' && m.trialEnds === '2026-12-29' && m.picks.length === 0, 'yearly join starts a 7-day trial');
+  ok(await p.locator('#sqPick button[data-id]').count() === 38 && await p.locator('#sqPick button[data-id="astronomy"]').count() === 0, 'pick-5 screen lists the 38 non-free subjects');
+  ok(await p.locator('#sqPick h3').count() === 12, 'pick-5 screen is grouped');
+  ok(await wide(p) <= 390, 'pick-5 screen: no sideways scroll on phone');
+  await go(p, 'side-quests');
+  ok((await locks(p)).every(t => t.trim() === 'Trial: pick 5') && (await openIds(p)).length === 1, 'before picking: only Astronomy, cards say Trial: pick 5');
+  await go(p, 'plus'); await pick(p, five.slice(0, 4));
+  ok(await p.locator('#sqPickGo').isDisabled(), 'confirm disabled at 4');
+  await pick(p, five.slice(4));
+  ok(await p.locator('#sqPickGo').isEnabled() && await p.locator('#sqPick button[data-id="insects"]').isDisabled(), 'confirm enabled at 5, a sixth cannot be added');
+  await pick(p, ['birds']);
+  ok(await p.locator('#sqPickGo').isDisabled() && await p.locator('#sqPick button[data-id="insects"]').isEnabled(), 'unpicking frees a slot');
+  await pick(p, ['birds']);
+  if (shots) await p.screenshot({path: shots + '/pick5.png'});
+  await p.click('#sqPickGo'); await p.waitForTimeout(150);
+  ok(await wide(p) <= 390, 'trial plans page: no sideways scroll on phone');
+  ok(same(await openIds(p), [...five, 'astronomy']), 'trial: exactly the 5 picks plus Astronomy');
+  ok((await hub(p)).includes('December 29, 2026'), 'trial: hub shows the end date');
+  await go(p, 'sq-insects');
+  ok(await p.evaluate(() => location.hash) === '#side-quests', 'trial: unpicked subject stays locked');
+  // cancel during trial
+  await go(p, 'plus'); await p.click('#sqEnd'); await p.waitForTimeout(150);
+  ok(same(await openIds(p), ['astronomy']) && (await state(p)).kept.length === 0, 'cancel during trial keeps only Astronomy');
+  // end trial (demo), then cancel
+  await go(p, 'plus'); await p.click('#sqJoinYear'); await pick(p, five); await p.click('#sqPickGo');
+  await p.click('#sqEndTrial'); await p.waitForTimeout(150);
+  ok((await state(p)).trialEnds === null && (await openIds(p)).length === 39, 'demo End trial unlocks all 39');
+  ok((await hub(p)).includes('All 39'), 'yearly: hub says all 39');
+  await go(p, 'plus');
+  ok(await wide(p) <= 390, 'yearly plans page: no sideways scroll on phone');
+  await p.click('#sqEnd'); await p.waitForTimeout(150);
+  ok((await openIds(p)).length === 39 && (await state(p)).kept.length === 38 && (await state(p)).member === false, 'cancel after trial keeps all 39');
+  await p.context().close();
+
+  // trial ends by date while the page is closed
+  const trial = {member: true, plan: 'year', since: '2026-12-01', trialEnds: '2026-12-08', picks: five, owned: [], skip: 0, kept: []};
+  p = await open('#side-quests', {time: '2026-12-07T23:00:00', save: trial});
+  ok((await openIds(p)).length === 6, 'day 7: still in trial');
+  await p.context().close();
+  p = await open('#side-quests', {time: '2026-12-08T09:00:00', save: trial});
+  ok((await openIds(p)).length === 39 && (await state(p)).trialEnds === null, 'on the trialEnds date the next load has all 39');
+  await p.context().close();
+  p = await open('#sq-insects', {save: trial});
+  ok(await p.locator('#sqBegin').count() === 1, 'expired trial: deep link to any subject opens');
+  await p.context().close();
+
+  // old saves
+  p = await open('#side-quests', {save: {member: true, since: '2026-12-01', owned: [{id: 'geology', month: 1}], skip: 0}});
+  ok(same(await openIds(p), ['astronomy', 'geology']), 'old save loads as a member with Geology');
+  m = await state(p);
+  ok(m.plan === 'month' && m.trialEnds === null && Array.isArray(m.kept) && Array.isArray(m.picks), 'old save becomes monthly');
+  await p.context().close();
+  p = await open('#side-quests', {save: {member: true, since: '2026-12-01', skip: 0, owned: [{id: 'prefix', month: 1}, {id: 'geology', month: 2}]}});
+  ok(same(await openIds(p), ['astronomy', 'geology']), 'old Prefixes quest dropped, member keeps Geology');
+  ok(!(await p.locator('.sq-grp h2').allTextContents()).includes('Word parts'), 'no Word parts group');
+  await p.context().close();
+  p = await open('#side-quests', {save: {member: true, plan: 'year', since: 5, kept: 'x'}});
+  ok((await openIds(p)).length === 1, 'corrupt membership data treated as free');
+  await p.context().close();
+  p = await open('#side-quests', {save: '{broken'});
+  ok((await openIds(p)).length === 1, 'unreadable membership data treated as free');
+  await p.context().close();
+
+  // kids view: no ads
+  p = await open('#home', {age: 'u13'});
+  ok(await p.locator('.ad:visible').count() === 0, 'kids view shows no ads');
+  await p.context().close();
+  ok(errs.length === 0, 'plans: no page errors ' + errs.join(' | '));
+}
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({viewport: {width: 1200, height: 900}});
@@ -142,54 +301,15 @@ async function daily(b) {
   await p.goto(URL + '#home'); await p.waitForTimeout(400);
   ok(await p.locator('nav.modes a[href="#side-quests"]').count() === 1, 'nav has Side Quests tab');
   ok(!(await p.content()).toLowerCase().includes('test-prep'), 'no test-prep text anywhere');
-  await p.goto(URL + '#side-quests'); await p.waitForTimeout(300);
-  ok(await p.locator('.sq-card.locked').count() === 39, 'non-member sees 39 locked quests');
-  if (shots) await p.screenshot({path: shots + '/hub-free.png'});
-  await p.goto(URL + '#sq-geology'); await p.waitForTimeout(300);
-  ok(await p.evaluate(() => location.hash) === '#side-quests', 'locked quest redirects to hub');
-  await p.goto(URL + '#plus'); await p.waitForTimeout(300);
-  ok(await p.getByText('A new Side Quest every month until you\u2019ve collected all 39').count() >= 1, 'perk text present');
-  if (shots) await p.screenshot({path: shots + '/plus-free.png'});
-  await p.click('#sqJoin'); await p.waitForTimeout(300);
-  let owned = await p.evaluate(() => JSON.parse(localStorage.getItem('bwq-plus')).owned);
-  ok(owned.length === 1 && owned[0].month === 1, 'join gives month 1 quest');
-  if (shots) await p.screenshot({path: shots + '/joined.png'});
-  for (let i = 0; i < 45; i++) { const btn = p.locator('#sqSkip'); if (await btn.isDisabled()) break; await btn.click(); }
-  owned = await p.evaluate(() => JSON.parse(localStorage.getItem('bwq-plus')).owned);
-  ok(owned.length === 39 && new Set(owned.map(o => o.id)).size === 39, 'skipping collects all 39, no duplicates');
-  ok(await p.locator('#sqSkip').isDisabled(), 'skip disabled after 39');
-  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('bwq-plus')); s.owned = s.owned.slice(0, 3); s.skip = 2; localStorage.setItem('bwq-plus', JSON.stringify(s)); });
-  const first = owned[0].id;
-  await p.goto(URL + '#sq-' + first); await p.waitForTimeout(500);
-  ok(await p.evaluate(() => location.hash) === '#sq-' + first && await p.locator('#sqBegin').count() === 1, 'member can open owned quest');
+  // playing a quest: casting and fumbling
+  await p.goto(URL + '#sq-astronomy'); await p.waitForTimeout(300);
   await p.click('#sqBegin'); await p.click('.sq-opts button[data-o="0"]'); await p.waitForTimeout(500);
   if (shots) await p.screenshot({path: shots + '/cast.png'});
   await p.click('#sqNext'); await p.click('.sq-opts button[data-o="1"]'); await p.waitForTimeout(700);
   if (shots) await p.screenshot({path: shots + '/fumble.png'});
-  await p.goto(URL + '#side-quests'); await p.waitForTimeout(300);
-  ok(await p.locator('.sq-card:not(.locked)').count() === 3, 'hub shows 3 owned quests');
-  if (shots) await p.screenshot({path: shots + '/hub-member.png', fullPage: true});
-  await p.goto(URL + '#plus'); await p.waitForTimeout(200); await p.click('#sqEnd'); await p.waitForTimeout(200);
-  await p.goto(URL + '#side-quests'); await p.waitForTimeout(300);
-  ok(await p.locator('.sq-card.locked').count() === 39, 'ending membership locks all again');
-  const o = await b.newPage(); o.on('pageerror', e => errs.push(e.message));
-  await o.addInitScript(() => { localStorage.setItem('bwq-age', '"ok"'); localStorage.setItem('bwq-plus', JSON.stringify({member: true, since: '2026-12-01', skip: 0, owned: [{id: 'prefix', month: 1}, {id: 'geology', month: 2}]})); });
-  await o.goto(URL + '#side-quests'); await o.waitForTimeout(400);
-  const un = await o.locator('.sq-card:not(.locked)').count(), pre = await o.locator('a[href="#sq-prefix"]').count();
-  ok(un === 1 && pre === 0, 'old Prefixes quest dropped, member keeps Geology (' + un + ',' + pre + ')');
-  ok(!(await o.locator('.sq-grp h2').allTextContents()).includes('Word parts'), 'no Word parts group');
-  await o.close();
-  await p.evaluate(() => localStorage.setItem('bwq-plus', '{broken'));
-  await p.goto(URL + '#side-quests'); await p.waitForTimeout(300);
-  ok(await p.locator('.sq-card.locked').count() === 39, 'corrupt membership data treated as free');
-  const m = await b.newPage({viewport: {width: 390, height: 844}});
-  m.on('pageerror', e => errs.push(e.message));
-  await m.addInitScript(() => { localStorage.setItem('bwq-age', '"ok"'); });
-  await m.goto(URL + '#plus'); await m.waitForTimeout(300); await m.click('#sqJoin'); await m.waitForTimeout(300);
-  await m.goto(URL + '#side-quests'); await m.waitForTimeout(300);
-  ok(await m.evaluate(() => document.documentElement.scrollWidth) <= 390, 'no sideways scroll on phone');
-  if (shots) await m.screenshot({path: shots + '/phone.png', fullPage: true});
   ok(errs.length === 0, 'no page errors ' + errs.join(' | '));
+  await p.close();
+  await plans(b);
   await daily(b);
   await b.close();
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);

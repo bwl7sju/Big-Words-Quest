@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Big Words Quest: Word Smash+</title>
-<meta name="claude:search" content="Word Smash+, a word game of Greek, Latin and English prefixes and suffixes with a free daily puzzle, Root Hunt and Frankenword. Big Words+ members unlock Side Quests, 39 subject vocabulary trivia quests where Sage the Owl casts wizard spells and earns a pentagon of stars, collecting one new quest each month. Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">
+<title>Big Words Quest: Word Smash</title>
+<meta name="claude:search" content="Word Smash, a word game of Greek, Latin and English prefixes and suffixes with a free daily puzzle, Root Hunt, Frankenword and a free Astronomy Side Quest. Word Smash+ members unlock 39 subject vocabulary trivia quests where Sage the Owl casts wizard spells and earns a pentagon of stars: all at once yearly, or one new quest each month. Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -29,7 +29,8 @@ a{color:var(--yel)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
-/* Side Quests (Big Words+ members) */
+/* Side Quests: Astronomy is free, the rest is Word Smash+ */
+body.wsplus .ad{display:none}
 #v-sq{--qc:#FFD23F}
 .sq-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(24px,4vw,44px) 0 10px}
 @media(max-width:820px){.sq-hero{grid-template-columns:minmax(0,1fr)}}
@@ -138,6 +139,13 @@ a{color:var(--yel)}
 .sq-got li{display:flex;justify-content:space-between;gap:10px;background:var(--card2);border-radius:12px;padding:8px 12px;border-left:6px solid var(--c)}
 .sq-got a{color:var(--ink);font-weight:700;text-decoration:none}
 .sq-got span{color:var(--quiet);font-size:13px;font-weight:700;white-space:nowrap}
+#sqPlus{scroll-margin-top:90px}
+#sqPick h3{font-size:18px;margin:18px 0 8px}
+.sq-picks{display:flex;flex-wrap:wrap;gap:8px}
+.sq-picks button{min-height:44px;max-width:100%;border-radius:12px;border:2px solid var(--line);border-left:6px solid var(--c);background:var(--card2);color:var(--ink);font-weight:700;padding:8px 12px}
+.sq-picks button[aria-pressed="true"]{background:var(--yel);border-color:var(--yel);color:var(--dark)}
+.sq-picks button:disabled{opacity:.45;cursor:default}
+.sq-pickbar{position:sticky;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:12px 0;margin-top:18px;z-index:2}
 .sq-new{background:var(--pink);color:var(--dark);border-radius:14px;padding:10px 14px;font-weight:800;margin-top:12px}
 </style>
 </head>
@@ -163,9 +171,9 @@ nav.modes a.plus{color:var(--yel)}
 </style>
 <header class="top" id="topbar">
  <div class="wrap">
-  <a class="logo" href="#home"><svg width="34" height="42" aria-hidden="true"><use href="#owl"/></svg><span><small>Big Words Quest</small><b>Word Smash+</b></span></a>
+  <a class="logo" href="#home"><svg width="34" height="42" aria-hidden="true"><use href="#owl"/></svg><span><small>Big Words Quest</small><b>Word Smash</b></span></a>
   <nav class="modes" aria-label="Game modes">
-   <a href="#play" data-v="play">Daily puzzle</a><a href="#root-hunt" data-v="root-hunt">Root Hunt</a><a href="#frankenword" data-v="frankenword">Frankenword</a><a href="#side-quests" data-v="side-quests">Side Quests</a><a href="#leagues" data-v="leagues">Leagues</a><a href="#profile" data-v="profile">Profile</a><a href="#plus" data-v="plus" class="plus">Big Words+</a>
+   <a href="#play" data-v="play">Daily puzzle</a><a href="#root-hunt" data-v="root-hunt">Root Hunt</a><a href="#frankenword" data-v="frankenword">Frankenword</a><a href="#side-quests" data-v="side-quests">Side Quests</a><a href="#leagues" data-v="leagues">Leagues</a><a href="#profile" data-v="profile">Profile</a><a href="#plus" data-v="plus" class="plus">Word Smash+</a>
   </nav>
  </div>
 </header>
@@ -218,7 +226,7 @@ section.view{display:none;padding-bottom:48px}section.view.on{display:block}
    <a class="mode" href="#frankenword"><h3>Frankenword Lab</h3><p>Spin a silly word from real parts, write what it means, vote on favorites.</p></a>
    <a class="mode" href="#leagues"><h3>Weekly leagues</h3><p>Earn XP from every puzzle and climb the table.</p></a>
    <a class="mode" href="#profile"><h3>Your stats</h3><p>Streaks, accuracy and how many of the 278 word parts you've mastered.</p></a>
-   <a class="mode" href="#side-quests"><h3>Side Quests</h3><p>39 subject quests with Sage the Wizard. Big Words+ members collect a new one every month.</p></a><a class="mode" href="#plus"><h3>Big Words+</h3><p>No ads, unlimited practice, the full archive and a new Side Quest every month.</p></a>
+   <a class="mode" href="#side-quests"><h3>Side Quests</h3><p>39 subject quests with Sage the Wizard. Astronomy is free; Word Smash+ members get the rest.</p></a><a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads, unlimited practice, the full archive and Side Quests.</p></a>
   </div>
  </div>
 </section>
@@ -399,11 +407,11 @@ section.view{display:none;padding-bottom:48px}section.view.on{display:block}
 <section class="view" id="v-plus" aria-labelledby="plH">
  <div class="wrap">
   <div class="board">
-   <div style="display:flex;align-items:center;gap:16px"><svg width="90" height="112" aria-hidden="true"><use href="#owl"/></svg><div><h1 id="plH" style="font-size:38px">Go <span style="color:var(--pink)">Big Words+</span></h1><p style="margin:6px 0 0;color:var(--soft)">Every mode. No ads. Learn faster.</p></div></div>
-   <ul class="perks"><li>No ads anywhere</li><li>Unlimited practice rounds and hints</li><li>The full archive of past puzzles</li><li>A new Side Quest every month until you’ve collected all 39</li><li>Streak freezes and detailed stats</li></ul>
+   <div style="display:flex;align-items:center;gap:16px"><svg width="90" height="112" aria-hidden="true"><use href="#owl"/></svg><div><h1 id="plH" style="font-size:38px">Go <span style="color:var(--pink)">Word Smash+</span></h1><p style="margin:6px 0 0;color:var(--soft)">Every mode. No ads. Learn faster.</p></div></div>
+   <ul class="perks"><li>No ads anywhere</li><li>Unlimited practice rounds and hints</li><li>The full archive of past puzzles</li><li>Side Quests: all 39 with yearly, or a new one every month with monthly</li><li>Streak freezes and detailed stats</li></ul>
    <div class="plans">
-    <div class="plan best"><h3 style="font-size:22px">Yearly</h3><p style="margin:6px 0 0;font-size:26px;font-weight:800;color:var(--yel)">$29.99 / year</p><p class="sample">Best value · 7-day free trial</p></div>
-    <div class="plan"><h3 style="font-size:22px">Monthly</h3><p style="margin:6px 0 0;font-size:26px;font-weight:800;color:var(--yel)">$4.99 / month</p><p class="sample">Cancel anytime</p></div>
+    <div class="plan best"><h3 style="font-size:22px">Yearly</h3><p style="margin:6px 0 0;font-size:26px;font-weight:800;color:var(--yel)">$29.99 / year</p><p class="sample">Best value · 7-day free trial</p><p class="sample">All 39 Side Quests. Try 5 during the trial.</p></div>
+    <div class="plan"><h3 style="font-size:22px">Monthly</h3><p style="margin:6px 0 0;font-size:26px;font-weight:800;color:var(--yel)">$4.99 / month</p><p class="sample">Cancel anytime</p><p class="sample">A new Side Quest at random each month.</p></div>
    </div>
    <div id="sqPlus"></div>
   </div>
@@ -414,9 +422,9 @@ section.view{display:none;padding-bottom:48px}section.view.on{display:block}
  <div class="wrap">
   <div class="sq-hero">
    <div>
-    <p style="margin:0 0 10px;color:var(--yel);font-weight:800">Big Words+ members only</p>
+    <p style="margin:0 0 10px;color:var(--yel);font-weight:800">Astronomy is free · the rest is Word Smash+</p>
     <h1 id="sqH">Side Quests with Sage the Wizard</h1>
-    <p class="sq-lead">39 subject quests, 5 new big words every day. Study the words, answer the trivia, and Sage casts a spell for every right answer. Members get a new quest at random every month until they've collected them all.</p>
+    <p class="sq-lead">39 subject quests, 5 new big words every day. Study the words, answer the trivia, and Sage casts a spell for every right answer. Word Smash+ yearly opens all 39; monthly adds a new one at random every month.</p>
     <div id="sqStatus"></div>
    </div>
    <div class="sq-stage" id="sqHubStage"></div>
@@ -1350,29 +1358,60 @@ const byId=Object.fromEntries(QUESTS.map(q=>[q.id,q]));
 const get=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
 const fmt=s=>{const [y,m,d]=s.split('-').map(Number);return MONTHS[m-1]+' '+d+', '+y};
 
 // ---- membership (demo, this browser only) ----
+// bwq-plus: {member,plan:'year'|'month',since,trialEnds,picks,owned:[{id,month}],skip,kept}
+// kept = subjects that stay playable after cancelling. trialEnds is null once the yearly plan is paid.
+const FREE='astronomy',PAID=QUESTS.filter(q=>q.id!==FREE);
+const paid=id=>id!==FREE&&Object.prototype.hasOwnProperty.call(byId,id);
+const ids=a=>Array.isArray(a)?[...new Set(a.filter(paid))]:[];
 function loadM(){
- const s=get('bwq-plus');
- if(!s||s.member!==true||!Array.isArray(s.owned)||typeof s.since!=='string')return {member:false};
- s.owned=s.owned.filter(o=>o&&byId[o.id]);s.skip=Number.isInteger(s.skip)?s.skip:0;return s;
+ const s=get('bwq-plus')||{},kept=ids(s.kept);
+ if(s.member!==true||!Array.isArray(s.owned)||typeof s.since!=='string')return {member:false,picks:[],owned:[],kept};
+ return {member:true,plan:s.plan==='year'?'year':'month',since:s.since,trialEnds:typeof s.trialEnds==='string'?s.trialEnds:null,
+  picks:ids(s.picks).slice(0,5),owned:s.owned.filter(o=>o&&paid(o.id)),skip:Number.isInteger(s.skip)?s.skip:0,kept};
 }
+const saveM=()=>put('bwq-plus',M);
 let M=loadM();
-const owns=id=>M.member&&M.owned.some(o=>o.id===id);
-function due(){const [y,m,d]=M.since.split('-').map(Number),n=new Date();let e=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)e--;return Math.min(QUESTS.length,1+Math.max(0,e)+M.skip)}
+const inTrial=()=>M.member&&M.plan==='year'&&M.trialEnds!==null;
+function unlocked(){
+ const mine=!M.member?[]:M.plan==='month'?M.owned.map(o=>o.id):inTrial()?M.picks:PAID.map(q=>q.id);
+ return new Set([FREE,...M.kept,...mine]);
+}
+const owns=id=>unlocked().has(id);
+const picksDue=()=>Math.min(5,PAID.filter(q=>!M.kept.includes(q.id)).length);
+const needPicks=()=>inTrial()&&M.picks.length<picksDue();
+function due(){const [y,m,d]=M.since.split('-').map(Number),n=new Date();let e=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)e--;return Math.min(PAID.length,1+Math.max(0,e)+M.skip)}
 let fresh=null;
 function sync(){
+ document.body.classList.toggle('wsplus',M.member);
  if(!M.member)return;
- while(M.owned.length<due()){
-  const left=QUESTS.filter(q=>!owns(q.id));if(!left.length)break;
+ if(inTrial()&&today()>=M.trialEnds)M.trialEnds=null;
+ while(M.plan==='month'&&M.owned.length<due()){
+  const left=PAID.filter(q=>!owns(q.id));if(!left.length)break;
   const q=left[Math.floor(Math.random()*left.length)];
-  M.owned.push({id:q.id,month:M.owned.length+1});fresh=q.id;
+  M.owned.push({id:q.id,month:M.owned.reduce((n,o)=>Math.max(n,o.month),0)+1});fresh=q.id;
  }
- put('bwq-plus',M);
+ saveM();
 }
+const refresh=()=>{M=loadM();sync()};
 sync();
+function join(plan){
+ const d=new Date(),end=new Date(d.getFullYear(),d.getMonth(),d.getDate()+7);
+ M={member:true,plan,since:today(),trialEnds:plan==='year'?ymd(end):null,picks:[],owned:[],skip:0,kept:M.kept};
+ // nothing left to try: no trial needed
+ if(plan==='year'&&!picksDue())M.trialEnds=null;
+ fresh=null;sync();
+}
+function cancel(){
+ sync();
+ // trial subjects were never paid for
+ const keep=inTrial()?M.kept:[...unlocked()].filter(paid);
+ M={member:false,picks:[],owned:[],kept:keep};saveM();sync();
+}
 
 // ---- Sage ----
 const SAGE=`<svg class="sq-sage" viewBox="0 0 240 250" role="img" aria-label="Sage the Owl dressed as a wizard">
@@ -1416,45 +1455,97 @@ const saveP=()=>put('bwq-side-quests',P);
 // ---- hub ----
 const LOCK='<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2" fill="currentColor"/><path d="M4 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 function hub(){
- M=loadM();sync();
- const n=M.member?M.owned.length:0;
- $('sqStatus').innerHTML=M.member
-  ?`<div class="sq-coll"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700"><span><b>${n}</b> of ${QUESTS.length} quests collected</span><span class="sample">Member since ${esc(fmt(M.since))}</span></div><div class="sq-bar"><i style="width:${n/QUESTS.length*100}%"></i></div></div><a class="sq-cta" href="#plus" style="border:2px solid var(--line);color:var(--ink)">Manage membership</a>`
-  :`<a class="sq-cta btn-main" href="#plus">Join Big Words+ to unlock</a><p class="sample" style="margin:8px 0 0">Free players keep the daily Word Smash puzzle, Root Hunt and Frankenword.</p>`;
- const hs=$('sqHubStage');stage(hs,M.member?(n<QUESTS.length?`Your next quest arrives next month, apprentice. ${QUESTS.length-n} still to collect!`:'You collected every quest. My spellbook is complete!'):'These quests are for Big Words+ members. Join, and I\u2019ll conjure your first one!');
+ refresh();
+ const open=unlocked(),n=open.size,all=QUESTS.length,left=all-n,bar=`<div class="sq-bar"><i style="width:${n/all*100}%"></i></div>`;
+ const manage='<a class="sq-cta" href="#plus" style="border:2px solid var(--line);color:var(--ink)">Manage membership</a>';
+ const coll=(a,b)=>`<div class="sq-coll"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700"><span>${a}</span><span class="sample">${b}</span></div>${bar}</div>`;
+ const count=`<b>${n}</b> of ${all} quests unlocked`;
+ let status,line;
+ if(needPicks()){
+  status=`<a class="sq-cta btn-main" href="#plus">Pick your ${picksDue()} trial subjects</a><p class="sample" style="margin:8px 0 0">Free trial until ${esc(fmt(M.trialEnds))}.</p>`;
+  line=`Pick ${picksDue()} subjects to start your free trial!`;
+ }else if(inTrial()){
+  status=coll(count,`Free trial ends ${esc(fmt(M.trialEnds))}`)+manage;
+  line=`Enjoy your trial quests. All ${all} open on ${fmt(M.trialEnds)}!`;
+ }else if(M.member&&M.plan==='year'){
+  status=coll(`All ${all} subjects unlocked`,'Word Smash+ yearly')+manage;
+  line=`All ${all} quests are open. Choose your adventure!`;
+ }else if(M.member){
+  status=coll(count,'Word Smash+ monthly')+manage;
+  line=left?`Your next quest arrives next month, apprentice. ${left} still to come!`:'You collected every quest. My spellbook is complete!';
+ }else if(M.kept.length){
+  status=coll(count,`You keep ${n-1} subject${n===2?'':'s'}`)+'<a class="sq-cta btn-main" href="#plus">Rejoin Word Smash+</a>';
+  line='Your unlocked quests are still yours, apprentice!';
+ }else{
+  status='<a class="sq-cta btn-main" href="#plus">Join Word Smash+ to unlock</a><p class="sample" style="margin:8px 0 0">Astronomy is free. So are the daily Word Smash puzzle, Root Hunt and Frankenword.</p>';
+  line=`Astronomy is free! Join Word Smash+ for the other ${all-1}.`;
+ }
+ $('sqStatus').innerHTML=status;
+ const hs=$('sqHubStage');stage(hs,line);
  hs.querySelector('.sq-sage').classList.add('suitup');
- $('sqGroups').innerHTML=GROUPS.map(g=>`<div class="sq-grp"><h2>${g}</h2><div class="sq-grid">${QUESTS.filter(q=>q.grp===g).map(card).join('')}</div></div>`).join('');
+ $('sqGroups').innerHTML=GROUPS.map(g=>`<div class="sq-grp"><h2>${g}</h2><div class="sq-grid">${QUESTS.filter(q=>q.grp===g).map(q=>card(q,open)).join('')}</div></div>`).join('');
 }
-function card(q){
- const o=M.member&&M.owned.find(x=>x.id===q.id);
- if(!o)return `<div class="sq-card locked" style="--c:${q.c}"><span class="sq-badge">${LOCK}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><span class="sq-lock">${LOCK} ${M.member?'Arrives in a future month':'Big Words+ only'}</span></div>`;
+function card(q,open){
+ if(!open.has(q.id)){
+  const why=needPicks()?`Trial: pick ${picksDue()}`:inTrial()?'Unlocks after your trial':M.member?'Arrives in a future month':'Word Smash+ only';
+  return `<div class="sq-card locked" style="--c:${q.c}"><span class="sq-badge">${LOCK}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><span class="sq-lock">${LOCK} ${why}</span></div>`;
+ }
+ const o=M.owned.find(x=>x.id===q.id),badge=q.id===FREE?'Free':o&&M.plan==='month'?`Month<br>${o.month}`:M.kept.includes(q.id)?'Kept':inTrial()?'Trial':'Open';
  const now=new Date(),got=Object.keys(P.spells).filter(k=>k.startsWith(q.id+':')).length,five=DW.today(q,DW.setNo(q,now));
- return `<a class="sq-card" href="#sq-${q.id}" style="--c:${q.c}"><span class="sq-badge">Month<br>${o.month}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><div class="sq-pips" role="img" aria-label="${five.filter(x=>P.spells[q.id+':'+x.i]).length} of today\u2019s 5 spells learned">${five.map(x=>`<i class="${P.spells[q.id+':'+x.i]?'on':''}"></i>`).join('')}</div><span class="sq-learned">${got}/100 words learned</span>${P.done[q.id]===DW.day(now)?'<span class="tick">\u2713 Done today</span>':''}</a>`;
+ return `<a class="sq-card" href="#sq-${q.id}" style="--c:${q.c}"><span class="sq-badge">${badge}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><div class="sq-pips" role="img" aria-label="${five.filter(x=>P.spells[q.id+':'+x.i]).length} of today\u2019s 5 spells learned">${five.map(x=>`<i class="${P.spells[q.id+':'+x.i]?'on':''}"></i>`).join('')}</div><span class="sq-learned">${got}/100 words learned</span>${P.done[q.id]===DW.day(now)?'<span class="tick">\u2713 Done today</span>':''}</a>`;
 }
 
-// ---- Big Words+ page ----
+// ---- Word Smash+ page ----
+const DEMO='Preview only. No charge is made.';
+const questLi=(q,tag)=>`<li style="--c:${q.c}"><a href="#sq-${q.id}">${esc(q.name)}</a><span>${tag}</span></li>`;
+const toTop=()=>$('sqPlus').scrollIntoView();
 function plus(){
- M=loadM();sync();const box=$('sqPlus');
+ refresh();const box=$('sqPlus');
  if(!M.member){
-  box.innerHTML=`<button class="btn-main" id="sqJoin" style="width:100%;margin-top:16px">Start demo membership</button><p class="sample" style="margin-top:8px">Preview only. No charge is made. Real subscriptions open when the app launches; prices shown are placeholders.</p>`;
-  $('sqJoin').onclick=()=>{M={member:true,since:today(),skip:0,owned:[]};fresh=null;sync();plus();window.scrollTo(0,0)};
+  box.innerHTML=`${M.kept.length?`<p class="sq-new">Membership ended. You keep ${M.kept.length} unlocked subject${M.kept.length===1?'':'s'}.</p>`:''}
+  <div class="sq-row"><button class="btn-main" id="sqJoinYear">Start yearly free trial (demo)</button><button id="sqJoinMonth">Join monthly (demo)</button></div>
+  <p class="sample" style="margin-top:8px">Yearly: pick 5 subjects for 7 days, then all 39 open. Monthly: a new subject at random each month. Cancel anytime; unlocked subjects stay yours.</p>
+  <p class="sample" style="margin-top:8px">${DEMO} Real subscriptions open when the app launches.</p>`;
+  $('sqJoinYear').onclick=()=>{join('year');plus();toTop()};
+  $('sqJoinMonth').onclick=()=>{join('month');plus();toTop()};
   return;
  }
- const n=M.owned.length,last=M.owned[n-1],lq=byId[last.id];
+ if(needPicks()){pickPage(box);return}
+ const trial=inTrial(),month=M.plan==='month',open=unlocked(),n=open.size,all=QUESTS.length;
+ const got=month?M.owned.slice().reverse().map(o=>questLi(byId[o.id],'Month '+o.month)):trial?M.picks.map(id=>questLi(byId[id],'Trial')):[];
+ const full=n>=all;
  box.innerHTML=`<div class="sq-member"><div class="sq-stage" id="sqPlusStage"></div><div>
-  <h2 style="font-size:24px">You're a Big Words+ member (demo)</h2>
-  <p class="sample" style="margin:4px 0 0">Member since ${esc(fmt(M.since))} · month ${n} of ${QUESTS.length}</p>
-  ${fresh?`<p class="sq-new">New quest arrived: ${esc(byId[fresh].name)}!</p>`:''}
-  <div class="sq-coll" style="margin-top:12px"><div style="font-weight:700"><b>${n}</b> of ${QUESTS.length} quests collected</div><div class="sq-bar"><i style="width:${n/QUESTS.length*100}%"></i></div></div>
-  <ul class="sq-got">${M.owned.slice().reverse().map(o=>{const q=byId[o.id];return `<li style="--c:${q.c}"><a href="#sq-${q.id}">${esc(q.name)}</a><span>Month ${o.month}</span></li>`}).join('')}</ul>
-  <div class="sq-row"><button id="sqSkip"${n>=QUESTS.length?' disabled':''}>${n>=QUESTS.length?`All ${QUESTS.length} collected`:'Skip to next month (demo)'}</button><button id="sqEnd" class="ghost">End demo membership</button></div>
-  <p class="sample" style="margin-top:8px">Preview only. No charge is made. Each month, a quest you don't have yet is picked at random.</p>
+  <h2 style="font-size:24px">${trial?'Your yearly free trial (demo)':month?'Word Smash+ monthly (demo)':'Word Smash+ yearly (demo)'}</h2>
+  <p class="sample" style="margin:4px 0 0">Member since ${esc(fmt(M.since))}${trial?` \u00b7 trial ends ${esc(fmt(M.trialEnds))}, then $29.99 / year`:month?' \u00b7 $4.99 / month':' \u00b7 $29.99 / year'}</p>
+  ${fresh&&month?`<p class="sq-new">New quest arrived: ${esc(byId[fresh].name)}!</p>`:''}
+  <div class="sq-coll" style="margin-top:12px"><div style="font-weight:700"><b>${n}</b> of ${all} quests unlocked</div><div class="sq-bar"><i style="width:${n/all*100}%"></i></div></div>
+  ${got.length?`<ul class="sq-got">${got.join('')}</ul>`:''}
+  <div class="sq-row">${month?`<button id="sqSkip"${full?' disabled':''}>${full?`All ${all} unlocked`:'Skip to next month (demo)'}</button><button id="sqYear" class="btn-main">Switch to yearly (demo)</button>`:trial?'<button id="sqEndTrial">End trial now (demo)</button>':'<a href="#side-quests">Play Side Quests</a>'}<button id="sqEnd" class="ghost">Cancel membership (demo)</button></div>
+  <p class="sample" style="margin-top:8px">${trial?'Cancel during the trial and the trial subjects lock again.':'Cancel anytime. Unlocked subjects stay yours.'}${month?' Yearly opens all 39 at once, $29.99 / year.':''} ${DEMO}</p>
  </div></div>`;
- const ps=$('sqPlusStage');stage(ps,fresh?`*Poof!* Your new quest is ${lq.name}!`:`Next month I\u2019ll conjure another quest for you.`);
- document.querySelector('#v-plus').style.setProperty('--qc',lq.c);
- if(fresh){const f=fresh;fresh=null;setTimeout(()=>cast(ps,'New quest: '+byId[f].name+'!',byId[f].c),150)}
- $('sqSkip').onclick=()=>{if(M.owned.length>=QUESTS.length)return;M.skip++;sync();plus()};
- $('sqEnd').onclick=()=>{M={member:false};put('bwq-plus',M);plus()};
+ const ps=$('sqPlusStage'),f=month?fresh:null;fresh=null;
+ stage(ps,f?`*Poof!* Your new quest is ${byId[f].name}!`:trial?`All ${all} quests open when your trial ends.`:!full&&month?'Next month I\u2019ll conjure another quest for you.':'Every quest is yours. Choose your adventure!');
+ document.querySelector('#v-plus').style.setProperty('--qc',f?byId[f].c:'#FFD23F');
+ if(f)setTimeout(()=>cast(ps,'New quest: '+byId[f].name+'!',byId[f].c),150);
+ if(month){
+  $('sqSkip').onclick=()=>{M.skip++;sync();plus()};
+  $('sqYear').onclick=()=>{M.kept=[...unlocked()].filter(paid);M.plan='year';M.trialEnds=null;fresh=null;sync();plus();toTop()};
+ }
+ if(trial)$('sqEndTrial').onclick=()=>{M.trialEnds=null;sync();plus();toTop()};
+ $('sqEnd').onclick=()=>{cancel();plus();toTop()};
+}
+function pickPage(box){
+ const want=picksDue(),sel=new Set(M.picks);
+ box.innerHTML=`<div id="sqPick"><h2 style="font-size:24px;margin-top:18px">Pick ${want} trial subjects</h2>
+  <p class="sample" style="margin:4px 0 0">Play them free until ${esc(fmt(M.trialEnds))}. Then all 39 open. Astronomy is always free.</p>
+  ${GROUPS.map(g=>{const list=PAID.filter(q=>q.grp===g);return list.length?`<h3>${g}</h3><div class="sq-picks">${list.map(q=>`<button type="button" data-id="${q.id}" aria-pressed="false" style="--c:${q.c}"${M.kept.includes(q.id)?' disabled':''}>${esc(q.name)}${M.kept.includes(q.id)?' (yours)':''}</button>`).join('')}</div>`:''}).join('')}
+  <div class="sq-pickbar"><p id="sqPickN" aria-live="polite" style="margin:0;font-weight:700"></p><div class="sq-row" style="margin-top:8px"><button class="btn-main" id="sqPickGo">Start my trial</button><button id="sqEnd" class="ghost">Cancel trial (demo)</button></div><p class="sample" style="margin:8px 0 0">${DEMO}</p></div></div>`;
+ const btns=[...box.querySelectorAll('button[data-id]')];
+ const paint=()=>{btns.forEach(b=>{const on=sel.has(b.dataset.id);b.setAttribute('aria-pressed',on);b.disabled=M.kept.includes(b.dataset.id)||(!on&&sel.size>=want)});$('sqPickN').textContent=`${sel.size} of ${want} picked`;$('sqPickGo').disabled=sel.size!==want};
+ btns.forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!sel.delete(id))sel.add(id);paint()});
+ $('sqPickGo').onclick=()=>{if(sel.size!==want)return;M.picks=[...sel];sync();plus();toTop()};
+ $('sqEnd').onclick=()=>{cancel();plus();toTop()};
+ paint();
 }
 
 // ---- quest play ----
@@ -1494,7 +1585,7 @@ function draw(){
   P2.querySelectorAll('.sq-opts button').forEach(b=>b.onclick=()=>answer(+b.dataset.o));
   if(picked!==undefined)feedback(picked,false);
  }else{
-  const s=st.score,mine=M.owned.map(o=>o.id),nx=mine[(mine.indexOf(q.id)+1)%mine.length];
+  const s=st.score,open=unlocked(),mine=QUESTS.filter(x=>open.has(x.id)).map(x=>x.id),nx=mine[(mine.indexOf(q.id)+1)%mine.length];
   say(s===5?'A perfect quest! My spellbook is overflowing!':s>=3?'Well done! A few fizzles, but mostly magic.':'Hmm, my wand needs practice. Shall we try again?');
   P2.innerHTML=`<h2>Quest complete</h2><p class="sq-big">${s}/5</p><p class="sq-def">${s} spell${s===1?'':'s'} cast, ${5-s} fumble${5-s===1?'':'s'}.</p>
   <ul class="sq-res">${five.map((x,i)=>`<li><span><b>${esc(x.word)}</b><br><span class="sample">${st.picks[i]===0?esc(x.spell):'Answer: '+esc(x.answers[0])}</span></span><span class="sq-pill ${st.picks[i]===0?'ok':'no'}">${st.picks[i]===0?'Spell cast':'Fumbled'}</span></li>`).join('')}</ul>
@@ -1518,7 +1609,7 @@ function feedback(o,live){
  $('sqNext').onclick=()=>{if(last){st.phase='done';const k=q.id+':'+st.set;P.best[k]=Math.max(st.score,P.best[k]||0);P.done[q.id]=st.day;saveP()}else st.i++;draw();$('sqPanel').scrollIntoView({block:'nearest'})};
  if(live)$('sqNext').focus({preventScroll:true});
 }
-window.SQ={hub,quest,plus,owns:id=>{M=loadM();sync();return owns(id)}};
+window.SQ={hub,quest,plus,owns:id=>{refresh();return owns(id)}};
 }
 </script>
 <script>

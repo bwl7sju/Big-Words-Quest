@@ -20,20 +20,19 @@ def swap(s, old, new):
     assert s.count(old) == 1, 'expected exactly one: ' + old[:70]
     return s.replace(old, new)
 
-SEARCH = ('<meta name="claude:search" content="Word Smash+, a word game of Greek, Latin and English prefixes and suffixes '
-          'with a free daily puzzle, Root Hunt and Frankenword. Big Words+ members unlock Side Quests, 39 subject '
-          'vocabulary trivia quests where Sage the Owl casts wizard spells and earns a pentagon of stars, collecting one new quest each month. '
+SEARCH = ('<meta name="claude:search" content="Word Smash, a word game of Greek, Latin and English prefixes and suffixes '
+          'with a free daily puzzle, Root Hunt, Frankenword and a free Astronomy Side Quest. Word Smash+ members unlock 39 subject '
+          'vocabulary trivia quests where Sage the Owl casts wizard spells and earns a pentagon of stars: all at once yearly, or one new quest each month. '
           'Dark plum night look with yellow tiles, like a daily word puzzle or vocabulary quiz app.">')
 s = base
-s = swap(s, '<title>Big Words Quest: Word Smash</title>', '<title>Big Words Quest: Word Smash+</title>\n' + SEARCH)
-s = swap(s, '<b>Word Smash</b></span></a>', '<b>Word Smash+</b></span></a>')
+s = swap(s, '<title>Big Words Quest: Word Smash</title>', '<title>Big Words Quest: Word Smash</title>\n' + SEARCH)
 s = swap(s, '<a href="#frankenword" data-v="frankenword">Frankenword</a>',
          '<a href="#frankenword" data-v="frankenword">Frankenword</a><a href="#side-quests" data-v="side-quests">Side Quests</a>')
-s = swap(s, '<a class="mode" href="#plus"><h3>Big Words+</h3><p>No ads, unlimited practice, the full archive and test-prep packs.</p></a>',
-         '<a class="mode" href="#side-quests"><h3>Side Quests</h3><p>39 subject quests with Sage the Wizard. Big Words+ members collect a new one every month.</p></a>'
-         '<a class="mode" href="#plus"><h3>Big Words+</h3><p>No ads, unlimited practice, the full archive and a new Side Quest every month.</p></a>')
+s = swap(s, '<a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads, unlimited practice, the full archive and test-prep packs.</p></a>',
+         '<a class="mode" href="#side-quests"><h3>Side Quests</h3><p>39 subject quests with Sage the Wizard. Astronomy is free; Word Smash+ members get the rest.</p></a>'
+         '<a class="mode" href="#plus"><h3>Word Smash+</h3><p>No ads, unlimited practice, the full archive and Side Quests.</p></a>')
 s = swap(s, '<li>Test-prep packs: SAT, GRE, LSAT and medical terms</li>',
-         '<li>A new Side Quest every month until you\u2019ve collected all 39</li>')
+         '<li>Side Quests: all 39 with yearly, or a new one every month with monthly</li>')
 s = swap(s, '<button class="btn-main" style="width:100%;margin-top:16px;opacity:.7;cursor:not-allowed" aria-disabled="true">Coming soon</button>',
          '<div id="sqPlus"></div>')
 s = swap(s, '   <p class="sample" style="margin-top:8px">Subscriptions open when the app launches. Prices shown are placeholders.</p>\n', '')
