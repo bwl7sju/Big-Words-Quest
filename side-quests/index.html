@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big Words Quest: Side Quests</title>
-<meta name="claude:search" content="A vocabulary trivia game with 39 themed side quests, from geology and chemistry to 80s pop culture and birds. Players study five new big words per quest each day, then answer multiple-choice trivia while Sage the Owl, dressed as a wizard, casts a named spell for every right answer, fills a pentagon of stars that becomes a shooting star on a perfect quest, and fumbles a magic trick for every miss. Dark plum night theme with yellow and pink tiles, like a word quiz or trivia board game.">
+<meta name="claude:search" content="Side Quests, a vocabulary trivia game. The Astronomy quest is free: study five new big words a day, answer the trivia, and Sage the Owl casts a wizard spell for every right answer. Join Word Smash+ to play all 39 subjects, from geology and chemistry to 80s pop culture and birds. Dark plum night look, like a vocabulary quiz app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -115,6 +115,11 @@ section.view{display:none;padding-bottom:56px}section.view.on{display:block}
 .pips i.on{background:var(--c);border-color:var(--c)}
 .qc.done{border-color:var(--c)}
 .qc .tick{display:block;margin-top:8px;font-size:13px;font-weight:800;color:var(--mint)}
+.qc.locked{background:#1D1127;border-style:dashed}
+.qc.locked::before{background:#3A2550}
+.qc.locked h3{color:var(--quiet)}
+.qc.locked .ini{color:var(--quiet)}
+.qc.locked a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:14px;font-weight:800}
 
 /* quest view */
 .qhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:26px 0 18px}
@@ -195,8 +200,8 @@ footer{border-top:1px solid var(--line);color:var(--quiet);font-size:14px;paddin
   <div class="hero">
    <div>
     <h1 id="mapH">Sage the Wizard's side quests</h1>
-    <p class="lead">39 quests, 5 new big words every day. Study the words, then answer the trivia. Every right answer lets Sage cast a new spell. Every miss? Sage's magic goes hilariously wrong.</p>
-    <div class="tally"><div><b id="tQuests">0</b><span>quests cleared</span></div><div><b id="tSpells">0</b><span>of <i id="tAll">3900</i> spells learned</span></div><div><b id="tWords">3900</b><span>words to master</span></div></div>
+    <p class="lead">Astronomy is free: 5 new big words every day. <a href="../word-smash-plus/#plus">Join Word Smash+ to play all 39 subjects.</a> Study the words, then answer the trivia. Every right answer lets Sage cast a new spell. Every miss? Sage's magic goes hilariously wrong.</p>
+    <div class="tally"><div><b id="tQuests">0</b><span>quests cleared</span></div><div><b id="tSpells">0</b><span>of <i id="tAll">100</i> spells learned</span></div><div><b id="tWords">100</b><span>words to master</span></div></div>
    </div>
    <div class="stage" id="mapStage"></div>
   </div>
@@ -217,7 +222,7 @@ footer{border-top:1px solid var(--line);color:var(--quiet);font-size:14px;paddin
 
 <section class="view" id="v-words">
  <div class="wrap">
-  <div class="pagehead"><h1>Vocabulary lists</h1><p>Every word of each side quest, with its meaning. Pick a subject, study here, then go cast some spells.</p></div>
+  <div class="pagehead"><h1>Vocabulary lists</h1><p>Every word of the free Astronomy quest, with its meaning. Study here, then go cast some spells.</p></div>
   <div class="lists" id="wordLists"></div>
  </div>
 </section>
@@ -230,7 +235,7 @@ footer{border-top:1px solid var(--line);color:var(--quiet);font-size:14px;paddin
 </section>
 </main>
 
-<footer><div class="wrap">Big Words Quest · Side Quests. Your progress is saved in this browser only.</div></footer>
+<footer><div class="wrap">Big Words Quest · Side Quests. Astronomy is free. <a href="../word-smash-plus/#plus">Join Word Smash+ to play all 39 subjects.</a> Your progress is saved in this browser only.</div></footer>
 
 <!-- sage-magic:start -->
 <style>
@@ -1087,12 +1092,17 @@ const CORRECT_LINES=['Spell mastered!','Bravo, apprentice!','Pure magic!','The s
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=Object.fromEntries(QUESTS.map(q=>[q.id,q]));
+// this page is the free sample: one subject plays, the others are locked and their words are never put on the page
+const FREE=byId.astronomy,PLUS='../word-smash-plus/#plus';
+const LOCK='<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="2" fill="currentColor"/><path d="M4 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="2" fill="none"/></svg>';
 
 // saved progress: best score per quest and set ("id:set"), spells learned ("id:word"), day each quest was last finished
 let save={best:{},spells:{},done:{}};
 try{const s=JSON.parse(localStorage.getItem('bwq-side-quests')||'null');if(s&&s.best&&s.spells)save={done:{},...s}}catch(e){}
 {const ids=new Set(QUESTS.map(q=>q.id));for(const k of Object.keys(save.spells))if(!ids.has(k.split(':')[0]))delete save.spells[k];for(const k of Object.keys(save.best))if(!ids.has(k.split(':')[0]))delete save.best[k];}
 const persist=()=>{try{localStorage.setItem('bwq-side-quests',JSON.stringify(save))}catch(e){}};
+// the save is shared with Word Smash+, so count only this page's words
+const learned=()=>Object.keys(save.spells).filter(k=>k.startsWith(FREE.id+':')).length;
 
 // in-progress quest state; day and set are fixed when the quest opens
 let st={qid:null,day:0,set:0,phase:'study',i:0,order:[],picks:[],score:0};
@@ -1150,13 +1160,14 @@ function fumble(stage,f){
 
 // ----- map -----
 function renderMap(){
- const cleared=QUESTS.filter(q=>Array.from({length:sets(q)},(_,n)=>save.best[q.id+':'+n]).includes(5)).length,spells=Object.keys(save.spells).length;
+ const cleared=Array.from({length:sets(FREE)},(_,n)=>save.best[FREE.id+':'+n]).includes(5)?1:0,spells=learned();
  const now=new Date(),day=DW.day(now);
- $('tAll').textContent=$('tWords').textContent=QUESTS.length*100;
+ $('tAll').textContent=$('tWords').textContent=FREE.w.length;
  $('tQuests').textContent=cleared;$('tSpells').textContent=spells;$('spellCount').textContent=spells;
  const ms=$('mapStage');
- if(!ms.firstChild){ms.innerHTML=stageHTML('Pick a quest, apprentice. Every word you know becomes a spell I can cast!');ms.querySelector('.sage').classList.add('suitup')}
+ if(!ms.firstChild){ms.innerHTML=stageHTML('Try Astronomy, apprentice. Every word you know becomes a spell I can cast!');ms.querySelector('.sage').classList.add('suitup')}
  const card=q=>{
+  if(q!==FREE)return `<div class="qc locked" style="--c:${q.c}"><span class="ini">${LOCK}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><a href="${PLUS}" aria-label="Join Word Smash+ to play ${esc(q.name)}">Join Word Smash+</a></div>`;
   const done=save.done[q.id]===day,got=Object.keys(save.spells).filter(k=>k.startsWith(q.id+':')).length,today=DW.today(q,DW.setNo(q,now));
   return `<a class="qc${done?' done':''}" href="#q-${q.id}" style="--c:${q.c}"><span class="ini" aria-hidden="true">${got}/100</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><div class="pips" role="img" aria-label="${today.filter(x=>save.spells[q.id+':'+x.i]).length} of today\u2019s 5 spells learned, ${got} of 100 words in all">${today.map(x=>`<i class="${save.spells[q.id+':'+x.i]?'on':''}"></i>`).join('')}</div>${done?'<span class="tick">\u2713 Done today</span>':''}</a>`;
  };
@@ -1200,10 +1211,9 @@ function renderQuest(){
  }else{
   const s=st.score;
   say(s===5?'A perfect quest! My spellbook is overflowing!':s>=3?'Well done! A few fizzles, but mostly magic.':'Hmm, my wand needs practice. Shall we try again?');
-  const next=QUESTS[(QUESTS.indexOf(q)+1)%QUESTS.length];
   P.innerHTML=`<h2>Quest complete</h2><p class="big" style="margin-top:12px">${s}/5</p><p class="def">${s} spell${s===1?'':'s'} cast, ${5-s} fumble${5-s===1?'':'s'}.</p>
   <ul class="res">${five.map((x,i)=>`<li><span><b>${esc(x.word)}</b><br><span class="sample">${st.picks[i]===0?esc(x.spell):'Answer: '+esc(x.answers[0])}</span></span><span class="tag ${st.picks[i]===0?'ok':'no'}">${st.picks[i]===0?'Spell cast':'Fumbled'}</span></li>`).join('')}</ul>
-  <div class="row"><button class="main" id="again">Try this quest again</button><a href="#q-${next.id}">Next quest: ${esc(next.name)}</a></div>`;
+  <div class="row"><button class="main" id="again">Try this quest again</button><a href="${PLUS}">Join Word Smash+</a></div>`;
   $('again').onclick=()=>{st.qid=null;startQuest(q.id)};
   if(s>=3)setTimeout(()=>castSpell($('qStage'),s===5?'Grand Finale!':'Well Cast!',q.c),200);
  }
@@ -1212,7 +1222,7 @@ function answer(o){
  const q=byId[st.qid];if(st.picks[st.i]!==undefined)return;
  st.picks[st.i]=o;
  if(o===0){st.score++;save.spells[q.id+':'+items(q)[st.i].i]=1;persist()}
- $('spellCount').textContent=Object.keys(save.spells).length;
+ $('spellCount').textContent=learned();
  popI=st.i;renderQuest();feedback(o,true);snap();
  if(o===0&&st.score===5)setTimeout(()=>MG.shoot($('qStage')),700);
  if(innerWidth<860)$('qStage').scrollIntoView({block:'center',behavior:'smooth'});
@@ -1238,9 +1248,8 @@ function feedback(o,animate){
 // one picker, moved to whichever list is open
 const pickBox=document.createElement('label');
 pickBox.className='pick';
-pickBox.innerHTML=`Subject <select id="subjectPick">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${QUESTS.filter(q=>q.grp===g).map(q=>`<option value="${q.id}">${esc(q.name)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+pickBox.innerHTML=`Subject <select id="subjectPick"><option value="${FREE.id}">${esc(FREE.name)}</option></select>`;
 const pick=pickBox.querySelector('select');
-pick.value=QUESTS[0].id;
 pick.onchange=()=>location.hash==='#spellbook'?renderSpells():renderWords();
 // the picked subject, one card per day
 function renderList(view,list,row){
@@ -1250,12 +1259,12 @@ function renderList(view,list,row){
 }
 function renderWords(){renderList('v-words','wordLists',(q,x)=>`<dt>${esc(x.word)}</dt><dd>${esc(x.meaning)}</dd>`)}
 function renderSpells(){renderList('v-spellbook','spellList',(q,x)=>save.spells[q.id+':'+x.i]?`<dt>${esc(x.spell)}<small>${esc(x.word)}</small></dt>`:`<dt class="locked">Hidden spell<small>${esc(x.word)}</small></dt>`)}
-addEventListener('claude:export',e=>e.detail.setRows('#wordLists',QUESTS.flatMap(q=>allItems(q).map(x=>({'Side quest':q.name,'Word':x.word,'Meaning':x.meaning,'Trivia question':x.question,'Answer':x.answers[0],'Spell':x.spell})))));
+addEventListener('claude:export',e=>e.detail.setRows('#wordLists',allItems(FREE).map(x=>({'Side quest':FREE.name,'Word':x.word,'Meaning':x.meaning,'Trivia question':x.question,'Answer':x.answers[0],'Spell':x.spell}))));
 
 // ----- routing -----
 function route(){
  const h=location.hash.slice(1)||'map';
- const isQ=h.startsWith('q-')&&byId[h.slice(2)];
+ const isQ=h==='q-'+FREE.id; // a link to a locked quest shows the map
  const v=isQ?'quest':(['words','spellbook'].includes(h)?h:'map');
  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('nav a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
@@ -1264,7 +1273,7 @@ function route(){
  if(v==='map')renderMap();
  if(v==='words')renderWords();
  if(v==='spellbook')renderSpells();
- $('spellCount').textContent=Object.keys(save.spells).length;
+ $('spellCount').textContent=learned();
  scrollTo(0,0);
 }
 addEventListener('hashchange',route);

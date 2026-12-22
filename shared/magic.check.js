@@ -1,5 +1,5 @@
 // Run: node shared/magic.check.js   Checks wand stars, star pentagon and shooting star on both pages,
-// and the daily 5-word sets on Side Quests.
+// the daily 5-word sets on Side Quests, and its free sample (Astronomy only, the rest locked).
 const {chromium} = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path');
 const root = path.resolve(__dirname, '..');
@@ -41,12 +41,60 @@ async function run(b, name, url, prep, sel) {
   if (shots) await m.screenshot({path: shots + '/' + name + '-phone.png'});
   ok(errs.length === 0, name + ': no page errors ' + errs.join(' | '));
 }
+// The standalone page is the free sample: Astronomy plays, the other subjects are locked behind Word Smash+.
+async function teaser(b) {
+  const file = root + '/side-quests/index.html', html = fs.readFileSync(file, 'utf8');
+  const QUESTS = eval(html.match(/const QUESTS=(\[.*?\n\]);/s)[1]);
+  const locked = QUESTS.filter(q => q.id !== 'astronomy'), plus = '../word-smash-plus/#plus';
+  const p = await b.newPage({viewport: {width: 390, height: 844}});
+  const errs = []; p.on('pageerror', e => errs.push(e.message));
+  // a save shared with Word Smash+ that holds progress in locked subjects
+  await p.addInitScript(() => localStorage.setItem('bwq-side-quests', JSON.stringify({best: {'geology:0': 5}, spells: {'geology:0': 1, 'astronomy:0': 1}, done: {}})));
+  const go = async hash => { await p.evaluate(h => { location.hash = h; }, hash); await p.waitForTimeout(150); };
+  const on = () => p.locator('section.view.on').getAttribute('id');
+  // text of everything on the page that is not a script or style, hidden views included
+  const rendered = () => p.evaluate(() => { const c = document.body.cloneNode(true); c.querySelectorAll('script,style').forEach(x => x.remove()); return c.innerHTML; });
+  // strings only a locked subject has: meanings, questions and spells
+  const free = JSON.stringify(QUESTS.find(q => q.id === 'astronomy').w);
+  const secret = locked.flatMap(q => q.w.flatMap(w => [w[1], w[2], w[7]])).filter(x => x && !free.includes(x));
+  let leaks = [];
+  const scan = async () => { const t = await rendered(); leaks = leaks.concat(secret.filter(x => t.includes(x))); };
+
+  await p.goto('file://' + file + '#q-geology'); await p.waitForTimeout(200);
+  ok(await on() === 'v-map' && await p.locator('#qPanel > *').count() === 0, 'teaser: a link to a locked quest shows the map');
+  ok(await p.locator('#groups .qc').count() === QUESTS.length && await p.locator('#groups .qc.locked').count() === locked.length, 'teaser: ' + locked.length + ' cards locked');
+  ok(await p.locator('#groups a[href^="#q-"]').count() === 1 && await p.locator('#groups a[href="#q-astronomy"]').count() === 1, 'teaser: only Astronomy can be opened');
+  const cards = await p.locator('#groups .qc.locked').evaluateAll(c => c.map(x => ({
+    name: x.querySelector('h3').textContent, blurb: x.querySelector('p').textContent, lock: !!x.querySelector('svg'),
+    link: x.querySelector('a')?.getAttribute('href'), label: x.querySelector('a')?.textContent})));
+  ok(locked.every(q => cards.some(c => c.name === q.name && c.blurb === q.blurb)) && cards.every(c => c.lock && c.link === plus && c.label === 'Join Word Smash+'),
+    'teaser: locked cards show name, blurb, lock and a Join Word Smash+ link');
+  ok((await p.locator('#v-map .hero .lead').innerText()).includes('Astronomy is free') && (await p.locator('footer').innerText()).includes('Join Word Smash+ to play all ' + QUESTS.length + ' subjects'),
+    'teaser: intro and footer describe the free sample');
+  ok(await p.locator('footer a[href="' + plus + '"]').count() === 1, 'teaser: footer links to Word Smash+');
+  ok(await p.locator('#spellCount').textContent() === '1' && await p.locator('#tSpells').textContent() === '1' && await p.locator('#tQuests').textContent() === '0',
+    'teaser: tallies count Astronomy only');
+  ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 390, 'teaser: no sideways scroll on phone');
+  if (shots) await p.screenshot({path: shots + '/teaser-phone.png'});
+  await scan();
+  for (const hash of ['words', 'spellbook', 'q-astronomy']) { await go(hash); await scan(); }
+  await go('q-geology');
+  ok(await on() === 'v-map', 'teaser: moving to a locked quest shows the map');
+  await go('q-astronomy'); await p.click('#begin');
+  for (let n = 0; n < 5; n++) { await p.click('.opts button[data-o="0"]'); await p.click('#nxt'); }
+  ok(await p.locator('#qPanel a[href^="#q-"]').count() === 0 && await p.locator('#qPanel a[href="' + plus + '"]').count() === 1, 'teaser: results offer Word Smash+, not a locked next quest');
+  await scan();
+  ok(leaks.length === 0, 'teaser: no locked subject\u2019s words are rendered ' + leaks.slice(0, 3).join(' | '));
+  ok((await p.evaluate(() => JSON.parse(localStorage.getItem('bwq-side-quests')))).spells['geology:0'] === 1, 'teaser: progress in locked subjects is kept');
+  ok(!html.includes('Big Words+'), 'teaser: no "Big Words+"');
+  ok(errs.length === 0, 'teaser: no page errors ' + errs.join(' | '));
+  await p.close();
+}
 // Side Quests daily sets: today's 5 words, fixed when the quest opens.
 async function daily(b) {
   const file = root + '/side-quests/index.html', html = fs.readFileSync(file, 'utf8');
   const QUESTS = eval(html.match(/const QUESTS=(\[.*?\n\]);/s)[1]);
-  const quest = id => QUESTS.find(q => q.id === id);
-  const astro = quest('astronomy'), geo = quest('geology');
+  const astro = QUESTS.find(q => q.id === 'astronomy');
   const same = (a, c) => JSON.stringify(a) === JSON.stringify(c);
   const at = s => new Date(s + '-05:00');
   const errs = [];
@@ -133,39 +181,36 @@ async function daily(b) {
     await p.context().close();
   }
 
-  // clock before the start, 5-word quest, legacy save
-  p = await open('#map', '2026-12-01T12:00:00', {save: {best: {geology: 5}, spells: {}}});
-  ok(await p.locator('#tQuests').textContent() === '0' && (await card(p, 'geology').innerText()).includes('0/100')
-    && !(await card(p, 'geology').innerText()).includes('Done today'), 'daily: legacy best is ignored');
-  const total = String(QUESTS.length * 100);
-  ok((await p.locator('.tally').innerText()).includes('of ' + total + ' spells') && await p.locator('#tWords').textContent() === total, 'daily: tallies use ' + total);
-  await go(p, 'q-geology');
-  ok((await head(p)).includes('Day 1 of 1'), 'daily: 5-word quest says Day 1 of 1');
-  const links = await p.locator('#qSrc a').evaluateAll(a => a.map(x => [x.textContent, x.getAttribute('href')]));
-  ok((await p.locator('#qSrc').innerText()).startsWith('Sources') && same(links, geo.src.map(x => [x.title, x.url])), 'daily: Sources links from the quest');
+  // clock before the start, legacy save
+  p = await open('#map', '2026-12-01T12:00:00', {save: {best: {astronomy: 5}, spells: {}}});
+  ok(await p.locator('#tQuests').textContent() === '0' && (await card(p, 'astronomy').innerText()).includes('0/100')
+    && !(await card(p, 'astronomy').innerText()).includes('Done today'), 'daily: legacy best is ignored');
+  ok((await p.locator('.tally').innerText()).includes('of 100 spells') && await p.locator('#tWords').textContent() === '100', 'daily: tallies count the free sample, 100 words');
   await go(p, 'q-astronomy');
   ok((await head(p)).includes('Day 1 of 20'), 'daily: clock before start is Day 1');
+  const links = await p.locator('#qSrc a').evaluateAll(a => a.map(x => [x.textContent, x.getAttribute('href')]));
+  ok((await p.locator('#qSrc').innerText()).startsWith('Sources') && same(links, astro.src.map(x => [x.title, x.url])), 'daily: Sources links from the quest');
 
   // subject picker on the lists
   for (const [view, list] of [['words', '#wordLists'], ['spellbook', '#spellList']]) {
     await go(p, view);
     const pick = p.locator('#v-' + view + ' select#subjectPick');
     ok(await pick.count() === 1 && await p.locator('#subjectPick').count() === 1, 'daily: ' + view + ' has the subject picker');
-    if (view === 'words') ok(await pick.inputValue() === QUESTS[0].id && await p.locator(list + ' dt').count() === QUESTS[0].w.length, 'daily: first subject by default, only its words');
-    await pick.selectOption('astronomy');
+    ok(same(await pick.locator('option').evaluateAll(o => o.map(x => x.value)), ['astronomy']), 'daily: ' + view + ' picker lists only Astronomy');
     ok(await p.locator(list + ' dt').count() === 100, 'daily: ' + view + ' shows the picked subject only');
   }
   ok((await p.locator('#spellList').innerText()).includes('Hidden spell'), 'daily: unearned spells stay hidden');
   const rows = await p.evaluate(() => { let r; dispatchEvent(new CustomEvent('claude:export', {detail: {setRows: (_, x) => { r = x; }}})); return r; });
-  ok(rows && rows.length === QUESTS.reduce((n, q) => n + q.w.length, 0) && rows.every(r => r.Answer && r.Spell), 'daily: export has every word with its answer and spell');
+  ok(rows && rows.length === 100 && rows.every(r => r['Side quest'] === astro.name && r.Answer && r.Spell), 'daily: export has the Astronomy words only');
   await p.context().close();
 
   // answers are escaped wherever they are printed
   const tmp = path.join(os.tmpdir(), 'bwq-escape-' + process.pid + '.html');
   const evil = '<i id="evil">&amp;</i>';
   try {
-  fs.writeFileSync(tmp, html.replace("'" + geo.w[0][3].replace(/’/g, '\\u2019') + "'", () => "'" + evil + "'"));
-  p = await open('#q-geology', '2026-12-21T12:00:00', {url: 'file://' + tmp});
+  const from = html.indexOf("{id:'astronomy'");
+  fs.writeFileSync(tmp, html.slice(0, from) + html.slice(from).replace("'" + astro.w[0][3].replace(/’/g, '\\u2019') + "'", () => "'" + evil + "'"));
+  p = await open('#q-astronomy', '2026-12-21T12:00:00', {url: 'file://' + tmp});
   await p.click('#begin');
   ok(await p.locator('.opts button[data-o="0"] span').textContent() === evil, 'daily: answer button shows the answer as text');
   await p.click('.opts button[data-o="1"]');
@@ -203,7 +248,7 @@ async function daily(b) {
 }
 (async () => {
   const b = await chromium.launch();
-  await run(b, 'side-quests', 'file://' + root + '/side-quests/index.html#q-geology', () => {},
+  await run(b, 'side-quests', 'file://' + root + '/side-quests/index.html#q-astronomy', () => {},
     {stage: '#qStage', begin: '#begin', opt: '.opts button', next: '#nxt', again: '#again'});
   await run(b, 'word-smash-plus', 'file://' + root + '/word-smash-plus/index.html#sq-geology', () => {
     localStorage.setItem('bwq-age', '"ok"');
@@ -211,6 +256,7 @@ async function daily(b) {
     localStorage.setItem('bwq-plus', JSON.stringify({member: true, since: s, skip: 0, owned: [{id: 'geology', month: 1}]}));
   }, {stage: '#sqStage', begin: '#sqBegin', opt: '.sq-opts button', next: '#sqNext', again: '#sqAgain'});
   await daily(b);
+  await teaser(b);
   await b.close();
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 })();
