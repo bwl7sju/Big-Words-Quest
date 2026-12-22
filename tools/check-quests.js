@@ -18,6 +18,8 @@ files.forEach(f => {
 const text = s => typeof s === 'string' && s.trim() !== '';
 const lower = s => String(s).trim().toLowerCase();
 const clean = v => typeof v === 'string' ? !/[^\P{Cc}\n\r]/u.test(v) : !v || typeof v !== 'object' || Object.values(v).every(clean);
+// answers, questions and meanings are plain text: the pages escape them when they print them
+const plain = v => !/&(#\d+|#x[\da-f]+|[a-z][a-z\d]*);|[<>]/i.test(String(v));
 const distinct = list => new Set(list.map(lower)).size === list.length;
 const picked = q => !only.length || only.includes(q.file);
 only.forEach(id => ok(quests.some(q => q.file === id), 'no data file for ' + id));
@@ -52,12 +54,14 @@ quests.filter(picked).forEach(q => {
     ok(text(e.word) && text(e.meaning), at + ' has word and meaning');
     if (text(e.word) && text(e.meaning)) {
       ok(e.meaning.length <= 140, at + ' meaning is at most 140 characters');
+      ok(plain(e.meaning), at + ' meaning has no HTML entities, < or >');
       const escaped = e.word.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       ok(!new RegExp('(?<![\\p{L}\\p{N}])' + escaped + '(e?s)?(?![\\p{L}\\p{N}])', 'iu').test(e.meaning), at + ' meaning contains the word');
     }
     if (!trivia) return;
     ok(text(e.q) && text(e.spell), at + ' has question and spell');
     ok(Array.isArray(e.a) && e.a.length === 4 && e.a.every(text) && distinct(e.a), at + ' has 4 distinct answers');
+    ok([e.q, ...(Array.isArray(e.a) ? e.a : [])].every(plain), at + ' question and answers have no HTML entities, < or >');
     if (set) ok(text(e.src), at + ' names its source article');
   });
   ok(distinct(w.map(e => e.meaning)), id + ' meanings are distinct');

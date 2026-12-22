@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Big Words Quest: Side Quests</title>
-<meta name="claude:search" content="A vocabulary trivia game with 39 themed side quests, from geology and chemistry to 80s pop culture and birds. Players study five big words per quest, then answer multiple-choice trivia while Sage the Owl, dressed as a wizard, casts a named spell for every right answer, fills a pentagon of stars that becomes a shooting star on a perfect quest, and fumbles a magic trick for every miss. Dark plum night theme with yellow and pink tiles, like a word quiz or trivia board game.">
+<meta name="claude:search" content="A vocabulary trivia game with 39 themed side quests, from geology and chemistry to 80s pop culture and birds. Players study five new big words per quest each day, then answer multiple-choice trivia while Sage the Owl, dressed as a wizard, casts a named spell for every right answer, fills a pentagon of stars that becomes a shooting star on a perfect quest, and fumbles a magic trick for every miss. Dark plum night theme with yellow and pink tiles, like a word quiz or trivia board game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ section.view{display:none;padding-bottom:56px}section.view.on{display:block}
 .tally{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .tally div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 16px}
 .tally b{display:block;font-family:Outfit,sans-serif;font-size:30px;color:var(--yel);line-height:1.1}
-.tally span{color:var(--quiet);font-size:13px;font-weight:600}
+.tally span{color:var(--quiet);font-size:13px;font-weight:600}.tally span i{font-style:normal}
 
 /* Sage stage */
 .stage{position:relative;background:radial-gradient(120% 90% at 50% 100%,#3B2257 0%,#1E1129 70%);border:2px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:18px 18px 16px;min-height:360px}
@@ -109,16 +109,22 @@ section.view{display:none;padding-bottom:56px}section.view.on{display:block}
 .qc::before{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:var(--c);opacity:.9}
 .qc h3{font-size:21px;margin:0 0 4px;position:relative;padding-right:52px}
 .qc p{color:var(--quiet);font-size:14px}
-.qc .ini{position:absolute;right:10px;top:8px;font-family:Outfit,sans-serif;font-weight:800;font-size:20px;color:var(--dark);width:40px;text-align:center}
+.qc .ini{position:absolute;right:5px;top:10px;font-family:Outfit,sans-serif;font-weight:800;font-size:15px;color:var(--dark);width:48px;text-align:center}
 .pips{display:flex;gap:5px;margin-top:10px}
 .pips i{width:16px;height:16px;border-radius:50%;border:2px solid #6B5180}
 .pips i.on{background:var(--c);border-color:var(--c)}
 .qc.done{border-color:var(--c)}
+.qc .tick{display:block;margin-top:8px;font-size:13px;font-weight:800;color:var(--mint)}
 
 /* quest view */
 .qhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:26px 0 18px}
 .qhead h1{font-size:clamp(32px,5vw,48px)}
 .qhead .kicker{color:var(--qc);font-weight:800;margin-bottom:6px}
+.qhead .day{color:var(--soft);font-weight:700;margin-top:8px}
+.srcs{color:var(--quiet);font-size:14px;margin-top:20px;overflow-wrap:anywhere}
+.pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-weight:700}
+.pick select{font:inherit;min-height:44px;max-width:100%;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px}
+.word,.vocab li,.opts button span,.fb p,.res li>span:first-child,.lists dt,.lists dd{overflow-wrap:anywhere}
 .play{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
 @media(max-width:860px){.play{grid-template-columns:minmax(0,1fr)}.play .stage{min-height:260px;padding-top:12px}.play .sage{width:min(170px,48%)}}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,28px)}
@@ -189,8 +195,8 @@ footer{border-top:1px solid var(--line);color:var(--quiet);font-size:14px;paddin
   <div class="hero">
    <div>
     <h1 id="mapH">Sage the Wizard's side quests</h1>
-    <p class="lead">39 quests, 5 big words each. Study the words, then answer the trivia. Every right answer lets Sage cast a new spell. Every miss? Sage's magic goes hilariously wrong.</p>
-    <div class="tally"><div><b id="tQuests">0</b><span>quests cleared</span></div><div><b id="tSpells">0</b><span>of 195 spells learned</span></div><div><b id="tWords">195</b><span>words to master</span></div></div>
+    <p class="lead">39 quests, 5 new big words every day. Study the words, then answer the trivia. Every right answer lets Sage cast a new spell. Every miss? Sage's magic goes hilariously wrong.</p>
+    <div class="tally"><div><b id="tQuests">0</b><span>quests cleared</span></div><div><b id="tSpells">0</b><span>of <i id="tAll">3900</i> spells learned</span></div><div><b id="tWords">3900</b><span>words to master</span></div></div>
    </div>
    <div class="stage" id="mapStage"></div>
   </div>
@@ -200,17 +206,18 @@ footer{border-top:1px solid var(--line);color:var(--quiet);font-size:14px;paddin
 
 <section class="view" id="v-quest" aria-live="polite">
  <div class="wrap">
-  <div class="qhead"><div><p class="kicker" id="qKick"></p><h1 id="qTitle"></h1></div><a href="#map" style="font-weight:700">Back to the quest map</a></div>
+  <div class="qhead"><div><p class="kicker" id="qKick"></p><h1 id="qTitle"></h1><p class="day" id="qDay"></p></div><a href="#map" style="font-weight:700">Back to the quest map</a></div>
   <div class="play">
    <div class="stage" id="qStage"></div>
    <div class="panel" id="qPanel"></div>
   </div>
+  <p class="srcs" id="qSrc"></p>
  </div>
 </section>
 
 <section class="view" id="v-words">
  <div class="wrap">
-  <div class="pagehead"><h1>Vocabulary lists</h1><p>All 195 words for every side quest, with their meanings. Study here, then go cast some spells.</p></div>
+  <div class="pagehead"><h1>Vocabulary lists</h1><p>Every word of each side quest, with its meaning. Pick a subject, study here, then go cast some spells.</p></div>
   <div class="lists" id="wordLists"></div>
  </div>
 </section>
@@ -445,7 +452,7 @@ const QUESTS=[
 {id:'pop-80s',name:'Pop culture: 80s',grp:'Pop culture',c:'#FF5C93',blurb:'Arcades, MTV and big hair',src:[{title:'1980s',url:'https://en.wikipedia.org/wiki/1980s'}],w:[
 ['Arcade','A place full of coin-operated video games.','Which 1980 arcade hero gobbles dots while dodging ghosts?','Pac-Man','Q*bert','Donkey Kong','Frogger','Waka-Waka Whirl!'],
 ['Synthesizer','An electronic keyboard that creates all kinds of sounds.','Which music TV channel launched in 1981 by playing \u201CVideo Killed the Radio Star\u201D?','MTV','VH1','HBO','CNN','Synthwave Surge!'],
-['Extraterrestrial','A being from beyond Earth; an alien.','In the 1982 film E.T., which candy does Elliott use to lure E.T.?','Reese\u2019s Pieces','M&amp;M\u2019s','Skittles','Jelly beans','Phone-Home Glow!'],
+['Extraterrestrial','A being from beyond Earth; an alien.','In the 1982 film E.T., which candy does Elliott use to lure E.T.?','Reese\u2019s Pieces','M&M\u2019s','Skittles','Jelly beans','Phone-Home Glow!'],
 ['Permutation','One possible way to arrange a set of things.','The Rubik\u2019s Cube has about 43 ___ possible arrangements.','Quintillion','Million','Billion','Trillion','Cube Twist Twinkle!'],
 ['Choreography','The planned steps and moves of a dance.','Michael Jackson first moonwalked on TV in 1983 while performing which song?','Billie Jean','Thriller','Beat It','Bad','Moonwalk Glide!']]},
 {id:'pop-90s',name:'Pop culture: 90s',grp:'Pop culture',c:'#3DDC97',blurb:'Sitcoms, pagers and Y2K',src:[{title:'1990s',url:'https://en.wikipedia.org/wiki/1990s'}],w:[
@@ -796,14 +803,17 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=Object.fromEntries(QUESTS.map(q=>[q.id,q]));
 
-// saved progress (best score per quest + spells learned)
-let save={best:{},spells:{}};
-try{const s=JSON.parse(localStorage.getItem('bwq-side-quests')||'null');if(s&&s.best&&s.spells)save=s}catch(e){}
-{const ids=new Set(QUESTS.map(q=>q.id));for(const k of Object.keys(save.spells))if(!ids.has(k.split(':')[0]))delete save.spells[k];for(const k of Object.keys(save.best))if(!ids.has(k))delete save.best[k];}
+// saved progress: best score per quest and set ("id:set"), spells learned ("id:word"), day each quest was last finished
+let save={best:{},spells:{},done:{}};
+try{const s=JSON.parse(localStorage.getItem('bwq-side-quests')||'null');if(s&&s.best&&s.spells)save={done:{},...s}}catch(e){}
+{const ids=new Set(QUESTS.map(q=>q.id));for(const k of Object.keys(save.spells))if(!ids.has(k.split(':')[0]))delete save.spells[k];for(const k of Object.keys(save.best))if(!ids.has(k.split(':')[0]))delete save.best[k];}
 const persist=()=>{try{localStorage.setItem('bwq-side-quests',JSON.stringify(save))}catch(e){}};
 
-// in-progress quest state
-let st={qid:null,phase:'study',i:0,order:[],picks:[],score:0};
+// in-progress quest state; day and set are fixed when the quest opens
+let st={qid:null,day:0,set:0,phase:'study',i:0,order:[],picks:[],score:0};
+const sets=q=>q.w.length/5;
+const items=q=>DW.today(q,st.set);
+const allItems=q=>Array.from({length:sets(q)},(_,set)=>DW.today(q,set)).flat();
 
 const SAGE=`<svg class="sage" viewBox="0 0 240 250" role="img" aria-label="Sage the Owl dressed as a wizard">
 <ellipse cx="112" cy="240" rx="80" ry="9" fill="#0B0610" opacity=".5"/>
@@ -855,19 +865,28 @@ function fumble(stage,f){
 
 // ----- map -----
 function renderMap(){
- const cleared=QUESTS.filter(q=>save.best[q.id]===5).length,spells=Object.keys(save.spells).length;
+ const cleared=QUESTS.filter(q=>Array.from({length:sets(q)},(_,n)=>save.best[q.id+':'+n]).includes(5)).length,spells=Object.keys(save.spells).length;
+ const now=new Date(),day=DW.day(now);
+ $('tAll').textContent=$('tWords').textContent=QUESTS.length*100;
  $('tQuests').textContent=cleared;$('tSpells').textContent=spells;$('spellCount').textContent=spells;
  const ms=$('mapStage');
  if(!ms.firstChild){ms.innerHTML=stageHTML('Pick a quest, apprentice. Every word you know becomes a spell I can cast!');ms.querySelector('.sage').classList.add('suitup')}
- $('groups').innerHTML=GROUPS.map(g=>`<div class="grp"><h2>${g}</h2><div class="grid">${QUESTS.filter(q=>q.grp===g).map(q=>{const b=save.best[q.id]||0,got=q.w.filter((_,i)=>save.spells[q.id+':'+i]).length;return `<a class="qc${b===5?' done':''}" href="#q-${q.id}" style="--c:${q.c}"><span class="ini" aria-hidden="true">${got}/5</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><div class="pips" aria-label="${got} of 5 spells learned">${q.w.map((_,i)=>`<i class="${save.spells[q.id+':'+i]?'on':''}"></i>`).join('')}</div></a>`}).join('')}</div></div>`).join('');
+ const card=q=>{
+  const done=save.done[q.id]===day,got=Object.keys(save.spells).filter(k=>k.startsWith(q.id+':')).length,today=DW.today(q,DW.setNo(q,now));
+  return `<a class="qc${done?' done':''}" href="#q-${q.id}" style="--c:${q.c}"><span class="ini" aria-hidden="true">${got}/100</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><div class="pips" role="img" aria-label="${today.filter(x=>save.spells[q.id+':'+x.i]).length} of today\u2019s 5 spells learned, ${got} of 100 words in all">${today.map(x=>`<i class="${save.spells[q.id+':'+x.i]?'on':''}"></i>`).join('')}</div>${done?'<span class="tick">\u2713 Done today</span>':''}</a>`;
+ };
+ $('groups').innerHTML=GROUPS.map(g=>`<div class="grp"><h2>${g}</h2><div class="grid">${QUESTS.filter(q=>q.grp===g).map(card).join('')}</div></div>`).join('');
 }
 
 // ----- quest -----
 function startQuest(id,keep){
- const q=byId[id];
- if(!keep||st.qid!==id)st={qid:id,phase:'study',i:0,order:q.w.map(w=>shuffle([0,1,2,3])),picks:[],score:0};
+ const q=byId[id],now=new Date(),day=DW.day(now),set=DW.setNo(q,now);
+ // a quest left mid-trivia finishes its own set; otherwise a new day brings a new one
+ if(!keep||st.qid!==id||(st.phase!=='play'&&st.day!==day))st={qid:id,day,set,phase:'study',i:0,order:[0,1,2,3,4].map(()=>shuffle([0,1,2,3])),picks:[],score:0};
  document.documentElement.style.setProperty('--qc',q.c);
  $('qKick').textContent=q.grp+' side quest';$('qTitle').textContent=q.name;
+ $('qDay').textContent=`Today's 5 words \u00b7 Day ${st.set+1} of ${sets(q)}`;
+ $('qSrc').innerHTML='Sources: '+q.src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(' \u00b7 ');
  const stg=$('qStage');stg.innerHTML=stageHTML('');
  renderQuest();
  if(st.phase==='study')stg.querySelector('.sage').classList.add('suitup');
@@ -877,18 +896,19 @@ function say(t){$('qStage').querySelector('.bubble').textContent=t}
 function snap(){window.claude?.hot?.snapshot?.(()=>st)}
 let popI=-1;
 function renderQuest(){
- const q=byId[st.qid],P=$('qPanel');
+ const q=byId[st.qid],P=$('qPanel'),five=items(q);
  MG.penta($('qStage'),st.picks,popI);popI=-1;
  if(st.phase==='study'){
   say(`*Swish!* Sage swirls on a wizard robe. "Study these ${q.name.toLowerCase()} words. Each one you get right becomes a spell!"`);
-  P.innerHTML=`<h2>Study the spellbook</h2><p class="def">Read all five words and their meanings. The trivia comes next.</p><ul class="vocab">${q.w.map(w=>`<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul><button class="main" id="begin" style="width:100%">Begin the trivia</button>`;
+  P.innerHTML=`<h2>Study the spellbook</h2><p class="def">Read all five words and their meanings. The trivia comes next.</p><ul class="vocab">${five.map(x=>`<li><b>${esc(x.word)}</b><span>${esc(x.meaning)}</span></li>`).join('')}</ul><button class="main" id="begin" style="width:100%">Begin the trivia</button>`;
   $('begin').onclick=()=>{st.phase='play';st.i=0;st.picks=[];st.score=0;renderQuest();snap();$('qPanel').scrollIntoView({block:'nearest'})};
  }else if(st.phase==='play'){
-  const w=q.w[st.i],ord=st.order[st.i],picked=st.picks[st.i];
+  const it=five[st.i],ord=st.order[st.i],picked=st.picks[st.i];
+  const trivia=q.w[it.i].length>2; // a meaning question must not show the meaning
   if(picked===undefined)say(`Question ${st.i+1} of 5. Choose wisely, and I\u2019ll cast a spell!`);
-  P.innerHTML=`<div class="meta"><span>Question ${st.i+1} of 5</span><div class="dots">${q.w.map((_,i)=>`<i class="${i<st.picks.length?(st.picks[i]===0?'ok':'no'):(i===st.i?'now':'')}"></i>`).join('')}</div></div>
-  <span class="word">${esc(w[0])}</span><p class="def">${esc(w[1])}</p><p class="ques">${esc(w[2])}</p>
-  <div class="opts">${ord.map((o,k)=>`<button data-o="${o}"${picked!==undefined?' disabled':''} class="${picked!==undefined?(o===0?'right':(o===picked?'wrong':'')):''}"><em>${'ABCD'[k]}</em><span>${w[3+o]}</span></button>`).join('')}</div>
+  P.innerHTML=`<div class="meta"><span>Question ${st.i+1} of 5</span><div class="dots">${five.map((_,i)=>`<i class="${i<st.picks.length?(st.picks[i]===0?'ok':'no'):(i===st.i?'now':'')}"></i>`).join('')}</div></div>
+  <span class="word">${esc(it.word)}</span>${trivia?`<p class="def">${esc(it.meaning)}</p>`:''}<p class="ques">${esc(it.question)}</p>
+  <div class="opts">${ord.map((o,k)=>`<button data-o="${o}"${picked!==undefined?' disabled':''} class="${picked!==undefined?(o===0?'right':(o===picked?'wrong':'')):''}"><em>${'ABCD'[k]}</em><span>${esc(it.answers[o])}</span></button>`).join('')}</div>
   <div class="fb${picked!==undefined?' show':''}" id="fb"></div>`;
   P.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>answer(+b.dataset.o));
   if(picked!==undefined)feedback(picked,false);
@@ -897,7 +917,7 @@ function renderQuest(){
   say(s===5?'A perfect quest! My spellbook is overflowing!':s>=3?'Well done! A few fizzles, but mostly magic.':'Hmm, my wand needs practice. Shall we try again?');
   const next=QUESTS[(QUESTS.indexOf(q)+1)%QUESTS.length];
   P.innerHTML=`<h2>Quest complete</h2><p class="big" style="margin-top:12px">${s}/5</p><p class="def">${s} spell${s===1?'':'s'} cast, ${5-s} fumble${5-s===1?'':'s'}.</p>
-  <ul class="res">${q.w.map((w,i)=>`<li><span><b>${esc(w[0])}</b><br><span class="sample">${st.picks[i]===0?esc(w[7]):'Answer: '+w[3]}</span></span><span class="tag ${st.picks[i]===0?'ok':'no'}">${st.picks[i]===0?'Spell cast':'Fumbled'}</span></li>`).join('')}</ul>
+  <ul class="res">${five.map((x,i)=>`<li><span><b>${esc(x.word)}</b><br><span class="sample">${st.picks[i]===0?esc(x.spell):'Answer: '+esc(x.answers[0])}</span></span><span class="tag ${st.picks[i]===0?'ok':'no'}">${st.picks[i]===0?'Spell cast':'Fumbled'}</span></li>`).join('')}</ul>
   <div class="row"><button class="main" id="again">Try this quest again</button><a href="#q-${next.id}">Next quest: ${esc(next.name)}</a></div>`;
   $('again').onclick=()=>{st.qid=null;startQuest(q.id)};
   if(s>=3)setTimeout(()=>castSpell($('qStage'),s===5?'Grand Finale!':'Well Cast!',q.c),200);
@@ -906,37 +926,46 @@ function renderQuest(){
 function answer(o){
  const q=byId[st.qid];if(st.picks[st.i]!==undefined)return;
  st.picks[st.i]=o;
- if(o===0){st.score++;save.spells[q.id+':'+st.i]=1;persist()}
+ if(o===0){st.score++;save.spells[q.id+':'+items(q)[st.i].i]=1;persist()}
  $('spellCount').textContent=Object.keys(save.spells).length;
  popI=st.i;renderQuest();feedback(o,true);snap();
  if(o===0&&st.score===5)setTimeout(()=>MG.shoot($('qStage')),700);
  if(innerWidth<860)$('qStage').scrollIntoView({block:'center',behavior:'smooth'});
 }
 function feedback(o,animate){
- const q=byId[st.qid],w=q.w[st.i],stg=$('qStage'),last=st.i===4;
+ const q=byId[st.qid],it=items(q)[st.i],stg=$('qStage'),last=st.i===4;
  let h;
  if(o===0){
   const line=CORRECT_LINES[st.i%CORRECT_LINES.length];
-  h=`<h3 class="ok">${line} Sage casts \u201C${esc(w[7])}\u201D</h3><p>${esc(w[0])}: ${esc(w[1])}</p>`;
-  if(animate){say(`\u201C${w[7]}\u201D \u2014 ${line}`);castSpell(stg,w[7],q.c)}
+  h=`<h3 class="ok">${line} Sage casts \u201C${esc(it.spell)}\u201D</h3><p>${esc(it.word)}: ${esc(it.meaning)}</p>`;
+  if(animate){say(`\u201C${it.spell}\u201D \u2014 ${line}`);castSpell(stg,it.spell,q.c)}
  }else{
   const f=FUMBLES[(st.i+st.picks.filter(p=>p!==0).length)%FUMBLES.length];
-  h=`<h3 class="no">${f[1]} Sage fumbled the spell.</h3><p>${f[2]} The answer was <b>${w[3]}</b>.</p>`;
+  h=`<h3 class="no">${f[1]} Sage fumbled the spell.</h3><p>${f[2]} The answer was <b>${esc(it.answers[0].replace(/\.$/,''))}</b>.</p>`;
   if(animate){say(`${f[1]} ${f[2]}`);fumble(stg,f)}
  }
  const fb=$('fb');fb.innerHTML=h+`<div class="row"><button class="main" id="nxt">${last?'See my results':'Next question'}</button></div>`;fb.classList.add('show');
- $('nxt').onclick=()=>{if(last){st.phase='done';const b=save.best[q.id]||0;if(st.score>b){save.best[q.id]=st.score;persist()}}else st.i++;renderQuest();snap();$('qPanel').scrollIntoView({block:'nearest'})};
+ $('nxt').onclick=()=>{if(last){st.phase='done';const k=q.id+':'+st.set;save.best[k]=Math.max(st.score,save.best[k]||0);save.done[q.id]=st.day;persist()}else st.i++;renderQuest();snap();$('qPanel').scrollIntoView({block:'nearest'})};
  if(animate)$('nxt').focus({preventScroll:true});
 }
 
 // ----- lists -----
-function renderWords(){
- $('wordLists').innerHTML=QUESTS.map(q=>`<article style="--c:${q.c}"><h3>${esc(q.name)}</h3><dl>${q.w.map(w=>`<dt>${esc(w[0])}</dt><dd>${esc(w[1])}</dd>`).join('')}</dl><div class="row"><a href="#q-${q.id}">Play this quest</a></div></article>`).join('');
+// one picker, moved to whichever list is open
+const pickBox=document.createElement('label');
+pickBox.className='pick';
+pickBox.innerHTML=`Subject <select id="subjectPick">${GROUPS.map(g=>`<optgroup label="${esc(g)}">${QUESTS.filter(q=>q.grp===g).map(q=>`<option value="${q.id}">${esc(q.name)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+const pick=pickBox.querySelector('select');
+pick.value=QUESTS[0].id;
+pick.onchange=()=>location.hash==='#spellbook'?renderSpells():renderWords();
+// the picked subject, one card per day
+function renderList(view,list,row){
+ $(view).querySelector('.pagehead').appendChild(pickBox);
+ const q=byId[pick.value],all=allItems(q);
+ $(list).innerHTML=Array.from({length:sets(q)},(_,n)=>`<article style="--c:${q.c}"><h3>Day ${n+1}</h3><dl>${all.slice(n*5,n*5+5).map(x=>row(q,x)).join('')}</dl></article>`).join('')+`<div class="row"><a href="#q-${q.id}">Play today\u2019s ${esc(q.name)} quest</a></div>`;
 }
-function renderSpells(){
- $('spellList').innerHTML=QUESTS.map(q=>`<article style="--c:${q.c}"><h3>${esc(q.name)}</h3><dl>${q.w.map((w,i)=>save.spells[q.id+':'+i]?`<dt>${esc(w[7])}<small>${esc(w[0])}</small></dt>`:`<dt class="locked">Hidden spell<small>${esc(w[0])}</small></dt>`).join('')}</dl></article>`).join('');
-}
-addEventListener('claude:export',e=>e.detail.setRows('#wordLists',QUESTS.flatMap(q=>q.w.map(w=>({'Side quest':q.name,'Word':w[0],'Meaning':w[1],'Trivia question':w[2].replace('&amp;','&'),'Answer':w[3].replace('&amp;','&'),'Spell':w[7]})))));
+function renderWords(){renderList('v-words','wordLists',(q,x)=>`<dt>${esc(x.word)}</dt><dd>${esc(x.meaning)}</dd>`)}
+function renderSpells(){renderList('v-spellbook','spellList',(q,x)=>save.spells[q.id+':'+x.i]?`<dt>${esc(x.spell)}<small>${esc(x.word)}</small></dt>`:`<dt class="locked">Hidden spell<small>${esc(x.word)}</small></dt>`)}
+addEventListener('claude:export',e=>e.detail.setRows('#wordLists',QUESTS.flatMap(q=>allItems(q).map(x=>({'Side quest':q.name,'Word':x.word,'Meaning':x.meaning,'Trivia question':x.question,'Answer':x.answers[0],'Spell':x.spell})))));
 
 // ----- routing -----
 function route(){
@@ -954,7 +983,7 @@ function route(){
  scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-const boot=d=>{if(d&&d.qid&&byId[d.qid]&&Array.isArray(d.order))st=d;route()};
+const boot=d=>{if(d&&d.qid&&byId[d.qid]&&Array.isArray(d.order)&&d.set>=0&&d.set<sets(byId[d.qid]))st=d;route()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>

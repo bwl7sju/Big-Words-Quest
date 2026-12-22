@@ -1,7 +1,9 @@
-// Run: node shared/magic.check.js   Checks wand stars, star pentagon and shooting star on both pages.
+// Run: node shared/magic.check.js   Checks wand stars, star pentagon and shooting star on both pages,
+// and the daily 5-word sets on Side Quests.
 const {chromium} = require('playwright');
-const path = require('path');
+const fs = require('fs'), os = require('os'), path = require('path');
 const root = path.resolve(__dirname, '..');
+const DW = require('./daily-words.js');
 const shots = process.env.SHOTS || '';
 let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
@@ -39,6 +41,140 @@ async function run(b, name, url, prep, sel) {
   if (shots) await m.screenshot({path: shots + '/' + name + '-phone.png'});
   ok(errs.length === 0, name + ': no page errors ' + errs.join(' | '));
 }
+// Side Quests daily sets: today's 5 words, fixed when the quest opens.
+async function daily(b) {
+  const file = root + '/side-quests/index.html', html = fs.readFileSync(file, 'utf8');
+  const QUESTS = eval(html.match(/const QUESTS=(\[.*?\n\]);/s)[1]);
+  const quest = id => QUESTS.find(q => q.id === id);
+  const astro = quest('astronomy'), geo = quest('geology');
+  const same = (a, c) => JSON.stringify(a) === JSON.stringify(c);
+  const at = s => new Date(s + '-05:00');
+  const errs = [];
+  const open = async (hash, time, {width = 1200, url = 'file://' + file, save} = {}) => {
+    const ctx = await b.newContext({viewport: {width, height: 844}, timezoneId: 'America/New_York'});
+    const p = await ctx.newPage();
+    p.on('pageerror', e => errs.push(e.message));
+    await p.clock.setFixedTime(at(time));
+    if (save) await p.addInitScript(s => { if (!localStorage.getItem('bwq-side-quests')) localStorage.setItem('bwq-side-quests', s); }, JSON.stringify(save));
+    await p.goto(url + hash); await p.waitForTimeout(200);
+    return p;
+  };
+  const go = async (p, hash) => { await p.evaluate(h => { location.hash = h; }, hash); await p.waitForTimeout(150); };
+  const head = p => p.locator('#v-quest .qhead').innerText();
+  const studied = p => p.locator('#qPanel .vocab b').allTextContents();
+  const stored = p => p.evaluate(() => JSON.parse(localStorage.getItem('bwq-side-quests')));
+  const wide = p => p.evaluate(() => document.documentElement.scrollWidth);
+  const card = (p, id) => p.locator('#groups a[href="#q-' + id + '"]');
+  // Plays the open quest, always picking answer o; calls each(n) while question n is on screen.
+  const playAll = async (p, items, o, each) => {
+    await p.click('#begin');
+    for (let n = 0; n < 5; n++) {
+      if (each) await each(n);
+      await p.click('.opts button[data-o="' + o + '"]'); await p.click('#nxt');
+    }
+  };
+
+  // Day 3 of astronomy, a minute before midnight
+  let p = await open('#q-astronomy', '2026-12-23T23:59:00');
+  const set2 = DW.today(astro, 2);
+  ok((await head(p)).includes("Today's 5 words") && (await head(p)).includes('Day 3 of 20'), 'daily: quest says Today\'s 5 words, Day 3 of 20');
+  ok(same(await studied(p), set2.map(x => x.word)), 'daily: study list is today\'s set');
+  let asked = true, hidden = true;
+  await playAll(p, set2, 0, async n => {
+    const it = set2[n];
+    asked = asked && await p.locator('#qPanel .word').textContent() === it.word
+      && await p.locator('#qPanel .ques').textContent() === it.question
+      && same((await p.locator('.opts button span').allTextContents()).sort(), [...it.answers].sort())
+      && await p.locator('.opts button[data-o="0"] span').textContent() === it.answers[0];
+    if (astro.w[it.i].length === 2) hidden = hidden && await p.locator('#qPanel .def').count() === 0;
+    if (n === 1) await p.clock.setFixedTime(at('2026-12-24T00:01:00'));
+  });
+  ok(asked, 'daily: every question and its 4 answers come from today(), even past midnight');
+  ok(hidden, 'daily: meaning questions do not show the meaning above the choices');
+  ok((await head(p)).includes('Day 3 of 20') && same(await p.locator('.res b').allTextContents(), set2.map(x => x.word)), 'daily: a mid-quest date change keeps the started set');
+  let s = await stored(p);
+  ok(s.best['astronomy:2'] === 5 && set2.every(x => s.spells['astronomy:' + x.i] === 1), 'daily: best saved per set, spells per word');
+  await go(p, 'map');
+  ok((await card(p, 'astronomy').innerText()).includes('5/100'), 'daily: map card shows learned out of 100');
+  ok(!(await card(p, 'astronomy').innerText()).includes('Done today'), 'daily: yesterday\'s set is not done today');
+  await go(p, 'q-astronomy');
+  ok((await head(p)).includes('Day 4 of 20') && same(await studied(p), DW.today(astro, 3).map(x => x.word)), 'daily: reopening next day gives the next set');
+  await playAll(p, DW.today(astro, 3), 1);
+  await go(p, 'map');
+  ok((await card(p, 'astronomy').innerText()).includes('Done today'), 'daily: finished quest is ticked done today');
+  ok(await p.locator('#tQuests').textContent() === '1', 'daily: a perfect set counts as a cleared quest');
+  await p.clock.setFixedTime(at('2027-01-13T09:00:00')); await go(p, 'words'); await go(p, 'map');
+  ok(!(await card(p, 'astronomy').innerText()).includes('Done today'), 'daily: same set 20 days later is not ticked');
+  await p.reload(); await p.waitForTimeout(200);
+  ok((await stored(p)).best['astronomy:2'] === 5, 'daily: per-set best survives a reload');
+  await p.context().close();
+
+  // clock before the start, 5-word quest, legacy save
+  p = await open('#map', '2026-12-01T12:00:00', {save: {best: {geology: 5}, spells: {}}});
+  ok(await p.locator('#tQuests').textContent() === '0' && (await card(p, 'geology').innerText()).includes('0/100')
+    && !(await card(p, 'geology').innerText()).includes('Done today'), 'daily: legacy best is ignored');
+  const total = String(QUESTS.length * 100);
+  ok((await p.locator('.tally').innerText()).includes('of ' + total + ' spells') && await p.locator('#tWords').textContent() === total, 'daily: tallies use ' + total);
+  await go(p, 'q-geology');
+  ok((await head(p)).includes('Day 1 of 1'), 'daily: 5-word quest says Day 1 of 1');
+  const links = await p.locator('#qSrc a').evaluateAll(a => a.map(x => [x.textContent, x.getAttribute('href')]));
+  ok((await p.locator('#qSrc').innerText()).startsWith('Sources') && same(links, geo.src.map(x => [x.title, x.url])), 'daily: Sources links from the quest');
+  await go(p, 'q-astronomy');
+  ok((await head(p)).includes('Day 1 of 20'), 'daily: clock before start is Day 1');
+
+  // subject picker on the lists
+  for (const [view, list] of [['words', '#wordLists'], ['spellbook', '#spellList']]) {
+    await go(p, view);
+    const pick = p.locator('#v-' + view + ' select#subjectPick');
+    ok(await pick.count() === 1 && await p.locator('#subjectPick').count() === 1, 'daily: ' + view + ' has the subject picker');
+    if (view === 'words') ok(await pick.inputValue() === QUESTS[0].id && await p.locator(list + ' dt').count() === QUESTS[0].w.length, 'daily: first subject by default, only its words');
+    await pick.selectOption('astronomy');
+    ok(await p.locator(list + ' dt').count() === 100, 'daily: ' + view + ' shows the picked subject only');
+  }
+  ok((await p.locator('#spellList').innerText()).includes('Hidden spell'), 'daily: unearned spells stay hidden');
+  const rows = await p.evaluate(() => { let r; dispatchEvent(new CustomEvent('claude:export', {detail: {setRows: (_, x) => { r = x; }}})); return r; });
+  ok(rows && rows.length === QUESTS.reduce((n, q) => n + q.w.length, 0) && rows.every(r => r.Answer && r.Spell), 'daily: export has every word with its answer and spell');
+  await p.context().close();
+
+  // answers are escaped wherever they are printed
+  const tmp = path.join(os.tmpdir(), 'bwq-escape-' + process.pid + '.html');
+  const evil = '<i id="evil">&amp;</i>';
+  fs.writeFileSync(tmp, html.replace("'" + geo.w[0][3].replace(/’/g, '\\u2019') + "'", () => "'" + evil + "'"));
+  p = await open('#q-geology', '2026-12-21T12:00:00', {url: 'file://' + tmp});
+  await p.click('#begin');
+  ok(await p.locator('.opts button[data-o="0"] span').textContent() === evil, 'daily: answer button shows the answer as text');
+  await p.click('.opts button[data-o="1"]');
+  ok((await p.locator('#fb').textContent()).includes(evil), 'daily: fumble line shows the answer as text');
+  await p.click('#nxt');
+  for (let n = 1; n < 5; n++) { await p.click('.opts button[data-o="1"]'); await p.click('#nxt'); }
+  ok((await p.locator('.res').textContent()).includes(evil) && await p.locator('#evil').count() === 0, 'daily: results show the answer as text');
+  await p.context().close(); fs.unlinkSync(tmp);
+
+  // phone: the longest choices wrap, nothing scrolls sideways
+  const size = set => DW.today(astro, set).reduce((n, x) => n + x.answers.join('').length, 0);
+  const long = [...Array(20).keys()].sort((x, y) => size(y) - size(x))[0];
+  p = await open('#q-astronomy', '2026-12-21T12:00:00', {width: 390});
+  await p.clock.setFixedTime(new Date(Date.UTC(2026, 11, 21 + long, 17)));
+  await go(p, 'map'); ok(await wide(p) <= 390, 'daily: phone map does not scroll sideways');
+  await go(p, 'q-astronomy');
+  let max = await wide(p);
+  await playAll(p, DW.today(astro, long), 1, async () => { max = Math.max(max, await wide(p)); });
+  ok(max <= 390 && await wide(p) <= 390, 'daily: phone quest with long answers does not scroll sideways');
+  if (shots) await p.screenshot({path: shots + '/daily-phone-results.png', fullPage: true});
+  for (const view of ['words', 'spellbook']) {
+    await go(p, view); await p.selectOption('#subjectPick', 'astronomy');
+    ok(await wide(p) <= 390, 'daily: phone ' + view + ' does not scroll sideways');
+    if (shots) await p.screenshot({path: shots + '/daily-phone-' + view + '.png'});
+  }
+  await go(p, 'map');
+  ok(await card(p, 'astronomy').evaluate(c => { const r = document.createRange(); r.selectNodeContents(c.querySelector('.ini')); return r.getBoundingClientRect().right <= c.getBoundingClientRect().right - 2; }), 'daily: the /100 badge fits inside its card');
+  await go(p, 'q-astronomy'); await p.click('#again'); await p.click('#begin');
+  for (let n = 0; n < 2; n++) { await p.click('.opts button[data-o="0"]'); await p.click('#nxt'); }
+  await p.click('.opts button[data-o="1"]');
+  ok(!(await p.locator('#fb p').textContent()).includes('..'), 'daily: a meaning answer does not end in two periods');
+  await p.context().close();
+  ok(errs.length === 0, 'daily: no page errors ' + errs.join(' | '));
+}
 (async () => {
   const b = await chromium.launch();
   await run(b, 'side-quests', 'file://' + root + '/side-quests/index.html#q-geology', () => {},
@@ -48,6 +184,7 @@ async function run(b, name, url, prep, sel) {
     const d = new Date(), s = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     localStorage.setItem('bwq-plus', JSON.stringify({member: true, since: s, skip: 0, owned: [{id: 'geology', month: 1}]}));
   }, {stage: '#sqStage', begin: '#sqBegin', opt: '.sq-opts button', next: '#sqNext', again: '#sqAgain'});
+  await daily(b);
   await b.close();
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
 })();

@@ -1,4 +1,5 @@
 // Checks the daily engine: node shared/daily-words.check.js
+process.env.TZ = 'America/New_York'; // a zone with clock changes; set before any Date use
 const fs = require('fs'), path = require('path');
 const DW = require('./daily-words.js');
 const root = path.resolve(__dirname, '..');
@@ -44,7 +45,7 @@ ok(picks.size > 50, 'wrong meanings vary between items');
 const other = DW.today({id: 'other', w: q.w}, 1);
 ok(!same(other[2].answers, DW.today(q, 1)[2].answers), 'wrong meanings depend on the quest id');
 // repeated meanings in a list never give repeated choices
-const dup = {id: 'dup', w: q.w.map((w, i) => i < 5 || i % 5 < 2 ? w : [w[0], 'Shared ' + (i % 4)].slice())};
+const dup = {id: 'dup', w: q.w.map((w, i) => i < 5 || i % 5 < 2 ? w : [w[0], 'Shared ' + (i % 4)])};
 for (let set = 1; set < 20; set++)
   DW.today(dup, set).filter(x => dup.w[x.i].length === 2).forEach(x => ok(new Set(x.answers).size === 4, 'repeated meanings, item ' + x.i + ' still has 4 distinct answers'));
 
