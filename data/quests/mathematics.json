@@ -14,7 +14,7 @@
   {"word":"Circumference","meaning":"The distance all the way around a circle.","q":"Who was the first known person to calculate this distance for the Earth?","a":["Eratosthenes","Hipparchus","Ptolemy","Aristarchus"],"spell":"Round-the-World Ring!","src":"Eratosthenes"},
   {"word":"Theorem","meaning":"A statement in mathematics that has been rigorously shown to be true.","q":"Who proved Fermat’s Last one in 1994?","a":["Andrew Wiles","Grigori Perelman","Terence Tao","John Nash"],"spell":"Margin-Note Marvel!","src":"Fermat's Last Theorem"},
   {"word":"Volume","meaning":"The amount of space a solid takes up."},
-  {"word":"Perimeter","meaning":"The total length of the boundary of a flat shape."},
+  {"word":"Perimeter","meaning":"The total you get by adding the lengths of all the sides of a straight-edged shape."},
   {"word":"Semicircle","meaning":"Half of a round shape, cut along its widest line."},
   {"word":"Integer","meaning":"A whole number, which may be positive, negative or zero.","q":"The symbol ℤ for this set comes from a word in which language?","a":["German","Greek","Latin","Arabic"],"spell":"Number-Line Leap!","src":"Integer"},
   {"word":"Rhombus","meaning":"A flat shape with four sides that are all the same length.","q":"What everyday name, shared with a playing-card suit, is often given to it?","a":["Diamond","Spade","Heart","Club"],"spell":"Tilted-Square Twinkle!","src":"Rhombus"},
