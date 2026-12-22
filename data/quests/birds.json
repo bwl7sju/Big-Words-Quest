@@ -1,0 +1,9 @@
+{"id":"birds","name":"Birds","grp":"Nature","c":"#4FB3E8","blurb":"Feathered flyers",
+ "src":[{"title":"Bird","url":"https://en.wikipedia.org/wiki/Bird"}],
+ "w":[
+  {"word":"Migration","meaning":"Moving from one region to another with the seasons.","q":"The Arctic tern makes the longest migration of any animal. Between which places?","a":["The Arctic and Antarctica","Canada and Mexico","Europe and Africa","Japan and Australia"],"spell":"Pole-to-Pole Soar!"},
+  {"word":"Plumage","meaning":"A bird’s feathers.","q":"Why does a male peacock fan out its colorful plumage?","a":["To attract a mate","To cool down","To fly faster","To catch fish"],"spell":"Peacock Prism!"},
+  {"word":"Raptor","meaning":"A bird of prey that hunts with sharp talons and a hooked beak.","q":"Which raptor is the fastest animal on Earth, diving at over 300 km/h (186 mph)?","a":["Peregrine falcon","Bald eagle","Great horned owl","Red-tailed hawk"],"spell":"Falcon Dive!"},
+  {"word":"Flightless","meaning":"Unable to fly.","q":"Which flightless bird is the largest living bird?","a":["Ostrich","Emu","Penguin","Kiwi"],"spell":"Big Bird Boom!"},
+  {"word":"Iridescent","meaning":"Shimmering with colors that change as you look from different angles.","q":"Which tiny bird with iridescent feathers can fly backwards?","a":["Hummingbird","Owl","Parrot","Seagull"],"spell":"Rainbow Hover!"}
+ ]}

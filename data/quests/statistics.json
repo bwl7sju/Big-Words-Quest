@@ -1,0 +1,9 @@
+{"id":"statistics","name":"Statistics","grp":"Math and logic","c":"#FFB23F","blurb":"Data, odds and averages",
+ "src":[{"title":"Statistics","url":"https://en.wikipedia.org/wiki/Statistics"}],
+ "w":[
+  {"word":"Mean","meaning":"The average: add the values, then divide by how many there are.","q":"What is the mean of 2, 4 and 9?","a":["5","4","6","15"],"spell":"Middle-Ground Gleam!"},
+  {"word":"Median","meaning":"The middle value when numbers are lined up in order.","q":"What is the median of 3, 7, 1, 9 and 6?","a":["6","7","9","5"],"spell":"Line-Them-Up Lumen!"},
+  {"word":"Probability","meaning":"How likely something is to happen.","q":"What is the probability of rolling a 6 on a fair six-sided die?","a":["1 in 6","1 in 2","1 in 3","1 in 12"],"spell":"Lucky Dice Dazzle!"},
+  {"word":"Sample","meaning":"A smaller group chosen to stand for a larger one.","q":"Polls that ask about 1,000 people to estimate a whole nation’s opinion depend on what?","a":["Random sampling","Asking everyone","Pure guessing","Tossing a coin"],"spell":"Pick-a-Few Flash!"},
+  {"word":"Outlier","meaning":"A value far away from the rest of the data.","q":"In the data 4, 5, 5, 6, 98, which number is the outlier?","a":["98","4","5","6"],"spell":"Odd-One-Out Orb!"}
+ ]}

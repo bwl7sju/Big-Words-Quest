@@ -1,0 +1,9 @@
+{"id":"biology","name":"Biology","grp":"Science","c":"#7BD66A","blurb":"Cells and living things",
+ "src":[{"title":"Biology","url":"https://en.wikipedia.org/wiki/Biology"}],
+ "w":[
+  {"word":"Photosynthesis","meaning":"How plants turn sunlight, water and carbon dioxide into food.","q":"Photosynthesis happens in which part of a plant cell?","a":["Chloroplasts","Mitochondria","Nucleus","Cell wall"],"spell":"Sunbeam Sprout!"},
+  {"word":"Mitochondria","meaning":"Tiny parts inside cells that turn food into energy.","q":"Mitochondria are nicknamed the ___ of the cell.","a":["Powerhouse","Brain","Trash can","Skin"],"spell":"Power-Cell Pulse!"},
+  {"word":"Symbiosis","meaning":"A close relationship between two different species, often helping both.","q":"Which pair is a classic example of symbiosis?","a":["Clownfish and sea anemone","Lion and zebra","Cat and mouse","Hawk and rabbit"],"spell":"Buddy Bond!"},
+  {"word":"Metamorphosis","meaning":"A dramatic change in body form as an animal grows up.","q":"During metamorphosis, what does a caterpillar form before becoming a butterfly?","a":["A chrysalis","A nest","A shell","A web"],"spell":"Wing Unfurl!"},
+  {"word":"Chromosome","meaning":"A thread-like bundle of DNA that carries genes.","q":"How many chromosomes are in most human cells?","a":["46","23","64","12"],"spell":"Double Helix Twirl!"}
+ ]}

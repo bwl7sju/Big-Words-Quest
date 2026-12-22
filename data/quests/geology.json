@@ -1,0 +1,9 @@
+{"id":"geology","name":"Geology","grp":"Science","c":"#E0975A","blurb":"Rocks, magma and caves",
+ "src":[{"title":"Geology","url":"https://en.wikipedia.org/wiki/Geology"}],
+ "w":[
+  {"word":"Sedimentary","meaning":"Rock formed from layers of sand, mud and shells pressed together over time.","q":"Which U.S. landmark shows almost two billion years of rock layers stacked in its walls?","a":["The Grand Canyon","Mount St. Helens","Devils Tower","Old Faithful"],"spell":"Strata Stackus!"},
+  {"word":"Magma","meaning":"Melted rock found deep below Earth’s surface.","q":"What is magma called once it pours out onto Earth’s surface?","a":["Lava","Basalt","Granite","Pumice"],"spell":"Magma Burst!"},
+  {"word":"Stalactite","meaning":"An icicle-shaped mineral formation that hangs from a cave ceiling.","q":"Memory trick: stalaCtites hold tight to the…","a":["Ceiling","Ground","Riverbed","Cave entrance"],"spell":"Dripstone Dazzle!"},
+  {"word":"Tectonic","meaning":"Having to do with the giant moving plates of Earth’s crust.","q":"The Himalayas keep rising because the Indian plate is crashing into which plate?","a":["The Eurasian plate","The Pacific plate","The African plate","The Nazca plate"],"spell":"Plate Shift Shazam!"},
+  {"word":"Igneous","meaning":"Rock formed when magma or lava cools and hardens.","q":"Which glassy igneous rock was chipped into razor-sharp blades by ancient peoples?","a":["Obsidian","Marble","Sandstone","Limestone"],"spell":"Obsidian Spark!"}
+ ]}

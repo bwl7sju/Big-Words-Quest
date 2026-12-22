@@ -1,0 +1,9 @@
+{"id":"computer-science","name":"Computer science","grp":"Technology","c":"#3DDC97","blurb":"Code, bits and bugs",
+ "src":[{"title":"Computer science","url":"https://en.wikipedia.org/wiki/Computer_science"}],
+ "w":[
+  {"word":"Algorithm","meaning":"A step-by-step set of instructions for solving a problem.","q":"The word “algorithm” comes from the name of which Persian mathematician?","a":["Al-Khwarizmi","Euclid","Pythagoras","Archimedes"],"spell":"Step-by-Step Sparkle!"},
+  {"word":"Binary","meaning":"A number system that uses only 0 and 1.","q":"In binary, what does 101 equal in everyday numbers?","a":["5","3","7","101"],"spell":"Zero-One Zap!"},
+  {"word":"Encryption","meaning":"Scrambling information so only someone with the key can read it.","q":"Which German code machine did Alan Turing’s team help crack in World War II?","a":["Enigma","ENIAC","UNIVAC","Apple I"],"spell":"Cipher Lock Shimmer!"},
+  {"word":"Debug","meaning":"To find and fix errors in a program.","q":"In 1947, engineers found a real insect stuck in the Harvard Mark II computer. What was it?","a":["A moth","A beetle","A cricket","A fly"],"spell":"Bug-Be-Gone Burst!"},
+  {"word":"Bandwidth","meaning":"How much data a connection can carry each second.","q":"Internet bandwidth is usually measured in what?","a":["Bits per second","Pixels per inch","Kilowatt-hours","Frames per minute"],"spell":"Data Stream Surge!"}
+ ]}

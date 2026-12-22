@@ -1,0 +1,9 @@
+{"id":"men-artists","name":"Men artists","grp":"Art","c":"#6C9BFF","blurb":"Masters and movements",
+ "src":[{"title":"Western painting","url":"https://en.wikipedia.org/wiki/Western_painting"}],
+ "w":[
+  {"word":"Cubism","meaning":"An art style showing objects from many angles at once using geometric shapes.","q":"Which Spanish artist co-founded Cubism?","a":["Pablo Picasso","Salvador Dalí","Claude Monet","Andy Warhol"],"spell":"Cubic Kaboom!"},
+  {"word":"Fresco","meaning":"A painting made on wet plaster so the colors dry into the wall.","q":"Michelangelo spent about four years painting frescoes on which ceiling?","a":["The Sistine Chapel","The Louvre","The Parthenon","The Eiffel Tower"],"spell":"Plaster Paint Splash!"},
+  {"word":"Pointillism","meaning":"Painting with thousands of tiny dots of color.","q":"Georges Seurat’s “A Sunday on La Grande Jatte” is made of what?","a":["Thousands of tiny dots","Torn newspaper","Spray paint","Glass tiles"],"spell":"Dot-Dot-Dazzle!"},
+  {"word":"Silkscreen","meaning":"A printing method that pushes ink through a mesh stencil.","q":"Andy Warhol made famous silkscreen prints of which canned food?","a":["Campbell’s soup","Baked beans","Tuna","Peaches"],"spell":"Soup Can Sparkle!"},
+  {"word":"Post-Impressionism","meaning":"A movement that pushed past Impressionism with bold color and emotion.","q":"Which Post-Impressionist painted “The Starry Night” in 1889?","a":["Vincent van Gogh","Leonardo da Vinci","Rembrandt","Jackson Pollock"],"spell":"Starry Swirl!"}
+ ]}

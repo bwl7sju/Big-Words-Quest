@@ -1,0 +1,9 @@
+{"id":"animals","name":"Animals","grp":"Nature","c":"#E0975A","blurb":"Clever creatures",
+ "src":[{"title":"Animal","url":"https://en.wikipedia.org/wiki/Animal"}],
+ "w":[
+  {"word":"Nocturnal","meaning":"Active at night and asleep during the day.","q":"Which of these animals is nocturnal, like Sage?","a":["Bat","Butterfly","Squirrel","Horse"],"spell":"Moonlight Mist!"},
+  {"word":"Camouflage","meaning":"Colors or patterns that help an animal blend into its surroundings.","q":"Which animal can change its skin color to blend in?","a":["Chameleon","Elephant","Zebra","Giraffe"],"spell":"Now-You-See-Me!"},
+  {"word":"Marsupial","meaning":"A mammal whose babies grow in the mother’s pouch.","q":"Which of these animals is a marsupial?","a":["Koala","Panda","Sloth","Otter"],"spell":"Pouch Pop!"},
+  {"word":"Herbivore","meaning":"An animal that eats only plants.","q":"Which bear is a herbivore that eats almost nothing but bamboo?","a":["Giant panda","Grizzly bear","Polar bear","Black bear"],"spell":"Bamboo Bloom!"},
+  {"word":"Hibernation","meaning":"A deep, long sleep some animals take to survive winter.","q":"Which animal is famous for hibernating all winter?","a":["Groundhog","Penguin","Camel","Dolphin"],"spell":"Winter Snooze!"}
+ ]}

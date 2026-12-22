@@ -1,0 +1,9 @@
+{"id":"earth-science","name":"Earth science","grp":"Science","c":"#4FB3E8","blurb":"Sky, storms and seasons",
+ "src":[{"title":"Earth science","url":"https://en.wikipedia.org/wiki/Earth_science"}],
+ "w":[
+  {"word":"Atmosphere","meaning":"The layer of gases surrounding a planet.","q":"Which gas makes up about 78% of Earth’s atmosphere?","a":["Nitrogen","Oxygen","Carbon dioxide","Helium"],"spell":"Sky Shield!"},
+  {"word":"Meteorology","meaning":"The science of weather and forecasting it.","q":"Meteorologists know that in the Southern Hemisphere, hurricanes (cyclones) spin which way?","a":["Clockwise","Counterclockwise","Straight up and down","They don’t spin at all"],"spell":"Storm Swirl!"},
+  {"word":"Aurora","meaning":"Colorful natural light displays in the sky near the poles.","q":"What causes the Northern Lights?","a":["Particles from the Sun hitting the upper atmosphere","Moonlight bouncing off polar ice","City lights reflecting off clouds","Ash from volcanoes glowing"],"spell":"Aurora Ribbon!"},
+  {"word":"Tsunami","meaning":"A giant ocean wave usually caused by an undersea earthquake.","q":"The word “tsunami” comes from Japanese. What does it mean?","a":["Harbor wave","Angry sea","Moon tide","Giant storm"],"spell":"Wave Whoosh!"},
+  {"word":"Equinox","meaning":"One of two days a year when day and night are about equal in length.","q":"How many equinoxes happen each year?","a":["Two","One","Four","Twelve"],"spell":"Daylight Balance!"}
+ ]}

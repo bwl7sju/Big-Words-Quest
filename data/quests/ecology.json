@@ -1,0 +1,9 @@
+{"id":"ecology","name":"Ecology","grp":"Nature","c":"#3DDC97","blurb":"How living things connect",
+ "src":[{"title":"Ecology","url":"https://en.wikipedia.org/wiki/Ecology"}],
+ "w":[
+  {"word":"Ecosystem","meaning":"A community of living things together with their surroundings.","q":"Coral reefs are built by tiny animals called what?","a":["Polyps","Plankton","Krill","Sponges"],"spell":"Reef Bloom!"},
+  {"word":"Mutualism","meaning":"A partnership between two species in which both benefit.","q":"Which fish lives safely among the stinging tentacles of sea anemones?","a":["The clownfish","The pufferfish","The swordfish","The catfish"],"spell":"Partner Pact Glow!"},
+  {"word":"Predator","meaning":"An animal that hunts other animals for food.","q":"When wolves returned to Yellowstone in 1995, which animal’s numbers did they help keep in check?","a":["Elk","Grizzly bears","Bald eagles","Rattlesnakes"],"spell":"Pack Howl Halo!"},
+  {"word":"Decomposer","meaning":"A living thing that breaks down dead plants and animals.","q":"Which of these is a decomposer?","a":["A mushroom","A hawk","A rabbit","An oak tree"],"spell":"Compost Conjure!"},
+  {"word":"Biodiversity","meaning":"The variety of different living things in a place.","q":"Which is the largest rainforest on Earth?","a":["The Amazon","The Congo","The Daintree","Borneo’s rainforest"],"spell":"Thousand-Species Shimmer!"}
+ ]}

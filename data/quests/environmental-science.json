@@ -1,0 +1,9 @@
+{"id":"environmental-science","name":"Environmental science","grp":"Nature","c":"#7BD66A","blurb":"Protecting our planet",
+ "src":[{"title":"Environmental science","url":"https://en.wikipedia.org/wiki/Environmental_science"}],
+ "w":[
+  {"word":"Sustainable","meaning":"Able to keep going without using up what it depends on.","q":"Which of these is a renewable energy source?","a":["Wind","Coal","Oil","Natural gas"],"spell":"Forever-Green Glow!"},
+  {"word":"Pollution","meaning":"Harmful substances that dirty the air, water or land.","q":"Which 1962 book by Rachel Carson warned about pesticides and helped start the environmental movement?","a":["Silent Spring","The Lorax","Walden","A Sand County Almanac"],"spell":"Silent Spring Shimmer!"},
+  {"word":"Emissions","meaning":"Gases and particles released into the air.","q":"Which gas, released by burning fossil fuels, is the main driver of human-caused climate change?","a":["Carbon dioxide","Oxygen","Helium","Nitrogen"],"spell":"Clean-Air Whirl!"},
+  {"word":"Deforestation","meaning":"Cutting down forests and not replacing them.","q":"About how much of Earth’s land is covered by forest today?","a":["About a third","About half","About a tenth","About three-quarters"],"spell":"Treeline Restore!"},
+  {"word":"Conservation","meaning":"Protecting nature and natural resources.","q":"Which was the world’s first national park, set up in 1872?","a":["Yellowstone","Yosemite","The Grand Canyon","Banff"],"spell":"Wild-Places Ward!"}
+ ]}

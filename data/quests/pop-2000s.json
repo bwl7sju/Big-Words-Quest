@@ -1,0 +1,9 @@
+{"id":"pop-2000s","name":"Pop culture: 2000s","grp":"Pop culture","c":"#6C9BFF","blurb":"iPods, YouTube and idols",
+ "src":[{"title":"2000s","url":"https://en.wikipedia.org/wiki/2000s"}],
+ "w":[
+  {"word":"Revolutionary","meaning":"Bringing a huge, sweeping change.","q":"In which year did Apple introduce the revolutionary first iPhone?","a":["2007","2004","2010","2001"],"spell":"Touchscreen Twinkle!"},
+  {"word":"Viral","meaning":"Spreading quickly online from person to person.","q":"YouTube’s first video, “Me at the zoo” (2005), shows which animals?","a":["Elephants","Lions","Penguins","Giraffes"],"spell":"Viral Vortex!"},
+  {"word":"Trilogy","meaning":"A set of three related books or films.","q":"Which 2001 film began the Lord of the Rings film trilogy?","a":["The Fellowship of the Ring","The Two Towers","The Return of the King","The Hobbit"],"spell":"Ring of Radiance!"},
+  {"word":"Portable","meaning":"Small and light enough to carry easily.","q":"Apple advertised the first portable iPod (2001) as “1,000 songs in your ___.”","a":["Pocket","Backpack","Car","Hand"],"spell":"Earbud Echo!"},
+  {"word":"Contestant","meaning":"A person who competes in a contest or show.","q":"Which TV singing competition crowned Kelly Clarkson its first winner in 2002?","a":["American Idol","The Voice","The X Factor","America’s Got Talent"],"spell":"Spotlight Sparkle!"}
+ ]}

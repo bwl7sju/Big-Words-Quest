@@ -1,0 +1,9 @@
+{"id":"psychology","name":"Psychology","grp":"People and society","c":"#FF5C93","blurb":"Minds, memory and behavior",
+ "src":[{"title":"Psychology","url":"https://en.wikipedia.org/wiki/Psychology"}],
+ "w":[
+  {"word":"Cognition","meaning":"The mental work of thinking, knowing and remembering.","q":"Which Swiss psychologist described the stages of children’s thinking?","a":["Jean Piaget","Sigmund Freud","B. F. Skinner","Ivan Pavlov"],"spell":"Thinking-Cap Twinkle!"},
+  {"word":"Conditioning","meaning":"Learning by linking one thing with another.","q":"In Ivan Pavlov’s famous experiments, dogs learned to drool at a sound that meant what was coming?","a":["Food","A bath","A walk","Bedtime"],"spell":"Drool-Bell Ding!"},
+  {"word":"Subconscious","meaning":"The part of the mind that works below our awareness.","q":"Which Austrian doctor founded psychoanalysis?","a":["Sigmund Freud","Jean Piaget","William James","Carl Rogers"],"spell":"Deep-Mind Dive!"},
+  {"word":"Empathy","meaning":"Understanding and sharing what someone else feels.","q":"Which word means feeling sorry for someone, rather than feeling with them?","a":["Sympathy","Apathy","Antipathy","Telepathy"],"spell":"Heart-Mirror Glow!"},
+  {"word":"Placebo","meaning":"A fake treatment that can still help because people expect it to.","q":"“Placebo” comes from a Latin phrase meaning what?","a":["“I shall please”","“I shall heal”","“Sugar pill”","“Fake medicine”"],"spell":"Sugar-Pill Sparkle!"}
+ ]}

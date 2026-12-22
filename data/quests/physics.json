@@ -1,0 +1,9 @@
+{"id":"physics","name":"Physics","grp":"Science","c":"#6C9BFF","blurb":"Forces, motion and light",
+ "src":[{"title":"Physics","url":"https://en.wikipedia.org/wiki/Physics"}],
+ "w":[
+  {"word":"Gravity","meaning":"The force that pulls objects toward each other.","q":"Which scientist published the laws of motion and universal gravitation in 1687?","a":["Isaac Newton","Galileo Galilei","Albert Einstein","Nikola Tesla"],"spell":"Apple-Drop Pull!"},
+  {"word":"Velocity","meaning":"Speed in a particular direction.","q":"About how fast does light travel through empty space?","a":["About 300,000 km per second","About 300 km per second","About 3,000 km per second","About 30 million km per second"],"spell":"Lightspeed Streak!"},
+  {"word":"Friction","meaning":"A force that resists one surface sliding over another.","q":"Rubbing your hands together warms them because friction turns motion into what?","a":["Heat","Magnetism","Gravity","Cold"],"spell":"Hand-Rub Heatwave!"},
+  {"word":"Inertia","meaning":"The tendency of an object to keep doing what it is doing unless a force acts on it.","q":"Inertia is described by which of Newton’s laws of motion?","a":["The first law","The second law","The third law","The fourth law"],"spell":"Stay-Put Spell!"},
+  {"word":"Wavelength","meaning":"The distance between the peaks of a wave.","q":"Which color of visible light has the longest wavelength?","a":["Red","Violet","Blue","Green"],"spell":"Rainbow Ripple!"}
+ ]}

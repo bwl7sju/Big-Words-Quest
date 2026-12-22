@@ -1,0 +1,9 @@
+{"id":"cities","name":"Cities","grp":"Places","c":"#FF8FA3","blurb":"Famous streets and skylines",
+ "src":[{"title":"City","url":"https://en.wikipedia.org/wiki/City"}],
+ "w":[
+  {"word":"Metropolis","meaning":"A very large, busy and important city.","q":"Which metropolis is nicknamed “The Big Apple”?","a":["New York City","Chicago","Boston","Los Angeles"],"spell":"Skyline Sparkle!"},
+  {"word":"Lagoon","meaning":"A shallow body of water separated from the sea by sandbars or islands.","q":"Venice, Italy is built on islands in a lagoon. How do many locals get around?","a":["By boat on canals","By subway","By cable car","By camel"],"spell":"Gondola Glide!"},
+  {"word":"Cosmopolitan","meaning":"Full of people, cultures and ideas from all over the world.","q":"Which cosmopolitan city sits on two continents and was once called Constantinople?","a":["Istanbul","Athens","Cairo","Rome"],"spell":"Bridge-of-Continents!"},
+  {"word":"Altitude","meaning":"Height above sea level.","q":"Which city is the world’s highest seat of government, at about 3,600 m (11,900 ft)?","a":["La Paz, Bolivia","Denver, USA","Kathmandu, Nepal","Mexico City, Mexico"],"spell":"Sky-High Hover!"},
+  {"word":"Citadel","meaning":"A fortress on high ground protecting a city.","q":"Athens’ Acropolis, a hilltop citadel, is crowned by which temple?","a":["The Parthenon","The Colosseum","The Pantheon","The Taj Mahal"],"spell":"Citadel Shine!"}
+ ]}

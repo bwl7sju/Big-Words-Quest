@@ -1,0 +1,9 @@
+{"id":"logic","name":"Logic","grp":"Math and logic","c":"#FF9F43","blurb":"Arguments, proofs and puzzles",
+ "src":[{"title":"Logic","url":"https://en.wikipedia.org/wiki/Logic"}],
+ "w":[
+  {"word":"Fallacy","meaning":"A mistake in reasoning that makes an argument weak.","q":"Attacking the person instead of their argument is a fallacy with what Latin name?","a":["Ad hominem","Ad infinitum","Quid pro quo","Status quo"],"spell":"Fallacy Finder Flash!"},
+  {"word":"Syllogism","meaning":"An argument with two statements that lead to a conclusion.","q":"Which Greek philosopher first worked out the rules of syllogisms?","a":["Aristotle","Socrates","Homer","Pythagoras"],"spell":"Three-Step Proof!"},
+  {"word":"Paradox","meaning":"A statement that seems to contradict itself.","q":"“This sentence is false.” What is this famous puzzle called?","a":["The liar paradox","The twin paradox","The grandfather paradox","The birthday paradox"],"spell":"Twisty-Truth Twirl!"},
+  {"word":"Deduction","meaning":"Reasoning from general rules to a certain conclusion.","q":"Which fictional detective is famous for his powers of deduction?","a":["Sherlock Holmes","Peter Pan","Robin Hood","Harry Potter"],"spell":"Elementary Glow!"},
+  {"word":"Premise","meaning":"A statement an argument is built on.","q":"If one premise of an argument is false, what can you say about its conclusion?","a":["It is not guaranteed to be true","It must be true","It must be false","It is automatically proven"],"spell":"Firm-Footing Flare!"}
+ ]}

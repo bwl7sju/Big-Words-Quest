@@ -1,0 +1,9 @@
+{"id":"biophysics","name":"Biophysics","grp":"Science","c":"#B8E04F","blurb":"Physics inside living things",
+ "src":[{"title":"Biophysics","url":"https://en.wikipedia.org/wiki/Biophysics"}],
+ "w":[
+  {"word":"Diffusion","meaning":"The spreading of particles from where they are crowded to where they are scarce.","q":"Oxygen moves from your lungs into your blood mainly by what process?","a":["Diffusion","Digestion","Photosynthesis","Evaporation"],"spell":"Spread-Out Spiral!"},
+  {"word":"Osmosis","meaning":"Water moving through a thin barrier toward the side with more dissolved stuff.","q":"A raisin left in water swells up because water moves into it by what process?","a":["Osmosis","Combustion","Magnetism","Erosion"],"spell":"Plump-Raisin Pop!"},
+  {"word":"Neuron","meaning":"A nerve cell that carries signals through the body.","q":"Nerve signals travel along neurons as tiny pulses of what?","a":["Electricity","Sound","Light","Water"],"spell":"Nerve-Spark Zap!"},
+  {"word":"Ultrasound","meaning":"Sound too high-pitched for humans to hear, used by doctors to see inside the body.","q":"Which animal finds its food by echolocation, using high-pitched sound?","a":["Bats","Snakes","Butterflies","Snails"],"spell":"Echo-Picture Pulse!"},
+  {"word":"Membrane","meaning":"A thin layer around a cell that controls what goes in and out.","q":"A cell membrane is built mainly from a double layer of what?","a":["Fats called phospholipids","Bone","Glass","Starch"],"spell":"Gatekeeper Glow!"}
+ ]}

@@ -1,0 +1,9 @@
+{"id":"architecture","name":"Architecture","grp":"Building and making","c":"#C9B6D3","blurb":"Domes, temples and towers",
+ "src":[{"title":"Architecture","url":"https://en.wikipedia.org/wiki/Architecture"}],
+ "w":[
+  {"word":"Buttress","meaning":"A support built against a wall to hold it up.","q":"Gothic cathedrals like Notre-Dame de Paris use flying buttresses to do what?","a":["Hold up tall, thin walls","Ring the bells","Collect rainwater","Keep birds away"],"spell":"Flying Buttress Boost!"},
+  {"word":"Facade","meaning":"The front face of a building.","q":"Which Barcelona church, under construction since 1882, has a famous Nativity Facade?","a":["La Sagrada Família","St. Peter’s Basilica","Hagia Sophia","Westminster Abbey"],"spell":"Grand Facade Glimmer!"},
+  {"word":"Cupola","meaning":"A small dome on top of a roof or tower.","q":"Brunelleschi built Florence Cathedral’s giant dome without which usual support?","a":["A full wooden frame underneath","Bricks","Any workers","Windows"],"spell":"Dome-a-Lumos!"},
+  {"word":"Minimalism","meaning":"A style that keeps only what’s essential, with no clutter.","q":"Architect Mies van der Rohe summed up minimalism with which phrase?","a":["“Less is more”","“Form follows function”","“Go big or go home”","“Home sweet home”"],"spell":"Less-Is-More-Ium!"},
+  {"word":"Ziggurat","meaning":"A stepped pyramid-shaped temple tower.","q":"Ziggurats were built by people in which ancient land?","a":["Mesopotamia (modern Iraq)","Ancient Greece","Japan","Peru"],"spell":"Stair-to-the-Stars!"}
+ ]}

@@ -1,0 +1,9 @@
+{"id":"geography","name":"Geography","grp":"Places","c":"#4FB3E8","blurb":"Land, water and maps",
+ "src":[{"title":"Geography","url":"https://en.wikipedia.org/wiki/Geography"}],
+ "w":[
+  {"word":"Isthmus","meaning":"A narrow strip of land joining two larger pieces of land.","q":"The Panama Canal cuts through the Isthmus of Panama to join which two oceans?","a":["The Atlantic and the Pacific","The Atlantic and the Indian","The Pacific and the Arctic","The Indian and the Southern"],"spell":"Land-Bridge Gleam!"},
+  {"word":"Topography","meaning":"The shape and features of the land’s surface, like hills and valleys.","q":"Which is the tallest mountain on Earth above sea level?","a":["Mount Everest","K2","Kilimanjaro","Denali"],"spell":"Mountain-Map Marvel!"},
+  {"word":"Latitude","meaning":"How far north or south a place is from the equator, in degrees.","q":"What is the latitude of the equator?","a":["0°","90°","180°","45°"],"spell":"Equator Glow!"},
+  {"word":"Delta","meaning":"Land formed where a river drops mud and sand as it meets the sea.","q":"River deltas are named after the Greek letter Δ because of which river’s triangle-shaped mouth?","a":["The Nile","The Amazon","The Mississippi","The Danube"],"spell":"Triangle Tide!"},
+  {"word":"Tributary","meaning":"A stream or river that flows into a larger river.","q":"The Missouri River is a tributary of which river?","a":["The Mississippi","The Colorado","The Rio Grande","The Hudson"],"spell":"River-Join Ripple!"}
+ ]}

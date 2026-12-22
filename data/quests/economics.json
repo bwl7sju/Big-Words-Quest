@@ -1,0 +1,9 @@
+{"id":"economics","name":"Economics","grp":"People and society","c":"#FFD23F","blurb":"Prices, trade and markets",
+ "src":[{"title":"Economics","url":"https://en.wikipedia.org/wiki/Economics"}],
+ "w":[
+  {"word":"Recession","meaning":"A period when a country’s economy shrinks and jobs are lost.","q":"The worldwide economic crash that began in 1929 is known as what?","a":["The Great Depression","The Gilded Age","The Roaring Twenties","The New Deal"],"spell":"Bounce-Back Beam!"},
+  {"word":"Scarcity","meaning":"Having limited resources but unlimited wants.","q":"Which Scottish thinker wrote “The Wealth of Nations” in 1776?","a":["Adam Smith","John Maynard Keynes","Karl Marx","David Ricardo"],"spell":"Invisible-Hand Wave!"},
+  {"word":"Monopoly","meaning":"When one company controls a whole market.","q":"The board game Monopoly grew out of “The Landlord’s Game,” patented in 1904 by whom?","a":["Lizzie Magie","Charles Darrow","Milton Bradley","George Parker"],"spell":"Board-Game Bonanza!"},
+  {"word":"Demand","meaning":"How much of something people want to buy.","q":"When demand for a popular toy stays high but supply runs short, what usually happens to its price?","a":["It rises","It falls","It stays the same","It becomes free"],"spell":"Supply-Demand Seesaw!"},
+  {"word":"Tariff","meaning":"A tax on goods brought in from another country.","q":"Which 1930 U.S. law raised tariffs on thousands of imported goods?","a":["The Smoot-Hawley Tariff Act","The Sherman Antitrust Act","The Taft-Hartley Act","The Glass-Steagall Act"],"spell":"Border-Toll Twinkle!"}
+ ]}

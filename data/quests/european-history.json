@@ -1,0 +1,9 @@
+{"id":"european-history","name":"European history","grp":"History","c":"#6C9BFF","blurb":"Knights to world wars",
+ "src":[{"title":"History of Europe","url":"https://en.wikipedia.org/wiki/History_of_Europe"}],
+ "w":[
+  {"word":"Renaissance","meaning":"“Rebirth”: Europe’s burst of art and learning from about 1300 to 1600.","q":"The Renaissance began in which country?","a":["Italy","France","England","Germany"],"spell":"Rebirth Radiance!"},
+  {"word":"Feudalism","meaning":"A medieval system where lords gave land in exchange for loyalty and service.","q":"Under feudalism, what did a knight usually receive in exchange for loyalty to a lord?","a":["Land","A vote in parliament","A university degree","His own kingdom"],"spell":"Knightly Oath!"},
+  {"word":"Reformation","meaning":"The 1500s movement that split Western Christianity and created Protestant churches.","q":"In 1517 Martin Luther started the Reformation by publishing his Ninety-five…","a":["Theses","Laws","Recipes","Songs"],"spell":"Ninety-Five Sparks!"},
+  {"word":"Revolution","meaning":"A sudden, major change, often the overthrow of a government.","q":"The storming of which Paris fortress on 14 July 1789 kicked off the French Revolution?","a":["The Bastille","The Louvre","Notre-Dame","Versailles"],"spell":"Liberté Lightning!"},
+  {"word":"Armistice","meaning":"An agreement to stop fighting.","q":"The armistice ending World War I fighting took effect on which date?","a":["11 November 1918","4 July 1918","1 January 1919","6 June 1944"],"spell":"Peace Dove Flutter!"}
+ ]}

@@ -1,0 +1,9 @@
+{"id":"sociology","name":"Sociology","grp":"People and society","c":"#6C9BFF","blurb":"How groups and societies work",
+ "src":[{"title":"Sociology","url":"https://en.wikipedia.org/wiki/Sociology"}],
+ "w":[
+  {"word":"Culture","meaning":"The shared beliefs, customs and arts of a group of people.","q":"Which French thinker, a founder of sociology, studied why suicide rates differ between societies?","a":["Émile Durkheim","Karl Marx","Adam Smith","Jean-Paul Sartre"],"spell":"Custom Kaleidoscope!"},
+  {"word":"Norm","meaning":"An unwritten rule about how people are expected to behave.","q":"Facing the doors when you ride in an elevator is an example of what?","a":["A social norm","A law","A tax","A treaty"],"spell":"Unwritten-Rule Ripple!"},
+  {"word":"Urbanization","meaning":"The growth of cities as people move from the countryside.","q":"Around 2007, the world passed a big milestone. What was it?","a":["Over half of people lived in cities","The population hit 10 billion","Most people owned a car","Every country got the internet"],"spell":"City-Rise Surge!"},
+  {"word":"Socialization","meaning":"Learning the habits and values of the society you live in.","q":"Who usually gives a child their earliest socialization?","a":["Their family","Employers","The government","Celebrities"],"spell":"First-Lessons Glow!"},
+  {"word":"Demographics","meaning":"Facts and figures about a population, like age and income.","q":"How often does the United States take a full national census?","a":["Every 10 years","Every 4 years","Every 5 years","Every 20 years"],"spell":"Headcount Halo!"}
+ ]}

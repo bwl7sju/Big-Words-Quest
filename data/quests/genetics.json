@@ -1,0 +1,9 @@
+{"id":"genetics","name":"Genetics","grp":"Science","c":"#FF8FA3","blurb":"DNA and inheritance",
+ "src":[{"title":"Genetics","url":"https://en.wikipedia.org/wiki/Genetics"}],
+ "w":[
+  {"word":"Allele","meaning":"One of the different versions of a gene, like a version for blue or brown eyes.","q":"You get one copy of most genes from each parent. How many copies of most genes do you have?","a":["Two","One","Four","Ten"],"spell":"Allele Pair Charm!"},
+  {"word":"Heredity","meaning":"The passing of traits from parents to their children.","q":"Which monk studied pea plants to discover the basic rules of heredity?","a":["Gregor Mendel","Charles Darwin","Louis Pasteur","Rosalind Franklin"],"spell":"Pea-Pod Pop!"},
+  {"word":"Mutation","meaning":"A change in an organism’s DNA.","q":"Sickle cell disease comes from a mutation that changes the shape of which cells?","a":["Red blood cells","White blood cells","Nerve cells","Skin cells"],"spell":"Gene-Flip Flicker!"},
+  {"word":"Genome","meaning":"The complete set of DNA instructions for a living thing.","q":"In which year did the Human Genome Project announce it had finished its map of human DNA?","a":["2003","1953","1985","2020"],"spell":"Full-Code Flash!"},
+  {"word":"Helix","meaning":"A spiral shape, like a corkscrew or a spiral staircase.","q":"Whose X-ray image, “Photo 51,” helped reveal DNA’s double-helix shape?","a":["Rosalind Franklin’s","Marie Curie’s","Ada Lovelace’s","Barbara McClintock’s"],"spell":"Spiral-Stair Shine!"}
+ ]}

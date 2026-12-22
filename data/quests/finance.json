@@ -1,0 +1,9 @@
+{"id":"finance","name":"Finance","grp":"Money","c":"#3DDC97","blurb":"Saving, investing and borrowing",
+ "src":[{"title":"Finance","url":"https://en.wikipedia.org/wiki/Finance"}],
+ "w":[
+  {"word":"Compounding","meaning":"Earning returns on your earlier returns, so money grows faster over time.","q":"$100 earns 10% interest, compounded once a year. About how much is it worth after 2 years?","a":["$121","$120","$110","$200"],"spell":"Money Multiplyus!"},
+  {"word":"Dividend","meaning":"A share of a company’s profits paid out to its owners.","q":"Who usually receives a company’s dividends?","a":["Its shareholders","Its customers","Its suppliers","The government"],"spell":"Profit Pour!"},
+  {"word":"Inflation","meaning":"The general rise in prices over time, so money buys less.","q":"During extreme inflation, Zimbabwe printed a banknote worth 100 ___ dollars.","a":["Trillion","Thousand","Million","Billion"],"spell":"Price-Freeze Frost!"},
+  {"word":"Collateral","meaning":"Something valuable pledged to guarantee a loan.","q":"For a typical home mortgage, what serves as the collateral?","a":["The house itself","Your car","Your paycheck","Your credit card"],"spell":"Secure-o-Shield!"},
+  {"word":"Diversification","meaning":"Spreading money across different investments to lower risk.","q":"Which saying sums up diversification?","a":["Don’t put all your eggs in one basket","A penny saved is a penny earned","Time is money","Money doesn’t grow on trees"],"spell":"Basket Spread!"}
+ ]}

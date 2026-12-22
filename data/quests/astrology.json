@@ -1,0 +1,9 @@
+{"id":"astrology","name":"Astrology","grp":"Space","c":"#C9B6D3","blurb":"Star signs and old sky lore",
+ "src":[{"title":"Astrology","url":"https://en.wikipedia.org/wiki/Astrology"}],
+ "w":[
+  {"word":"Zodiac","meaning":"In astrology, the circle of 12 star signs named after constellations along the Sun’s yearly path.","q":"How many signs are in the Western zodiac?","a":["12","10","13","7"],"spell":"Zodiac Wheel Whirl!"},
+  {"word":"Horoscope","meaning":"An astrological forecast based on where the Sun, Moon and planets are.","q":"The word “horoscope” comes from Greek words meaning what?","a":["Watching the hour","Reading the stars","Circle of animals","Map of fate"],"spell":"Hour-Watcher Glow!"},
+  {"word":"Constellation","meaning":"A group of stars that forms a pattern or picture in the sky.","q":"Which zodiac sign is shown as a pair of twins?","a":["Gemini","Libra","Pisces","Aries"],"spell":"Starpattern Shine!"},
+  {"word":"Celestial","meaning":"Having to do with the sky or the heavens.","q":"In Western astrology, the sign of Aries begins at which event?","a":["The March equinox","The summer solstice","New Year’s Day","The winter solstice"],"spell":"Balance-of-Days Beam!"},
+  {"word":"Pseudoscience","meaning":"A belief presented as science without scientific evidence behind it.","q":"Scientists call astrology a pseudoscience. What does the prefix pseudo- mean?","a":["False","Ancient","Star","Hidden"],"spell":"Doubt-and-Check Charm!"}
+ ]}

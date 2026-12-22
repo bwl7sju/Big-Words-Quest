@@ -1,0 +1,9 @@
+{"id":"pop-90s","name":"Pop culture: 90s","grp":"Pop culture","c":"#3DDC97","blurb":"Sitcoms, pagers and Y2K",
+ "src":[{"title":"1990s","url":"https://en.wikipedia.org/wiki/1990s"}],
+ "w":[
+  {"word":"Phenomenon","meaning":"Something remarkable that everyone is talking about.","q":"The Harry Potter phenomenon began in 1997 with which book (UK title)?","a":["The Philosopher’s Stone","The Chamber of Secrets","The Goblet of Fire","The Half-Blood Prince"],"spell":"Lightning Scar Sparkle!"},
+  {"word":"Nostalgia","meaning":"A warm, wistful longing for the past.","q":"Which pocket-sized digital pet became a craze in 1996 and 1997?","a":["Tamagotchi","Rubik’s Cube","Pet Rock","Cabbage Patch Kid"],"spell":"Pixel Pet Pop!"},
+  {"word":"Blockbuster","meaning":"A hugely popular, money-making movie.","q":"Which 1997 blockbuster was the first film to earn over $1 billion in its original release?","a":["Titanic","Jurassic Park","The Lion King","Toy Story"],"spell":"Iceberg Shatter!"},
+  {"word":"Sitcom","meaning":"A “situation comedy” TV show about the same characters each week.","q":"Which 90s sitcom’s friends hung out at the Central Perk coffee shop?","a":["Friends","Seinfeld","Frasier","The Fresh Prince of Bel-Air"],"spell":"Coffeehouse Charm!"},
+  {"word":"Millennium","meaning":"A period of one thousand years.","q":"What was the “Y2K bug” feared to do when the new millennium arrived?","a":["Make computers misread the year 2000","Cause a comet strike","Spread a flu virus","Turn off all phones forever"],"spell":"Y2K Kaboom!"}
+ ]}

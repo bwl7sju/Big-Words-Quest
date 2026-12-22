@@ -1,0 +1,9 @@
+{"id":"mathematics","name":"Mathematics","grp":"Math and logic","c":"#FFD23F","blurb":"Numbers, shapes and patterns",
+ "src":[{"title":"Mathematics","url":"https://en.wikipedia.org/wiki/Mathematics"}],
+ "w":[
+  {"word":"Hypotenuse","meaning":"The longest side of a right triangle, opposite the right angle.","q":"A right triangle has legs of 3 and 4. How long is its hypotenuse?","a":["5","6","7","12"],"spell":"Pythagoras Pulse!"},
+  {"word":"Prime","meaning":"A whole number above 1 that divides evenly only by 1 and itself.","q":"Which of these is a prime number?","a":["13","15","21","27"],"spell":"Prime Number Prism!"},
+  {"word":"Infinity","meaning":"The idea of something that never ends.","q":"Who introduced the sideways-8 infinity symbol (∞) in 1655?","a":["John Wallis","Isaac Newton","Euclid","Leonhard Euler"],"spell":"Endless-Loop Lumen!"},
+  {"word":"Geometry","meaning":"The math of shapes, sizes and space.","q":"Which Greek mathematician wrote “Elements,” a geometry book used for over 2,000 years?","a":["Euclid","Archimedes","Pythagoras","Plato"],"spell":"Compass-and-Ruler Charm!"},
+  {"word":"Sequence","meaning":"A list of numbers that follows a pattern.","q":"What comes next in the Fibonacci sequence 1, 1, 2, 3, 5, 8, …?","a":["13","11","10","16"],"spell":"Spiral Shell Sparkle!"}
+ ]}

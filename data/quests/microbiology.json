@@ -1,0 +1,9 @@
+{"id":"microbiology","name":"Microbiology","grp":"Science","c":"#7BD66A","blurb":"Germs, mold and yeast",
+ "src":[{"title":"Microbiology","url":"https://en.wikipedia.org/wiki/Microbiology"}],
+ "w":[
+  {"word":"Bacteria","meaning":"Tiny single-celled living things, found almost everywhere.","q":"Who first saw bacteria, through a homemade microscope, in the 1670s?","a":["Antonie van Leeuwenhoek","Louis Pasteur","Alexander Fleming","Galileo Galilei"],"spell":"Tiny-World Twinkle!"},
+  {"word":"Antibiotic","meaning":"A medicine that kills bacteria or stops them growing.","q":"In 1928, Alexander Fleming found penicillin being made by what?","a":["A mold","A frog","A seaweed","A rock"],"spell":"Penicillin Pulse!"},
+  {"word":"Virus","meaning":"A tiny germ that can only multiply inside living cells.","q":"Which of these illnesses is caused by a virus?","a":["The flu","Strep throat","Tuberculosis","Salmonella food poisoning"],"spell":"Virus Vanish!"},
+  {"word":"Pasteurization","meaning":"Heating food or drink to kill harmful germs.","q":"Pasteurization is named after which French scientist?","a":["Louis Pasteur","Marie Curie","Antoine Lavoisier","Jacques Cousteau"],"spell":"Milk-Safe Shimmer!"},
+  {"word":"Fermentation","meaning":"When microbes turn sugars into gas, acid or alcohol.","q":"Which tiny fungus makes bread dough rise?","a":["Yeast","Mold","Algae","Lichen"],"spell":"Rising-Dough Rumble!"}
+ ]}

@@ -1,0 +1,9 @@
+{"id":"insects","name":"Insects","grp":"Nature","c":"#B8E04F","blurb":"Six-legged wonders",
+ "src":[{"title":"Insect","url":"https://en.wikipedia.org/wiki/Insect"}],
+ "w":[
+  {"word":"Entomology","meaning":"The scientific study of insects.","q":"An entomologist knows every adult insect has how many legs?","a":["Six","Eight","Four","Ten"],"spell":"Six-Leg Shuffle!"},
+  {"word":"Larva","meaning":"The young, wormlike stage of many insects after hatching.","q":"A caterpillar is the larva of which insects?","a":["Butterflies and moths","Beetles","Bees","Ants"],"spell":"Wriggle Rise!"},
+  {"word":"Pollinator","meaning":"An animal that carries pollen between flowers so plants can make seeds.","q":"Honeybees do a “waggle dance” to tell other bees what?","a":["Where to find flowers","That it’s bedtime","The queen’s name","To leave the hive forever"],"spell":"Pollen Puff!"},
+  {"word":"Bioluminescence","meaning":"Light made by a living thing.","q":"Which insect uses bioluminescence to flash signals at night?","a":["Firefly","Dragonfly","Housefly","Grasshopper"],"spell":"Firefly Flicker!"},
+  {"word":"Exoskeleton","meaning":"A hard outer shell that supports and protects an animal’s body.","q":"Insects shed their exoskeleton to grow bigger. What is this called?","a":["Molting","Hibernating","Migrating","Pollinating"],"spell":"Shell Shed Shazam!"}
+ ]}

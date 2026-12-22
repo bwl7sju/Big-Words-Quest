@@ -1,0 +1,9 @@
+{"id":"women-artists","name":"Women artists","grp":"Art","c":"#FF5C93","blurb":"Painters who broke the rules",
+ "src":[{"title":"Women artists","url":"https://en.wikipedia.org/wiki/Women_artists"}],
+ "w":[
+  {"word":"Surrealism","meaning":"An art style full of strange, dreamlike images.","q":"Which Mexican painter, often linked to Surrealism, painted 55 self-portraits?","a":["Frida Kahlo","Georgia O’Keeffe","Mary Cassatt","Yayoi Kusama"],"spell":"Dreamscape Dazzle!"},
+  {"word":"Impressionism","meaning":"A style using quick, visible brushstrokes to capture light and moments.","q":"Which American painter showed work with the French Impressionists and often painted mothers and children?","a":["Mary Cassatt","Frida Kahlo","Georgia O’Keeffe","Artemisia Gentileschi"],"spell":"Brushstroke Shimmer!"},
+  {"word":"Baroque","meaning":"A dramatic 1600s art style with bold light, shadow and motion.","q":"Baroque painter Artemisia Gentileschi was the first woman admitted to which school, in 1616?","a":["Florence’s Academy of the Arts of Drawing","London’s Royal Academy","The Bauhaus","The Paris Louvre School"],"spell":"Chiaroscuro Flash!"},
+  {"word":"Installation","meaning":"A large artwork built to fill or transform a whole space.","q":"Yayoi Kusama’s mirrored Infinity Rooms are filled with which pattern she loves?","a":["Polka dots","Stripes","Plaid","Zigzags"],"spell":"Infinity Dots!"},
+  {"word":"Modernism","meaning":"A movement that broke from tradition to try bold new forms.","q":"Modernist painter Georgia O’Keeffe is best known for giant close-ups of what?","a":["Flowers","Cars","Clocks","Ships"],"spell":"Petal Bloom Blast!"}
+ ]}

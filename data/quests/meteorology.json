@@ -1,0 +1,9 @@
+{"id":"meteorology","name":"Meteorology","grp":"Science","c":"#4FB3E8","blurb":"Weather and forecasting",
+ "src":[{"title":"Meteorology","url":"https://en.wikipedia.org/wiki/Meteorology"}],
+ "w":[
+  {"word":"Precipitation","meaning":"Water falling from clouds as rain, snow, sleet or hail.","q":"Which of these is NOT a kind of precipitation?","a":["Fog","Hail","Sleet","Snow"],"spell":"Raindrop Rhapsody!"},
+  {"word":"Humidity","meaning":"The amount of water vapor in the air.","q":"Which instrument measures humidity?","a":["A hygrometer","A barometer","A seismograph","An anemometer"],"spell":"Muggy-Mist Mirage!"},
+  {"word":"Barometer","meaning":"An instrument that measures air pressure.","q":"A quickly falling barometer reading usually means what is on the way?","a":["A storm","Clear skies","An earthquake","A rainbow"],"spell":"Pressure-Drop Pulse!"},
+  {"word":"Cumulonimbus","meaning":"A tall, towering cloud that brings thunderstorms.","q":"A cumulonimbus cloud flattens into an anvil top when it reaches the bottom of which layer?","a":["The stratosphere","The mesosphere","The thermosphere","The exosphere"],"spell":"Thunderhead Thrum!"},
+  {"word":"Forecast","meaning":"A prediction of what the weather will do.","q":"Which hurricane category is the strongest on the Saffir-Simpson scale?","a":["Category 5","Category 3","Category 7","Category 10"],"spell":"Storm-Watch Spiral!"}
+ ]}

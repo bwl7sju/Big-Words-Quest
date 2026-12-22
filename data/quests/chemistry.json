@@ -1,0 +1,9 @@
+{"id":"chemistry","name":"Chemistry","grp":"Science","c":"#3DDC97","blurb":"Reactions and elements",
+ "src":[{"title":"Chemistry","url":"https://en.wikipedia.org/wiki/Chemistry"}],
+ "w":[
+  {"word":"Catalyst","meaning":"A substance that speeds up a chemical reaction without being used up.","q":"Which natural catalysts in your body help digest food?","a":["Enzymes","Vitamins","Hormones","Calories"],"spell":"Reactio Rapido!"},
+  {"word":"Isotope","meaning":"A version of an element whose atoms have a different number of neutrons.","q":"The isotope carbon-14 is famous for helping scientists do what?","a":["Find the age of ancient remains","Make diamonds","Power cars","Color fireworks"],"spell":"Neutron Nudge!"},
+  {"word":"Sublimation","meaning":"When a solid turns straight into a gas without melting first.","q":"Which substance sublimates and makes spooky stage fog?","a":["Dry ice","Table salt","Sugar","Butter"],"spell":"Vapor Vanish!"},
+  {"word":"Inert","meaning":"Not chemically reactive; it rarely combines with other substances.","q":"Which inert gas makes classic shop signs glow red-orange?","a":["Neon","Oxygen","Hydrogen","Chlorine"],"spell":"Neon Glowsplosion!"},
+  {"word":"Oxidation","meaning":"A reaction where a substance combines with oxygen, like iron rusting.","q":"The Statue of Liberty turned green when the metal of its skin oxidized. Which metal?","a":["Copper","Iron","Silver","Aluminum"],"spell":"Verdigris Veil!"}
+ ]}

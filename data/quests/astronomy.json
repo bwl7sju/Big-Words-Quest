@@ -1,0 +1,9 @@
+{"id":"astronomy","name":"Astronomy","grp":"Space","c":"#6C9BFF","blurb":"Stars, planets and galaxies",
+ "src":[{"title":"Astronomy","url":"https://en.wikipedia.org/wiki/Astronomy"}],
+ "w":[
+  {"word":"Galaxy","meaning":"A huge system of billions of stars, gas and dust.","q":"Which is the nearest large galaxy to our Milky Way?","a":["Andromeda","The Sombrero Galaxy","The Whirlpool Galaxy","The Cartwheel Galaxy"],"spell":"Spiral-Galaxy Swirl!"},
+  {"word":"Orbit","meaning":"The curved path one object takes around another in space.","q":"About how long does Earth take to orbit the Sun?","a":["About 365 days","24 hours","About 30 days","About 88 days"],"spell":"Round-the-Sun Ring!"},
+  {"word":"Nebula","meaning":"A giant cloud of gas and dust where stars can be born.","q":"Which space telescope, launched in 1990, took the famous “Pillars of Creation” photo in 1995?","a":["Hubble","James Webb","Kepler","Spitzer"],"spell":"Star-Nursery Glow!"},
+  {"word":"Supernova","meaning":"The huge explosion of a dying star.","q":"Chinese astronomers recorded a supernova in 1054. What do we call its remains today?","a":["The Crab Nebula","The Orion Nebula","Halley’s Comet","The Big Dipper"],"spell":"Star-Burst Boom!"},
+  {"word":"Light-year","meaning":"The distance light travels in one year.","q":"A light-year is a measure of what?","a":["Distance","Time","Brightness","Speed"],"spell":"Light-Year Leap!"}
+ ]}

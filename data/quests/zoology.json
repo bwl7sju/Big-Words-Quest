@@ -1,0 +1,9 @@
+{"id":"zoology","name":"Zoology","grp":"Nature","c":"#E0975A","blurb":"The science of animals",
+ "src":[{"title":"Zoology","url":"https://en.wikipedia.org/wiki/Zoology"}],
+ "w":[
+  {"word":"Vertebrate","meaning":"An animal with a backbone.","q":"Which of these animals is an invertebrate, with no backbone?","a":["Octopus","Frog","Snake","Shark"],"spell":"Backbone Beam!"},
+  {"word":"Primate","meaning":"A group of mammals that includes monkeys, apes and humans.","q":"Which primates did Jane Goodall famously study in Tanzania?","a":["Chimpanzees","Gorillas","Orangutans","Lemurs"],"spell":"Gombe Glow!"},
+  {"word":"Amphibian","meaning":"An animal that can live both in water and on land, like a frog.","q":"Which amphibian can regrow lost legs and stays in the water its whole life?","a":["The axolotl","The iguana","The turtle","The crocodile"],"spell":"Regrow Ripple!"},
+  {"word":"Ectotherm","meaning":"A cold-blooded animal that relies on outside heat to warm its body.","q":"Why do lizards often lie on sunny rocks?","a":["To warm up their bodies","To hide from rain","To find water","To fall asleep"],"spell":"Sun-Bask Shimmer!"},
+  {"word":"Taxonomy","meaning":"The science of naming and sorting living things into groups.","q":"Which Swedish scientist created two-part names like Homo sapiens?","a":["Carl Linnaeus","Charles Darwin","Gregor Mendel","Alfred Nobel"],"spell":"Name-Tag Twinkle!"}
+ ]}

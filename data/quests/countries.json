@@ -1,0 +1,9 @@
+{"id":"countries","name":"Countries","grp":"Places","c":"#FFD23F","blurb":"Islands, borders and crowns",
+ "src":[{"title":"Country","url":"https://en.wikipedia.org/wiki/Country"}],
+ "w":[
+  {"word":"Archipelago","meaning":"A group or chain of islands.","q":"Which country is the largest archipelago nation, with over 17,000 islands?","a":["Indonesia","Japan","Greece","Iceland"],"spell":"Island Hop!"},
+  {"word":"Landlocked","meaning":"Completely surrounded by land, with no coastline.","q":"Which of these countries is landlocked?","a":["Switzerland","Italy","Spain","Portugal"],"spell":"Mountain Moat!"},
+  {"word":"Monarchy","meaning":"A country ruled by a king, queen or emperor.","q":"Which country has the world’s oldest continuing hereditary monarchy, by tradition over 2,600 years old?","a":["Japan","United Kingdom","Spain","Sweden"],"spell":"Crown Glow!"},
+  {"word":"Peninsula","meaning":"Land surrounded by water on three sides.","q":"Which country is shaped like a boot on a peninsula?","a":["Italy","Greece","Spain","Denmark"],"spell":"Boot Kick!"},
+  {"word":"Equatorial","meaning":"Near or on the equator, the imaginary line around Earth’s middle.","q":"Which South American country is named after the equator?","a":["Ecuador","Colombia","Peru","Brazil"],"spell":"Equator Spin!"}
+ ]}

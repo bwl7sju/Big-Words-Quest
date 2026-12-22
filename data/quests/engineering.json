@@ -1,0 +1,9 @@
+{"id":"engineering","name":"Engineering","grp":"Building and making","c":"#FF9F43","blurb":"Forces, beams and machines",
+ "src":[{"title":"Engineering","url":"https://en.wikipedia.org/wiki/Engineering"}],
+ "w":[
+  {"word":"Cantilever","meaning":"A beam supported at only one end that sticks out into space.","q":"Frank Lloyd Wright’s house Fallingwater has cantilevered terraces hanging over what?","a":["A waterfall","A canyon","A highway","A glacier"],"spell":"Balancio Beamus!"},
+  {"word":"Torque","meaning":"A twisting force that makes something rotate.","q":"Which everyday tool is made to apply torque?","a":["A wrench","A ruler","A funnel","A level"],"spell":"Twistorquo!"},
+  {"word":"Fulcrum","meaning":"The fixed point a lever pivots on.","q":"On a playground seesaw, where is the fulcrum?","a":["The pivot in the middle","The seats","The handles","The ends touching the ground"],"spell":"Leverage Levitas!"},
+  {"word":"Prototype","meaning":"A first working model built to test an idea.","q":"In 1901 the Wright brothers tested model wing shapes with what homemade device?","a":["A wind tunnel","A jet engine","A computer","A parachute"],"spell":"Blueprint Bloom!"},
+  {"word":"Tensile","meaning":"Related to stretching or pulling forces.","q":"The main cables of the Golden Gate Bridge mostly resist which force?","a":["Tension (pulling)","Compression (squeezing)","Friction (rubbing)","Magnetism"],"spell":"Steel Cable Snap!"}
+ ]}

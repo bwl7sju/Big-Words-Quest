@@ -307,242 +307,244 @@ window.MG=(()=>{
 <script>
 {
 // [word, meaning, question, correct answer, wrong, wrong, wrong, spell]
+/*QUESTS:start*/
 const QUESTS=[
-{id:'geology',name:'Geology',grp:'Science',c:'#E0975A',blurb:'Rocks, magma and caves',w:[
+{id:'geology',name:'Geology',grp:'Science',c:'#E0975A',blurb:'Rocks, magma and caves',src:[{title:'Geology',url:'https://en.wikipedia.org/wiki/Geology'}],w:[
 ['Sedimentary','Rock formed from layers of sand, mud and shells pressed together over time.','Which U.S. landmark shows almost two billion years of rock layers stacked in its walls?','The Grand Canyon','Mount St. Helens','Devils Tower','Old Faithful','Strata Stackus!'],
 ['Magma','Melted rock found deep below Earth\u2019s surface.','What is magma called once it pours out onto Earth\u2019s surface?','Lava','Basalt','Granite','Pumice','Magma Burst!'],
 ['Stalactite','An icicle-shaped mineral formation that hangs from a cave ceiling.','Memory trick: stalaCtites hold tight to the\u2026','Ceiling','Ground','Riverbed','Cave entrance','Dripstone Dazzle!'],
 ['Tectonic','Having to do with the giant moving plates of Earth\u2019s crust.','The Himalayas keep rising because the Indian plate is crashing into which plate?','The Eurasian plate','The Pacific plate','The African plate','The Nazca plate','Plate Shift Shazam!'],
 ['Igneous','Rock formed when magma or lava cools and hardens.','Which glassy igneous rock was chipped into razor-sharp blades by ancient peoples?','Obsidian','Marble','Sandstone','Limestone','Obsidian Spark!']]},
-{id:'earth-science',name:'Earth science',grp:'Science',c:'#4FB3E8',blurb:'Sky, storms and seasons',w:[
+{id:'earth-science',name:'Earth science',grp:'Science',c:'#4FB3E8',blurb:'Sky, storms and seasons',src:[{title:'Earth science',url:'https://en.wikipedia.org/wiki/Earth_science'}],w:[
 ['Atmosphere','The layer of gases surrounding a planet.','Which gas makes up about 78% of Earth\u2019s atmosphere?','Nitrogen','Oxygen','Carbon dioxide','Helium','Sky Shield!'],
 ['Meteorology','The science of weather and forecasting it.','Meteorologists know that in the Southern Hemisphere, hurricanes (cyclones) spin which way?','Clockwise','Counterclockwise','Straight up and down','They don\u2019t spin at all','Storm Swirl!'],
 ['Aurora','Colorful natural light displays in the sky near the poles.','What causes the Northern Lights?','Particles from the Sun hitting the upper atmosphere','Moonlight bouncing off polar ice','City lights reflecting off clouds','Ash from volcanoes glowing','Aurora Ribbon!'],
 ['Tsunami','A giant ocean wave usually caused by an undersea earthquake.','The word \u201Ctsunami\u201D comes from Japanese. What does it mean?','Harbor wave','Angry sea','Moon tide','Giant storm','Wave Whoosh!'],
 ['Equinox','One of two days a year when day and night are about equal in length.','How many equinoxes happen each year?','Two','One','Four','Twelve','Daylight Balance!']]},
-{id:'chemistry',name:'Chemistry',grp:'Science',c:'#3DDC97',blurb:'Reactions and elements',w:[
+{id:'chemistry',name:'Chemistry',grp:'Science',c:'#3DDC97',blurb:'Reactions and elements',src:[{title:'Chemistry',url:'https://en.wikipedia.org/wiki/Chemistry'}],w:[
 ['Catalyst','A substance that speeds up a chemical reaction without being used up.','Which natural catalysts in your body help digest food?','Enzymes','Vitamins','Hormones','Calories','Reactio Rapido!'],
 ['Isotope','A version of an element whose atoms have a different number of neutrons.','The isotope carbon-14 is famous for helping scientists do what?','Find the age of ancient remains','Make diamonds','Power cars','Color fireworks','Neutron Nudge!'],
 ['Sublimation','When a solid turns straight into a gas without melting first.','Which substance sublimates and makes spooky stage fog?','Dry ice','Table salt','Sugar','Butter','Vapor Vanish!'],
 ['Inert','Not chemically reactive; it rarely combines with other substances.','Which inert gas makes classic shop signs glow red-orange?','Neon','Oxygen','Hydrogen','Chlorine','Neon Glowsplosion!'],
 ['Oxidation','A reaction where a substance combines with oxygen, like iron rusting.','The Statue of Liberty turned green when the metal of its skin oxidized. Which metal?','Copper','Iron','Silver','Aluminum','Verdigris Veil!']]},
-{id:'biology',name:'Biology',grp:'Science',c:'#7BD66A',blurb:'Cells and living things',w:[
+{id:'biology',name:'Biology',grp:'Science',c:'#7BD66A',blurb:'Cells and living things',src:[{title:'Biology',url:'https://en.wikipedia.org/wiki/Biology'}],w:[
 ['Photosynthesis','How plants turn sunlight, water and carbon dioxide into food.','Photosynthesis happens in which part of a plant cell?','Chloroplasts','Mitochondria','Nucleus','Cell wall','Sunbeam Sprout!'],
 ['Mitochondria','Tiny parts inside cells that turn food into energy.','Mitochondria are nicknamed the ___ of the cell.','Powerhouse','Brain','Trash can','Skin','Power-Cell Pulse!'],
 ['Symbiosis','A close relationship between two different species, often helping both.','Which pair is a classic example of symbiosis?','Clownfish and sea anemone','Lion and zebra','Cat and mouse','Hawk and rabbit','Buddy Bond!'],
 ['Metamorphosis','A dramatic change in body form as an animal grows up.','During metamorphosis, what does a caterpillar form before becoming a butterfly?','A chrysalis','A nest','A shell','A web','Wing Unfurl!'],
 ['Chromosome','A thread-like bundle of DNA that carries genes.','How many chromosomes are in most human cells?','46','23','64','12','Double Helix Twirl!']]},
-{id:'engineering',name:'Engineering',grp:'Building and making',c:'#FF9F43',blurb:'Forces, beams and machines',w:[
+{id:'engineering',name:'Engineering',grp:'Building and making',c:'#FF9F43',blurb:'Forces, beams and machines',src:[{title:'Engineering',url:'https://en.wikipedia.org/wiki/Engineering'}],w:[
 ['Cantilever','A beam supported at only one end that sticks out into space.','Frank Lloyd Wright\u2019s house Fallingwater has cantilevered terraces hanging over what?','A waterfall','A canyon','A highway','A glacier','Balancio Beamus!'],
 ['Torque','A twisting force that makes something rotate.','Which everyday tool is made to apply torque?','A wrench','A ruler','A funnel','A level','Twistorquo!'],
 ['Fulcrum','The fixed point a lever pivots on.','On a playground seesaw, where is the fulcrum?','The pivot in the middle','The seats','The handles','The ends touching the ground','Leverage Levitas!'],
 ['Prototype','A first working model built to test an idea.','In 1901 the Wright brothers tested model wing shapes with what homemade device?','A wind tunnel','A jet engine','A computer','A parachute','Blueprint Bloom!'],
 ['Tensile','Related to stretching or pulling forces.','The main cables of the Golden Gate Bridge mostly resist which force?','Tension (pulling)','Compression (squeezing)','Friction (rubbing)','Magnetism','Steel Cable Snap!']]},
-{id:'architecture',name:'Architecture',grp:'Building and making',c:'#C9B6D3',blurb:'Domes, temples and towers',w:[
+{id:'architecture',name:'Architecture',grp:'Building and making',c:'#C9B6D3',blurb:'Domes, temples and towers',src:[{title:'Architecture',url:'https://en.wikipedia.org/wiki/Architecture'}],w:[
 ['Buttress','A support built against a wall to hold it up.','Gothic cathedrals like Notre-Dame de Paris use flying buttresses to do what?','Hold up tall, thin walls','Ring the bells','Collect rainwater','Keep birds away','Flying Buttress Boost!'],
 ['Facade','The front face of a building.','Which Barcelona church, under construction since 1882, has a famous Nativity Facade?','La Sagrada Fam\u00EDlia','St. Peter\u2019s Basilica','Hagia Sophia','Westminster Abbey','Grand Facade Glimmer!'],
 ['Cupola','A small dome on top of a roof or tower.','Brunelleschi built Florence Cathedral\u2019s giant dome without which usual support?','A full wooden frame underneath','Bricks','Any workers','Windows','Dome-a-Lumos!'],
 ['Minimalism','A style that keeps only what\u2019s essential, with no clutter.','Architect Mies van der Rohe summed up minimalism with which phrase?','\u201CLess is more\u201D','\u201CForm follows function\u201D','\u201CGo big or go home\u201D','\u201CHome sweet home\u201D','Less-Is-More-Ium!'],
 ['Ziggurat','A stepped pyramid-shaped temple tower.','Ziggurats were built by people in which ancient land?','Mesopotamia (modern Iraq)','Ancient Greece','Japan','Peru','Stair-to-the-Stars!']]},
-{id:'women-artists',name:'Women artists',grp:'Art',c:'#FF5C93',blurb:'Painters who broke the rules',w:[
+{id:'women-artists',name:'Women artists',grp:'Art',c:'#FF5C93',blurb:'Painters who broke the rules',src:[{title:'Women artists',url:'https://en.wikipedia.org/wiki/Women_artists'}],w:[
 ['Surrealism','An art style full of strange, dreamlike images.','Which Mexican painter, often linked to Surrealism, painted 55 self-portraits?','Frida Kahlo','Georgia O\u2019Keeffe','Mary Cassatt','Yayoi Kusama','Dreamscape Dazzle!'],
 ['Impressionism','A style using quick, visible brushstrokes to capture light and moments.','Which American painter showed work with the French Impressionists and often painted mothers and children?','Mary Cassatt','Frida Kahlo','Georgia O\u2019Keeffe','Artemisia Gentileschi','Brushstroke Shimmer!'],
 ['Baroque','A dramatic 1600s art style with bold light, shadow and motion.','Baroque painter Artemisia Gentileschi was the first woman admitted to which school, in 1616?','Florence\u2019s Academy of the Arts of Drawing','London\u2019s Royal Academy','The Bauhaus','The Paris Louvre School','Chiaroscuro Flash!'],
 ['Installation','A large artwork built to fill or transform a whole space.','Yayoi Kusama\u2019s mirrored Infinity Rooms are filled with which pattern she loves?','Polka dots','Stripes','Plaid','Zigzags','Infinity Dots!'],
 ['Modernism','A movement that broke from tradition to try bold new forms.','Modernist painter Georgia O\u2019Keeffe is best known for giant close-ups of what?','Flowers','Cars','Clocks','Ships','Petal Bloom Blast!']]},
-{id:'men-artists',name:'Men artists',grp:'Art',c:'#6C9BFF',blurb:'Masters and movements',w:[
+{id:'men-artists',name:'Men artists',grp:'Art',c:'#6C9BFF',blurb:'Masters and movements',src:[{title:'Western painting',url:'https://en.wikipedia.org/wiki/Western_painting'}],w:[
 ['Cubism','An art style showing objects from many angles at once using geometric shapes.','Which Spanish artist co-founded Cubism?','Pablo Picasso','Salvador Dal\u00ED','Claude Monet','Andy Warhol','Cubic Kaboom!'],
 ['Fresco','A painting made on wet plaster so the colors dry into the wall.','Michelangelo spent about four years painting frescoes on which ceiling?','The Sistine Chapel','The Louvre','The Parthenon','The Eiffel Tower','Plaster Paint Splash!'],
 ['Pointillism','Painting with thousands of tiny dots of color.','Georges Seurat\u2019s \u201CA Sunday on La Grande Jatte\u201D is made of what?','Thousands of tiny dots','Torn newspaper','Spray paint','Glass tiles','Dot-Dot-Dazzle!'],
 ['Silkscreen','A printing method that pushes ink through a mesh stencil.','Andy Warhol made famous silkscreen prints of which canned food?','Campbell\u2019s soup','Baked beans','Tuna','Peaches','Soup Can Sparkle!'],
 ['Post-Impressionism','A movement that pushed past Impressionism with bold color and emotion.','Which Post-Impressionist painted \u201CThe Starry Night\u201D in 1889?','Vincent van Gogh','Leonardo da Vinci','Rembrandt','Jackson Pollock','Starry Swirl!']]},
-{id:'finance',name:'Finance',grp:'Money',c:'#3DDC97',blurb:'Saving, investing and borrowing',w:[
+{id:'finance',name:'Finance',grp:'Money',c:'#3DDC97',blurb:'Saving, investing and borrowing',src:[{title:'Finance',url:'https://en.wikipedia.org/wiki/Finance'}],w:[
 ['Compounding','Earning returns on your earlier returns, so money grows faster over time.','$100 earns 10% interest, compounded once a year. About how much is it worth after 2 years?','$121','$120','$110','$200','Money Multiplyus!'],
 ['Dividend','A share of a company\u2019s profits paid out to its owners.','Who usually receives a company\u2019s dividends?','Its shareholders','Its customers','Its suppliers','The government','Profit Pour!'],
 ['Inflation','The general rise in prices over time, so money buys less.','During extreme inflation, Zimbabwe printed a banknote worth 100 ___ dollars.','Trillion','Thousand','Million','Billion','Price-Freeze Frost!'],
 ['Collateral','Something valuable pledged to guarantee a loan.','For a typical home mortgage, what serves as the collateral?','The house itself','Your car','Your paycheck','Your credit card','Secure-o-Shield!'],
 ['Diversification','Spreading money across different investments to lower risk.','Which saying sums up diversification?','Don\u2019t put all your eggs in one basket','A penny saved is a penny earned','Time is money','Money doesn\u2019t grow on trees','Basket Spread!']]},
-{id:'cities',name:'Cities',grp:'Places',c:'#FF8FA3',blurb:'Famous streets and skylines',w:[
+{id:'cities',name:'Cities',grp:'Places',c:'#FF8FA3',blurb:'Famous streets and skylines',src:[{title:'City',url:'https://en.wikipedia.org/wiki/City'}],w:[
 ['Metropolis','A very large, busy and important city.','Which metropolis is nicknamed \u201CThe Big Apple\u201D?','New York City','Chicago','Boston','Los Angeles','Skyline Sparkle!'],
 ['Lagoon','A shallow body of water separated from the sea by sandbars or islands.','Venice, Italy is built on islands in a lagoon. How do many locals get around?','By boat on canals','By subway','By cable car','By camel','Gondola Glide!'],
 ['Cosmopolitan','Full of people, cultures and ideas from all over the world.','Which cosmopolitan city sits on two continents and was once called Constantinople?','Istanbul','Athens','Cairo','Rome','Bridge-of-Continents!'],
 ['Altitude','Height above sea level.','Which city is the world\u2019s highest seat of government, at about 3,600 m (11,900 ft)?','La Paz, Bolivia','Denver, USA','Kathmandu, Nepal','Mexico City, Mexico','Sky-High Hover!'],
 ['Citadel','A fortress on high ground protecting a city.','Athens\u2019 Acropolis, a hilltop citadel, is crowned by which temple?','The Parthenon','The Colosseum','The Pantheon','The Taj Mahal','Citadel Shine!']]},
-{id:'countries',name:'Countries',grp:'Places',c:'#FFD23F',blurb:'Islands, borders and crowns',w:[
+{id:'countries',name:'Countries',grp:'Places',c:'#FFD23F',blurb:'Islands, borders and crowns',src:[{title:'Country',url:'https://en.wikipedia.org/wiki/Country'}],w:[
 ['Archipelago','A group or chain of islands.','Which country is the largest archipelago nation, with over 17,000 islands?','Indonesia','Japan','Greece','Iceland','Island Hop!'],
 ['Landlocked','Completely surrounded by land, with no coastline.','Which of these countries is landlocked?','Switzerland','Italy','Spain','Portugal','Mountain Moat!'],
 ['Monarchy','A country ruled by a king, queen or emperor.','Which country has the world\u2019s oldest continuing hereditary monarchy, by tradition over 2,600 years old?','Japan','United Kingdom','Spain','Sweden','Crown Glow!'],
 ['Peninsula','Land surrounded by water on three sides.','Which country is shaped like a boot on a peninsula?','Italy','Greece','Spain','Denmark','Boot Kick!'],
 ['Equatorial','Near or on the equator, the imaginary line around Earth\u2019s middle.','Which South American country is named after the equator?','Ecuador','Colombia','Peru','Brazil','Equator Spin!']]},
-{id:'american-history',name:'American history',grp:'History',c:'#FF6B6B',blurb:'From the founding on',w:[
+{id:'american-history',name:'American history',grp:'History',c:'#FF6B6B',blurb:'From the founding on',src:[{title:'History of the United States',url:'https://en.wikipedia.org/wiki/History_of_the_United_States'}],w:[
 ['Emancipation','Being set free from slavery or control.','In which year did Abraham Lincoln issue the Emancipation Proclamation?','1863','1776','1812','1901','Freedom Flare!'],
 ['Suffrage','The right to vote in elections.','Which amendment guaranteed American women the right to vote in 1920?','The 19th','The 1st','The 13th','The 21st','Ballot Blaze!'],
 ['Ratify','To formally approve, making something official.','Which state was first to ratify the U.S. Constitution, earning the nickname \u201CThe First State\u201D?','Delaware','Virginia','New York','Massachusetts','We-the-People Glow!'],
 ['Prohibition','A ban by law, especially the U.S. ban on alcohol from 1920 to 1933.','Secret bars that sold alcohol during Prohibition were called what?','Speakeasies','Saloons','Diners','Drive-ins','Speakeasy Shimmer!'],
 ['Expedition','A long journey made for exploring or a specific purpose.','Which Shoshone woman helped guide the Lewis and Clark expedition?','Sacagawea','Pocahontas','Harriet Tubman','Molly Pitcher','Trailblazer Trek!']]},
-{id:'european-history',name:'European history',grp:'History',c:'#6C9BFF',blurb:'Knights to world wars',w:[
+{id:'european-history',name:'European history',grp:'History',c:'#6C9BFF',blurb:'Knights to world wars',src:[{title:'History of Europe',url:'https://en.wikipedia.org/wiki/History_of_Europe'}],w:[
 ['Renaissance','\u201CRebirth\u201D: Europe\u2019s burst of art and learning from about 1300 to 1600.','The Renaissance began in which country?','Italy','France','England','Germany','Rebirth Radiance!'],
 ['Feudalism','A medieval system where lords gave land in exchange for loyalty and service.','Under feudalism, what did a knight usually receive in exchange for loyalty to a lord?','Land','A vote in parliament','A university degree','His own kingdom','Knightly Oath!'],
 ['Reformation','The 1500s movement that split Western Christianity and created Protestant churches.','In 1517 Martin Luther started the Reformation by publishing his Ninety-five\u2026','Theses','Laws','Recipes','Songs','Ninety-Five Sparks!'],
 ['Revolution','A sudden, major change, often the overthrow of a government.','The storming of which Paris fortress on 14 July 1789 kicked off the French Revolution?','The Bastille','The Louvre','Notre-Dame','Versailles','Libert\u00E9 Lightning!'],
 ['Armistice','An agreement to stop fighting.','The armistice ending World War I fighting took effect on which date?','11 November 1918','4 July 1918','1 January 1919','6 June 1944','Peace Dove Flutter!']]},
-{id:'asian-history',name:'Asian history',grp:'History',c:'#FF9F43',blurb:'Empires, warriors and wonders',w:[
+{id:'asian-history',name:'Asian history',grp:'History',c:'#FF9F43',blurb:'Empires, warriors and wonders',src:[{title:'History of Asia',url:'https://en.wikipedia.org/wiki/History_of_Asia'}],w:[
 ['Dynasty','A line of rulers from the same family.','Which Chinese dynasty built most of the Great Wall that tourists visit today?','Ming','Qin','Han','Tang','Great Wall Guard!'],
 ['Samurai','Japan\u2019s warrior class, who served lords from medieval times to the 1800s.','What is the samurai code of honor called?','Bushid\u014D','Kabuki','Origami','Ikebana','Katana Gleam!'],
 ['Mausoleum','A large, grand building that holds a tomb.','Emperor Shah Jahan built which mausoleum for his wife Mumtaz Mahal?','The Taj Mahal','Angkor Wat','The Forbidden City','The Red Fort','Marble Moonglow!'],
 ['Terracotta','Baked brownish-red clay used for pottery and statues.','China\u2019s Terracotta Army was made to guard the tomb of which emperor?','Qin Shi Huang','Kublai Khan','Genghis Khan','Puyi','Clay Army Awaken!'],
 ['Caravan','A group of traders or travelers journeying together, often across deserts.','Which Venetian merchant traveled the Silk Road to Kublai Khan\u2019s court?','Marco Polo','Ferdinand Magellan','Vasco da Gama','Christopher Columbus','Camel Caravan Charm!']]},
-{id:'pop-80s',name:'Pop culture: 80s',grp:'Pop culture',c:'#FF5C93',blurb:'Arcades, MTV and big hair',w:[
+{id:'pop-80s',name:'Pop culture: 80s',grp:'Pop culture',c:'#FF5C93',blurb:'Arcades, MTV and big hair',src:[{title:'1980s',url:'https://en.wikipedia.org/wiki/1980s'}],w:[
 ['Arcade','A place full of coin-operated video games.','Which 1980 arcade hero gobbles dots while dodging ghosts?','Pac-Man','Q*bert','Donkey Kong','Frogger','Waka-Waka Whirl!'],
 ['Synthesizer','An electronic keyboard that creates all kinds of sounds.','Which music TV channel launched in 1981 by playing \u201CVideo Killed the Radio Star\u201D?','MTV','VH1','HBO','CNN','Synthwave Surge!'],
 ['Extraterrestrial','A being from beyond Earth; an alien.','In the 1982 film E.T., which candy does Elliott use to lure E.T.?','Reese\u2019s Pieces','M&amp;M\u2019s','Skittles','Jelly beans','Phone-Home Glow!'],
 ['Permutation','One possible way to arrange a set of things.','The Rubik\u2019s Cube has about 43 ___ possible arrangements.','Quintillion','Million','Billion','Trillion','Cube Twist Twinkle!'],
 ['Choreography','The planned steps and moves of a dance.','Michael Jackson first moonwalked on TV in 1983 while performing which song?','Billie Jean','Thriller','Beat It','Bad','Moonwalk Glide!']]},
-{id:'pop-90s',name:'Pop culture: 90s',grp:'Pop culture',c:'#3DDC97',blurb:'Sitcoms, pagers and Y2K',w:[
+{id:'pop-90s',name:'Pop culture: 90s',grp:'Pop culture',c:'#3DDC97',blurb:'Sitcoms, pagers and Y2K',src:[{title:'1990s',url:'https://en.wikipedia.org/wiki/1990s'}],w:[
 ['Phenomenon','Something remarkable that everyone is talking about.','The Harry Potter phenomenon began in 1997 with which book (UK title)?','The Philosopher\u2019s Stone','The Chamber of Secrets','The Goblet of Fire','The Half-Blood Prince','Lightning Scar Sparkle!'],
 ['Nostalgia','A warm, wistful longing for the past.','Which pocket-sized digital pet became a craze in 1996 and 1997?','Tamagotchi','Rubik\u2019s Cube','Pet Rock','Cabbage Patch Kid','Pixel Pet Pop!'],
 ['Blockbuster','A hugely popular, money-making movie.','Which 1997 blockbuster was the first film to earn over $1 billion in its original release?','Titanic','Jurassic Park','The Lion King','Toy Story','Iceberg Shatter!'],
 ['Sitcom','A \u201Csituation comedy\u201D TV show about the same characters each week.','Which 90s sitcom\u2019s friends hung out at the Central Perk coffee shop?','Friends','Seinfeld','Frasier','The Fresh Prince of Bel-Air','Coffeehouse Charm!'],
 ['Millennium','A period of one thousand years.','What was the \u201CY2K bug\u201D feared to do when the new millennium arrived?','Make computers misread the year 2000','Cause a comet strike','Spread a flu virus','Turn off all phones forever','Y2K Kaboom!']]},
-{id:'pop-2000s',name:'Pop culture: 2000s',grp:'Pop culture',c:'#6C9BFF',blurb:'iPods, YouTube and idols',w:[
+{id:'pop-2000s',name:'Pop culture: 2000s',grp:'Pop culture',c:'#6C9BFF',blurb:'iPods, YouTube and idols',src:[{title:'2000s',url:'https://en.wikipedia.org/wiki/2000s'}],w:[
 ['Revolutionary','Bringing a huge, sweeping change.','In which year did Apple introduce the revolutionary first iPhone?','2007','2004','2010','2001','Touchscreen Twinkle!'],
 ['Viral','Spreading quickly online from person to person.','YouTube\u2019s first video, \u201CMe at the zoo\u201D (2005), shows which animals?','Elephants','Lions','Penguins','Giraffes','Viral Vortex!'],
 ['Trilogy','A set of three related books or films.','Which 2001 film began the Lord of the Rings film trilogy?','The Fellowship of the Ring','The Two Towers','The Return of the King','The Hobbit','Ring of Radiance!'],
 ['Portable','Small and light enough to carry easily.','Apple advertised the first portable iPod (2001) as \u201C1,000 songs in your ___.\u201D','Pocket','Backpack','Car','Hand','Earbud Echo!'],
 ['Contestant','A person who competes in a contest or show.','Which TV singing competition crowned Kelly Clarkson its first winner in 2002?','American Idol','The Voice','The X Factor','America\u2019s Got Talent','Spotlight Sparkle!']]},
-{id:'animals',name:'Animals',grp:'Nature',c:'#E0975A',blurb:'Clever creatures',w:[
+{id:'animals',name:'Animals',grp:'Nature',c:'#E0975A',blurb:'Clever creatures',src:[{title:'Animal',url:'https://en.wikipedia.org/wiki/Animal'}],w:[
 ['Nocturnal','Active at night and asleep during the day.','Which of these animals is nocturnal, like Sage?','Bat','Butterfly','Squirrel','Horse','Moonlight Mist!'],
 ['Camouflage','Colors or patterns that help an animal blend into its surroundings.','Which animal can change its skin color to blend in?','Chameleon','Elephant','Zebra','Giraffe','Now-You-See-Me!'],
 ['Marsupial','A mammal whose babies grow in the mother\u2019s pouch.','Which of these animals is a marsupial?','Koala','Panda','Sloth','Otter','Pouch Pop!'],
 ['Herbivore','An animal that eats only plants.','Which bear is a herbivore that eats almost nothing but bamboo?','Giant panda','Grizzly bear','Polar bear','Black bear','Bamboo Bloom!'],
 ['Hibernation','A deep, long sleep some animals take to survive winter.','Which animal is famous for hibernating all winter?','Groundhog','Penguin','Camel','Dolphin','Winter Snooze!']]},
-{id:'insects',name:'Insects',grp:'Nature',c:'#B8E04F',blurb:'Six-legged wonders',w:[
+{id:'insects',name:'Insects',grp:'Nature',c:'#B8E04F',blurb:'Six-legged wonders',src:[{title:'Insect',url:'https://en.wikipedia.org/wiki/Insect'}],w:[
 ['Entomology','The scientific study of insects.','An entomologist knows every adult insect has how many legs?','Six','Eight','Four','Ten','Six-Leg Shuffle!'],
 ['Larva','The young, wormlike stage of many insects after hatching.','A caterpillar is the larva of which insects?','Butterflies and moths','Beetles','Bees','Ants','Wriggle Rise!'],
 ['Pollinator','An animal that carries pollen between flowers so plants can make seeds.','Honeybees do a \u201Cwaggle dance\u201D to tell other bees what?','Where to find flowers','That it\u2019s bedtime','The queen\u2019s name','To leave the hive forever','Pollen Puff!'],
 ['Bioluminescence','Light made by a living thing.','Which insect uses bioluminescence to flash signals at night?','Firefly','Dragonfly','Housefly','Grasshopper','Firefly Flicker!'],
 ['Exoskeleton','A hard outer shell that supports and protects an animal\u2019s body.','Insects shed their exoskeleton to grow bigger. What is this called?','Molting','Hibernating','Migrating','Pollinating','Shell Shed Shazam!']]},
-{id:'birds',name:'Birds',grp:'Nature',c:'#4FB3E8',blurb:'Feathered flyers',w:[
+{id:'birds',name:'Birds',grp:'Nature',c:'#4FB3E8',blurb:'Feathered flyers',src:[{title:'Bird',url:'https://en.wikipedia.org/wiki/Bird'}],w:[
 ['Migration','Moving from one region to another with the seasons.','The Arctic tern makes the longest migration of any animal. Between which places?','The Arctic and Antarctica','Canada and Mexico','Europe and Africa','Japan and Australia','Pole-to-Pole Soar!'],
 ['Plumage','A bird\u2019s feathers.','Why does a male peacock fan out its colorful plumage?','To attract a mate','To cool down','To fly faster','To catch fish','Peacock Prism!'],
 ['Raptor','A bird of prey that hunts with sharp talons and a hooked beak.','Which raptor is the fastest animal on Earth, diving at over 300 km/h (186 mph)?','Peregrine falcon','Bald eagle','Great horned owl','Red-tailed hawk','Falcon Dive!'],
 ['Flightless','Unable to fly.','Which flightless bird is the largest living bird?','Ostrich','Emu','Penguin','Kiwi','Big Bird Boom!'],
 ['Iridescent','Shimmering with colors that change as you look from different angles.','Which tiny bird with iridescent feathers can fly backwards?','Hummingbird','Owl','Parrot','Seagull','Rainbow Hover!']]},
-{id:'physics',name:'Physics',grp:'Science',c:'#6C9BFF',blurb:'Forces, motion and light',w:[
+{id:'physics',name:'Physics',grp:'Science',c:'#6C9BFF',blurb:'Forces, motion and light',src:[{title:'Physics',url:'https://en.wikipedia.org/wiki/Physics'}],w:[
 ['Gravity','The force that pulls objects toward each other.','Which scientist published the laws of motion and universal gravitation in 1687?','Isaac Newton','Galileo Galilei','Albert Einstein','Nikola Tesla','Apple-Drop Pull!'],
 ['Velocity','Speed in a particular direction.','About how fast does light travel through empty space?','About 300,000 km per second','About 300 km per second','About 3,000 km per second','About 30 million km per second','Lightspeed Streak!'],
 ['Friction','A force that resists one surface sliding over another.','Rubbing your hands together warms them because friction turns motion into what?','Heat','Magnetism','Gravity','Cold','Hand-Rub Heatwave!'],
 ['Inertia','The tendency of an object to keep doing what it is doing unless a force acts on it.','Inertia is described by which of Newton\u2019s laws of motion?','The first law','The second law','The third law','The fourth law','Stay-Put Spell!'],
 ['Wavelength','The distance between the peaks of a wave.','Which color of visible light has the longest wavelength?','Red','Violet','Blue','Green','Rainbow Ripple!']]},
-{id:'biophysics',name:'Biophysics',grp:'Science',c:'#B8E04F',blurb:'Physics inside living things',w:[
+{id:'biophysics',name:'Biophysics',grp:'Science',c:'#B8E04F',blurb:'Physics inside living things',src:[{title:'Biophysics',url:'https://en.wikipedia.org/wiki/Biophysics'}],w:[
 ['Diffusion','The spreading of particles from where they are crowded to where they are scarce.','Oxygen moves from your lungs into your blood mainly by what process?','Diffusion','Digestion','Photosynthesis','Evaporation','Spread-Out Spiral!'],
 ['Osmosis','Water moving through a thin barrier toward the side with more dissolved stuff.','A raisin left in water swells up because water moves into it by what process?','Osmosis','Combustion','Magnetism','Erosion','Plump-Raisin Pop!'],
 ['Neuron','A nerve cell that carries signals through the body.','Nerve signals travel along neurons as tiny pulses of what?','Electricity','Sound','Light','Water','Nerve-Spark Zap!'],
 ['Ultrasound','Sound too high-pitched for humans to hear, used by doctors to see inside the body.','Which animal finds its food by echolocation, using high-pitched sound?','Bats','Snakes','Butterflies','Snails','Echo-Picture Pulse!'],
 ['Membrane','A thin layer around a cell that controls what goes in and out.','A cell membrane is built mainly from a double layer of what?','Fats called phospholipids','Bone','Glass','Starch','Gatekeeper Glow!']]},
-{id:'genetics',name:'Genetics',grp:'Science',c:'#FF8FA3',blurb:'DNA and inheritance',w:[
+{id:'genetics',name:'Genetics',grp:'Science',c:'#FF8FA3',blurb:'DNA and inheritance',src:[{title:'Genetics',url:'https://en.wikipedia.org/wiki/Genetics'}],w:[
 ['Allele','One of the different versions of a gene, like a version for blue or brown eyes.','You get one copy of most genes from each parent. How many copies of most genes do you have?','Two','One','Four','Ten','Allele Pair Charm!'],
 ['Heredity','The passing of traits from parents to their children.','Which monk studied pea plants to discover the basic rules of heredity?','Gregor Mendel','Charles Darwin','Louis Pasteur','Rosalind Franklin','Pea-Pod Pop!'],
 ['Mutation','A change in an organism\u2019s DNA.','Sickle cell disease comes from a mutation that changes the shape of which cells?','Red blood cells','White blood cells','Nerve cells','Skin cells','Gene-Flip Flicker!'],
 ['Genome','The complete set of DNA instructions for a living thing.','In which year did the Human Genome Project announce it had finished its map of human DNA?','2003','1953','1985','2020','Full-Code Flash!'],
 ['Helix','A spiral shape, like a corkscrew or a spiral staircase.','Whose X-ray image, \u201CPhoto 51,\u201D helped reveal DNA\u2019s double-helix shape?','Rosalind Franklin\u2019s','Marie Curie\u2019s','Ada Lovelace\u2019s','Barbara McClintock\u2019s','Spiral-Stair Shine!']]},
-{id:'microbiology',name:'Microbiology',grp:'Science',c:'#7BD66A',blurb:'Germs, mold and yeast',w:[
+{id:'microbiology',name:'Microbiology',grp:'Science',c:'#7BD66A',blurb:'Germs, mold and yeast',src:[{title:'Microbiology',url:'https://en.wikipedia.org/wiki/Microbiology'}],w:[
 ['Bacteria','Tiny single-celled living things, found almost everywhere.','Who first saw bacteria, through a homemade microscope, in the 1670s?','Antonie van Leeuwenhoek','Louis Pasteur','Alexander Fleming','Galileo Galilei','Tiny-World Twinkle!'],
 ['Antibiotic','A medicine that kills bacteria or stops them growing.','In 1928, Alexander Fleming found penicillin being made by what?','A mold','A frog','A seaweed','A rock','Penicillin Pulse!'],
 ['Virus','A tiny germ that can only multiply inside living cells.','Which of these illnesses is caused by a virus?','The flu','Strep throat','Tuberculosis','Salmonella food poisoning','Virus Vanish!'],
 ['Pasteurization','Heating food or drink to kill harmful germs.','Pasteurization is named after which French scientist?','Louis Pasteur','Marie Curie','Antoine Lavoisier','Jacques Cousteau','Milk-Safe Shimmer!'],
 ['Fermentation','When microbes turn sugars into gas, acid or alcohol.','Which tiny fungus makes bread dough rise?','Yeast','Mold','Algae','Lichen','Rising-Dough Rumble!']]},
-{id:'meteorology',name:'Meteorology',grp:'Science',c:'#4FB3E8',blurb:'Weather and forecasting',w:[
+{id:'meteorology',name:'Meteorology',grp:'Science',c:'#4FB3E8',blurb:'Weather and forecasting',src:[{title:'Meteorology',url:'https://en.wikipedia.org/wiki/Meteorology'}],w:[
 ['Precipitation','Water falling from clouds as rain, snow, sleet or hail.','Which of these is NOT a kind of precipitation?','Fog','Hail','Sleet','Snow','Raindrop Rhapsody!'],
 ['Humidity','The amount of water vapor in the air.','Which instrument measures humidity?','A hygrometer','A barometer','A seismograph','An anemometer','Muggy-Mist Mirage!'],
 ['Barometer','An instrument that measures air pressure.','A quickly falling barometer reading usually means what is on the way?','A storm','Clear skies','An earthquake','A rainbow','Pressure-Drop Pulse!'],
 ['Cumulonimbus','A tall, towering cloud that brings thunderstorms.','A cumulonimbus cloud flattens into an anvil top when it reaches the bottom of which layer?','The stratosphere','The mesosphere','The thermosphere','The exosphere','Thunderhead Thrum!'],
 ['Forecast','A prediction of what the weather will do.','Which hurricane category is the strongest on the Saffir-Simpson scale?','Category 5','Category 3','Category 7','Category 10','Storm-Watch Spiral!']]},
-{id:'zoology',name:'Zoology',grp:'Nature',c:'#E0975A',blurb:'The science of animals',w:[
+{id:'zoology',name:'Zoology',grp:'Nature',c:'#E0975A',blurb:'The science of animals',src:[{title:'Zoology',url:'https://en.wikipedia.org/wiki/Zoology'}],w:[
 ['Vertebrate','An animal with a backbone.','Which of these animals is an invertebrate, with no backbone?','Octopus','Frog','Snake','Shark','Backbone Beam!'],
 ['Primate','A group of mammals that includes monkeys, apes and humans.','Which primates did Jane Goodall famously study in Tanzania?','Chimpanzees','Gorillas','Orangutans','Lemurs','Gombe Glow!'],
 ['Amphibian','An animal that can live both in water and on land, like a frog.','Which amphibian can regrow lost legs and stays in the water its whole life?','The axolotl','The iguana','The turtle','The crocodile','Regrow Ripple!'],
 ['Ectotherm','A cold-blooded animal that relies on outside heat to warm its body.','Why do lizards often lie on sunny rocks?','To warm up their bodies','To hide from rain','To find water','To fall asleep','Sun-Bask Shimmer!'],
 ['Taxonomy','The science of naming and sorting living things into groups.','Which Swedish scientist created two-part names like Homo sapiens?','Carl Linnaeus','Charles Darwin','Gregor Mendel','Alfred Nobel','Name-Tag Twinkle!']]},
-{id:'ecology',name:'Ecology',grp:'Nature',c:'#3DDC97',blurb:'How living things connect',w:[
+{id:'ecology',name:'Ecology',grp:'Nature',c:'#3DDC97',blurb:'How living things connect',src:[{title:'Ecology',url:'https://en.wikipedia.org/wiki/Ecology'}],w:[
 ['Ecosystem','A community of living things together with their surroundings.','Coral reefs are built by tiny animals called what?','Polyps','Plankton','Krill','Sponges','Reef Bloom!'],
 ['Mutualism','A partnership between two species in which both benefit.','Which fish lives safely among the stinging tentacles of sea anemones?','The clownfish','The pufferfish','The swordfish','The catfish','Partner Pact Glow!'],
 ['Predator','An animal that hunts other animals for food.','When wolves returned to Yellowstone in 1995, which animal\u2019s numbers did they help keep in check?','Elk','Grizzly bears','Bald eagles','Rattlesnakes','Pack Howl Halo!'],
 ['Decomposer','A living thing that breaks down dead plants and animals.','Which of these is a decomposer?','A mushroom','A hawk','A rabbit','An oak tree','Compost Conjure!'],
 ['Biodiversity','The variety of different living things in a place.','Which is the largest rainforest on Earth?','The Amazon','The Congo','The Daintree','Borneo\u2019s rainforest','Thousand-Species Shimmer!']]},
-{id:'environmental-science',name:'Environmental science',grp:'Nature',c:'#7BD66A',blurb:'Protecting our planet',w:[
+{id:'environmental-science',name:'Environmental science',grp:'Nature',c:'#7BD66A',blurb:'Protecting our planet',src:[{title:'Environmental science',url:'https://en.wikipedia.org/wiki/Environmental_science'}],w:[
 ['Sustainable','Able to keep going without using up what it depends on.','Which of these is a renewable energy source?','Wind','Coal','Oil','Natural gas','Forever-Green Glow!'],
 ['Pollution','Harmful substances that dirty the air, water or land.','Which 1962 book by Rachel Carson warned about pesticides and helped start the environmental movement?','Silent Spring','The Lorax','Walden','A Sand County Almanac','Silent Spring Shimmer!'],
 ['Emissions','Gases and particles released into the air.','Which gas, released by burning fossil fuels, is the main driver of human-caused climate change?','Carbon dioxide','Oxygen','Helium','Nitrogen','Clean-Air Whirl!'],
 ['Deforestation','Cutting down forests and not replacing them.','About how much of Earth\u2019s land is covered by forest today?','About a third','About half','About a tenth','About three-quarters','Treeline Restore!'],
 ['Conservation','Protecting nature and natural resources.','Which was the world\u2019s first national park, set up in 1872?','Yellowstone','Yosemite','The Grand Canyon','Banff','Wild-Places Ward!']]},
-{id:'astronomy',name:'Astronomy',grp:'Space',c:'#6C9BFF',blurb:'Stars, planets and galaxies',w:[
+{id:'astronomy',name:'Astronomy',grp:'Space',c:'#6C9BFF',blurb:'Stars, planets and galaxies',src:[{title:'Astronomy',url:'https://en.wikipedia.org/wiki/Astronomy'}],w:[
 ['Galaxy','A huge system of billions of stars, gas and dust.','Which is the nearest large galaxy to our Milky Way?','Andromeda','The Sombrero Galaxy','The Whirlpool Galaxy','The Cartwheel Galaxy','Spiral-Galaxy Swirl!'],
 ['Orbit','The curved path one object takes around another in space.','About how long does Earth take to orbit the Sun?','About 365 days','24 hours','About 30 days','About 88 days','Round-the-Sun Ring!'],
 ['Nebula','A giant cloud of gas and dust where stars can be born.','Which space telescope, launched in 1990, took the famous \u201CPillars of Creation\u201D photo in 1995?','Hubble','James Webb','Kepler','Spitzer','Star-Nursery Glow!'],
 ['Supernova','The huge explosion of a dying star.','Chinese astronomers recorded a supernova in 1054. What do we call its remains today?','The Crab Nebula','The Orion Nebula','Halley\u2019s Comet','The Big Dipper','Star-Burst Boom!'],
 ['Light-year','The distance light travels in one year.','A light-year is a measure of what?','Distance','Time','Brightness','Speed','Light-Year Leap!']]},
-{id:'astrology',name:'Astrology',grp:'Space',c:'#C9B6D3',blurb:'Star signs and old sky lore',w:[
+{id:'astrology',name:'Astrology',grp:'Space',c:'#C9B6D3',blurb:'Star signs and old sky lore',src:[{title:'Astrology',url:'https://en.wikipedia.org/wiki/Astrology'}],w:[
 ['Zodiac','In astrology, the circle of 12 star signs named after constellations along the Sun\u2019s yearly path.','How many signs are in the Western zodiac?','12','10','13','7','Zodiac Wheel Whirl!'],
 ['Horoscope','An astrological forecast based on where the Sun, Moon and planets are.','The word \u201Choroscope\u201D comes from Greek words meaning what?','Watching the hour','Reading the stars','Circle of animals','Map of fate','Hour-Watcher Glow!'],
 ['Constellation','A group of stars that forms a pattern or picture in the sky.','Which zodiac sign is shown as a pair of twins?','Gemini','Libra','Pisces','Aries','Starpattern Shine!'],
 ['Celestial','Having to do with the sky or the heavens.','In Western astrology, the sign of Aries begins at which event?','The March equinox','The summer solstice','New Year\u2019s Day','The winter solstice','Balance-of-Days Beam!'],
 ['Pseudoscience','A belief presented as science without scientific evidence behind it.','Scientists call astrology a pseudoscience. What does the prefix pseudo- mean?','False','Ancient','Star','Hidden','Doubt-and-Check Charm!']]},
-{id:'mathematics',name:'Mathematics',grp:'Math and logic',c:'#FFD23F',blurb:'Numbers, shapes and patterns',w:[
+{id:'mathematics',name:'Mathematics',grp:'Math and logic',c:'#FFD23F',blurb:'Numbers, shapes and patterns',src:[{title:'Mathematics',url:'https://en.wikipedia.org/wiki/Mathematics'}],w:[
 ['Hypotenuse','The longest side of a right triangle, opposite the right angle.','A right triangle has legs of 3 and 4. How long is its hypotenuse?','5','6','7','12','Pythagoras Pulse!'],
 ['Prime','A whole number above 1 that divides evenly only by 1 and itself.','Which of these is a prime number?','13','15','21','27','Prime Number Prism!'],
 ['Infinity','The idea of something that never ends.','Who introduced the sideways-8 infinity symbol (\u221E) in 1655?','John Wallis','Isaac Newton','Euclid','Leonhard Euler','Endless-Loop Lumen!'],
 ['Geometry','The math of shapes, sizes and space.','Which Greek mathematician wrote \u201CElements,\u201D a geometry book used for over 2,000 years?','Euclid','Archimedes','Pythagoras','Plato','Compass-and-Ruler Charm!'],
 ['Sequence','A list of numbers that follows a pattern.','What comes next in the Fibonacci sequence 1, 1, 2, 3, 5, 8, \u2026?','13','11','10','16','Spiral Shell Sparkle!']]},
-{id:'logic',name:'Logic',grp:'Math and logic',c:'#FF9F43',blurb:'Arguments, proofs and puzzles',w:[
+{id:'logic',name:'Logic',grp:'Math and logic',c:'#FF9F43',blurb:'Arguments, proofs and puzzles',src:[{title:'Logic',url:'https://en.wikipedia.org/wiki/Logic'}],w:[
 ['Fallacy','A mistake in reasoning that makes an argument weak.','Attacking the person instead of their argument is a fallacy with what Latin name?','Ad hominem','Ad infinitum','Quid pro quo','Status quo','Fallacy Finder Flash!'],
 ['Syllogism','An argument with two statements that lead to a conclusion.','Which Greek philosopher first worked out the rules of syllogisms?','Aristotle','Socrates','Homer','Pythagoras','Three-Step Proof!'],
 ['Paradox','A statement that seems to contradict itself.','\u201CThis sentence is false.\u201D What is this famous puzzle called?','The liar paradox','The twin paradox','The grandfather paradox','The birthday paradox','Twisty-Truth Twirl!'],
 ['Deduction','Reasoning from general rules to a certain conclusion.','Which fictional detective is famous for his powers of deduction?','Sherlock Holmes','Peter Pan','Robin Hood','Harry Potter','Elementary Glow!'],
 ['Premise','A statement an argument is built on.','If one premise of an argument is false, what can you say about its conclusion?','It is not guaranteed to be true','It must be true','It must be false','It is automatically proven','Firm-Footing Flare!']]},
-{id:'statistics',name:'Statistics',grp:'Math and logic',c:'#FFB23F',blurb:'Data, odds and averages',w:[
+{id:'statistics',name:'Statistics',grp:'Math and logic',c:'#FFB23F',blurb:'Data, odds and averages',src:[{title:'Statistics',url:'https://en.wikipedia.org/wiki/Statistics'}],w:[
 ['Mean','The average: add the values, then divide by how many there are.','What is the mean of 2, 4 and 9?','5','4','6','15','Middle-Ground Gleam!'],
 ['Median','The middle value when numbers are lined up in order.','What is the median of 3, 7, 1, 9 and 6?','6','7','9','5','Line-Them-Up Lumen!'],
 ['Probability','How likely something is to happen.','What is the probability of rolling a 6 on a fair six-sided die?','1 in 6','1 in 2','1 in 3','1 in 12','Lucky Dice Dazzle!'],
 ['Sample','A smaller group chosen to stand for a larger one.','Polls that ask about 1,000 people to estimate a whole nation\u2019s opinion depend on what?','Random sampling','Asking everyone','Pure guessing','Tossing a coin','Pick-a-Few Flash!'],
 ['Outlier','A value far away from the rest of the data.','In the data 4, 5, 5, 6, 98, which number is the outlier?','98','4','5','6','Odd-One-Out Orb!']]},
-{id:'computer-science',name:'Computer science',grp:'Technology',c:'#3DDC97',blurb:'Code, bits and bugs',w:[
+{id:'computer-science',name:'Computer science',grp:'Technology',c:'#3DDC97',blurb:'Code, bits and bugs',src:[{title:'Computer science',url:'https://en.wikipedia.org/wiki/Computer_science'}],w:[
 ['Algorithm','A step-by-step set of instructions for solving a problem.','The word \u201Calgorithm\u201D comes from the name of which Persian mathematician?','Al-Khwarizmi','Euclid','Pythagoras','Archimedes','Step-by-Step Sparkle!'],
 ['Binary','A number system that uses only 0 and 1.','In binary, what does 101 equal in everyday numbers?','5','3','7','101','Zero-One Zap!'],
 ['Encryption','Scrambling information so only someone with the key can read it.','Which German code machine did Alan Turing\u2019s team help crack in World War II?','Enigma','ENIAC','UNIVAC','Apple I','Cipher Lock Shimmer!'],
 ['Debug','To find and fix errors in a program.','In 1947, engineers found a real insect stuck in the Harvard Mark II computer. What was it?','A moth','A beetle','A cricket','A fly','Bug-Be-Gone Burst!'],
 ['Bandwidth','How much data a connection can carry each second.','Internet bandwidth is usually measured in what?','Bits per second','Pixels per inch','Kilowatt-hours','Frames per minute','Data Stream Surge!']]},
-{id:'psychology',name:'Psychology',grp:'People and society',c:'#FF5C93',blurb:'Minds, memory and behavior',w:[
+{id:'psychology',name:'Psychology',grp:'People and society',c:'#FF5C93',blurb:'Minds, memory and behavior',src:[{title:'Psychology',url:'https://en.wikipedia.org/wiki/Psychology'}],w:[
 ['Cognition','The mental work of thinking, knowing and remembering.','Which Swiss psychologist described the stages of children\u2019s thinking?','Jean Piaget','Sigmund Freud','B. F. Skinner','Ivan Pavlov','Thinking-Cap Twinkle!'],
 ['Conditioning','Learning by linking one thing with another.','In Ivan Pavlov\u2019s famous experiments, dogs learned to drool at a sound that meant what was coming?','Food','A bath','A walk','Bedtime','Drool-Bell Ding!'],
 ['Subconscious','The part of the mind that works below our awareness.','Which Austrian doctor founded psychoanalysis?','Sigmund Freud','Jean Piaget','William James','Carl Rogers','Deep-Mind Dive!'],
 ['Empathy','Understanding and sharing what someone else feels.','Which word means feeling sorry for someone, rather than feeling with them?','Sympathy','Apathy','Antipathy','Telepathy','Heart-Mirror Glow!'],
 ['Placebo','A fake treatment that can still help because people expect it to.','\u201CPlacebo\u201D comes from a Latin phrase meaning what?','\u201CI shall please\u201D','\u201CI shall heal\u201D','\u201CSugar pill\u201D','\u201CFake medicine\u201D','Sugar-Pill Sparkle!']]},
-{id:'sociology',name:'Sociology',grp:'People and society',c:'#6C9BFF',blurb:'How groups and societies work',w:[
+{id:'sociology',name:'Sociology',grp:'People and society',c:'#6C9BFF',blurb:'How groups and societies work',src:[{title:'Sociology',url:'https://en.wikipedia.org/wiki/Sociology'}],w:[
 ['Culture','The shared beliefs, customs and arts of a group of people.','Which French thinker, a founder of sociology, studied why suicide rates differ between societies?','\u00C9mile Durkheim','Karl Marx','Adam Smith','Jean-Paul Sartre','Custom Kaleidoscope!'],
 ['Norm','An unwritten rule about how people are expected to behave.','Facing the doors when you ride in an elevator is an example of what?','A social norm','A law','A tax','A treaty','Unwritten-Rule Ripple!'],
 ['Urbanization','The growth of cities as people move from the countryside.','Around 2007, the world passed a big milestone. What was it?','Over half of people lived in cities','The population hit 10 billion','Most people owned a car','Every country got the internet','City-Rise Surge!'],
 ['Socialization','Learning the habits and values of the society you live in.','Who usually gives a child their earliest socialization?','Their family','Employers','The government','Celebrities','First-Lessons Glow!'],
 ['Demographics','Facts and figures about a population, like age and income.','How often does the United States take a full national census?','Every 10 years','Every 4 years','Every 5 years','Every 20 years','Headcount Halo!']]},
-{id:'anthropology',name:'Anthropology',grp:'People and society',c:'#E0975A',blurb:'Humans past and present',w:[
+{id:'anthropology',name:'Anthropology',grp:'People and society',c:'#E0975A',blurb:'Humans past and present',src:[{title:'Anthropology',url:'https://en.wikipedia.org/wiki/Anthropology'}],w:[
 ['Artifact','An object made by people, especially long ago.','Which artifact helped scholars decode Egyptian hieroglyphs?','The Rosetta Stone','The Dead Sea Scrolls','The Terracotta Army','The Antikythera mechanism','Rosetta Radiance!'],
 ['Hominin','A member of the human family, including our ancient ancestors.','The 3.2-million-year-old skeleton nicknamed \u201CLucy\u201D was found in which country?','Ethiopia','Kenya','South Africa','Tanzania','Lucy\u2019s Lantern!'],
 ['Ethnography','A detailed study of a culture, made by living among its people.','Which American anthropologist wrote \u201CComing of Age in Samoa\u201D (1928)?','Margaret Mead','Jane Goodall','Dian Fossey','Amelia Earhart','Field-Notes Flourish!'],
 ['Nomadic','Moving from place to place instead of settling in one spot.','Which herders traditionally live in round felt tents called gers?','Mongolian herders','Inuit hunters','Maasai herders','Bedouin herders','Wanderer\u2019s Wind!'],
 ['Ritual','A ceremony carried out in a set way.','Ancient Egyptians preserved bodies for the afterlife through which ritual?','Mummification','Cremation','Sky burial','Baptism','Wrapped-in-Linen Glow!']]},
-{id:'economics',name:'Economics',grp:'People and society',c:'#FFD23F',blurb:'Prices, trade and markets',w:[
+{id:'economics',name:'Economics',grp:'People and society',c:'#FFD23F',blurb:'Prices, trade and markets',src:[{title:'Economics',url:'https://en.wikipedia.org/wiki/Economics'}],w:[
 ['Recession','A period when a country\u2019s economy shrinks and jobs are lost.','The worldwide economic crash that began in 1929 is known as what?','The Great Depression','The Gilded Age','The Roaring Twenties','The New Deal','Bounce-Back Beam!'],
 ['Scarcity','Having limited resources but unlimited wants.','Which Scottish thinker wrote \u201CThe Wealth of Nations\u201D in 1776?','Adam Smith','John Maynard Keynes','Karl Marx','David Ricardo','Invisible-Hand Wave!'],
 ['Monopoly','When one company controls a whole market.','The board game Monopoly grew out of \u201CThe Landlord\u2019s Game,\u201D patented in 1904 by whom?','Lizzie Magie','Charles Darrow','Milton Bradley','George Parker','Board-Game Bonanza!'],
 ['Demand','How much of something people want to buy.','When demand for a popular toy stays high but supply runs short, what usually happens to its price?','It rises','It falls','It stays the same','It becomes free','Supply-Demand Seesaw!'],
 ['Tariff','A tax on goods brought in from another country.','Which 1930 U.S. law raised tariffs on thousands of imported goods?','The Smoot-Hawley Tariff Act','The Sherman Antitrust Act','The Taft-Hartley Act','The Glass-Steagall Act','Border-Toll Twinkle!']]},
-{id:'geography',name:'Geography',grp:'Places',c:'#4FB3E8',blurb:'Land, water and maps',w:[
+{id:'geography',name:'Geography',grp:'Places',c:'#4FB3E8',blurb:'Land, water and maps',src:[{title:'Geography',url:'https://en.wikipedia.org/wiki/Geography'}],w:[
 ['Isthmus','A narrow strip of land joining two larger pieces of land.','The Panama Canal cuts through the Isthmus of Panama to join which two oceans?','The Atlantic and the Pacific','The Atlantic and the Indian','The Pacific and the Arctic','The Indian and the Southern','Land-Bridge Gleam!'],
 ['Topography','The shape and features of the land\u2019s surface, like hills and valleys.','Which is the tallest mountain on Earth above sea level?','Mount Everest','K2','Kilimanjaro','Denali','Mountain-Map Marvel!'],
 ['Latitude','How far north or south a place is from the equator, in degrees.','What is the latitude of the equator?','0\u00B0','90\u00B0','180\u00B0','45\u00B0','Equator Glow!'],
 ['Delta','Land formed where a river drops mud and sand as it meets the sea.','River deltas are named after the Greek letter \u0394 because of which river\u2019s triangle-shaped mouth?','The Nile','The Amazon','The Mississippi','The Danube','Triangle Tide!'],
 ['Tributary','A stream or river that flows into a larger river.','The Missouri River is a tributary of which river?','The Mississippi','The Colorado','The Rio Grande','The Hudson','River-Join Ripple!']]}
 ];
+/*QUESTS:end*/
 const GROUPS=['Science','Nature','Space','Math and logic','Technology','People and society','Building and making','Art','Money','Places','History','Pop culture'];
 const FUMBLES=[
 ['f-fizzle','Fizzle-dee-dud!','The wand sputters out a sad puff of smoke.'],

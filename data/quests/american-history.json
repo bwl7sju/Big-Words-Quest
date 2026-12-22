@@ -1,0 +1,9 @@
+{"id":"american-history","name":"American history","grp":"History","c":"#FF6B6B","blurb":"From the founding on",
+ "src":[{"title":"History of the United States","url":"https://en.wikipedia.org/wiki/History_of_the_United_States"}],
+ "w":[
+  {"word":"Emancipation","meaning":"Being set free from slavery or control.","q":"In which year did Abraham Lincoln issue the Emancipation Proclamation?","a":["1863","1776","1812","1901"],"spell":"Freedom Flare!"},
+  {"word":"Suffrage","meaning":"The right to vote in elections.","q":"Which amendment guaranteed American women the right to vote in 1920?","a":["The 19th","The 1st","The 13th","The 21st"],"spell":"Ballot Blaze!"},
+  {"word":"Ratify","meaning":"To formally approve, making something official.","q":"Which state was first to ratify the U.S. Constitution, earning the nickname “The First State”?","a":["Delaware","Virginia","New York","Massachusetts"],"spell":"We-the-People Glow!"},
+  {"word":"Prohibition","meaning":"A ban by law, especially the U.S. ban on alcohol from 1920 to 1933.","q":"Secret bars that sold alcohol during Prohibition were called what?","a":["Speakeasies","Saloons","Diners","Drive-ins"],"spell":"Speakeasy Shimmer!"},
+  {"word":"Expedition","meaning":"A long journey made for exploring or a specific purpose.","q":"Which Shoshone woman helped guide the Lewis and Clark expedition?","a":["Sacagawea","Pocahontas","Harriet Tubman","Molly Pitcher"],"spell":"Trailblazer Trek!"}
+ ]}

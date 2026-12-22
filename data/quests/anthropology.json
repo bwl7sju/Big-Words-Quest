@@ -1,0 +1,9 @@
+{"id":"anthropology","name":"Anthropology","grp":"People and society","c":"#E0975A","blurb":"Humans past and present",
+ "src":[{"title":"Anthropology","url":"https://en.wikipedia.org/wiki/Anthropology"}],
+ "w":[
+  {"word":"Artifact","meaning":"An object made by people, especially long ago.","q":"Which artifact helped scholars decode Egyptian hieroglyphs?","a":["The Rosetta Stone","The Dead Sea Scrolls","The Terracotta Army","The Antikythera mechanism"],"spell":"Rosetta Radiance!"},
+  {"word":"Hominin","meaning":"A member of the human family, including our ancient ancestors.","q":"The 3.2-million-year-old skeleton nicknamed “Lucy” was found in which country?","a":["Ethiopia","Kenya","South Africa","Tanzania"],"spell":"Lucy’s Lantern!"},
+  {"word":"Ethnography","meaning":"A detailed study of a culture, made by living among its people.","q":"Which American anthropologist wrote “Coming of Age in Samoa” (1928)?","a":["Margaret Mead","Jane Goodall","Dian Fossey","Amelia Earhart"],"spell":"Field-Notes Flourish!"},
+  {"word":"Nomadic","meaning":"Moving from place to place instead of settling in one spot.","q":"Which herders traditionally live in round felt tents called gers?","a":["Mongolian herders","Inuit hunters","Maasai herders","Bedouin herders"],"spell":"Wanderer’s Wind!"},
+  {"word":"Ritual","meaning":"A ceremony carried out in a set way.","q":"Ancient Egyptians preserved bodies for the afterlife through which ritual?","a":["Mummification","Cremation","Sky burial","Baptism"],"spell":"Wrapped-in-Linen Glow!"}
+ ]}
