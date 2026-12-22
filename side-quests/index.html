@@ -109,7 +109,7 @@ section.view{display:none;padding-bottom:56px}section.view.on{display:block}
 .qc::before{content:"";position:absolute;right:-26px;top:-26px;width:84px;height:84px;border-radius:50%;background:var(--c);opacity:.9}
 .qc h3{font-size:21px;margin:0 0 4px;position:relative;padding-right:52px}
 .qc p{color:var(--quiet);font-size:14px}
-.qc .ini{position:absolute;right:5px;top:10px;font-family:Outfit,sans-serif;font-weight:800;font-size:15px;color:var(--dark);width:48px;text-align:center}
+.qc .ini{position:absolute;right:3px;top:10px;font-family:Outfit,sans-serif;font-weight:800;font-size:13px;color:var(--dark);width:56px;text-align:center}
 .pips{display:flex;gap:5px;margin-top:10px}
 .pips i{width:16px;height:16px;border-radius:50%;border:2px solid #6B5180}
 .pips i.on{background:var(--c);border-color:var(--c)}
@@ -881,8 +881,8 @@ function renderMap(){
 // ----- quest -----
 function startQuest(id,keep){
  const q=byId[id],now=new Date(),day=DW.day(now),set=DW.setNo(q,now);
- // a quest left mid-trivia finishes its own set; otherwise a new day brings a new one
- if(!keep||st.qid!==id||(st.phase!=='play'&&st.day!==day))st={qid:id,day,set,phase:'study',i:0,order:[0,1,2,3,4].map(()=>shuffle([0,1,2,3])),picks:[],score:0};
+ // a quest kept open finishes its own set; opening it on a new day brings the new one
+ if(!keep||st.qid!==id||st.day!==day)st={qid:id,day,set,phase:'study',i:0,order:[0,1,2,3,4].map(()=>shuffle([0,1,2,3])),picks:[],score:0};
  document.documentElement.style.setProperty('--qc',q.c);
  $('qKick').textContent=q.grp+' side quest';$('qTitle').textContent=q.name;
  $('qDay').textContent=`Today's 5 words \u00b7 Day ${st.set+1} of ${sets(q)}`;

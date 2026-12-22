@@ -64,9 +64,14 @@
 .sq-lock{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700;color:var(--quiet)}
 .sq-lock svg{flex:none}
 .sq-pips{display:flex;gap:5px;margin-top:10px}.sq-pips i{width:16px;height:16px;border-radius:50%;border:2px solid #6B5180}.sq-pips i.on{background:var(--c);border-color:var(--c)}
+.sq-learned,.sq-card .tick{display:block;margin-top:8px;font-size:13px;font-weight:800;color:var(--quiet)}
+.sq-card .tick{color:var(--mint)}
 .sq-qhead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:26px 0 18px}
 .sq-qhead h1{font-size:clamp(32px,5vw,48px)}
 .sq-kick{color:var(--qc);font-weight:800;margin:0 0 6px}
+.sq-day{color:var(--soft);font-weight:700;margin:8px 0 0}
+.sq-srcs{color:var(--quiet);font-size:14px;margin:20px 0 0;overflow-wrap:anywhere}
+.sq-word,.sq-vocab li,.sq-opts button span,.sq-fb p,.sq-res li>span:first-child{overflow-wrap:anywhere}
 .sq-play{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:start}
 @media(max-width:860px){.sq-play{grid-template-columns:minmax(0,1fr)}.sq-play .sq-stage{min-height:260px;padding-top:12px}.sq-play .sq-sage{width:min(170px,48%)}}
 .sq-panel{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,28px)}
@@ -114,7 +119,7 @@
    <div>
     <p style="margin:0 0 10px;color:var(--yel);font-weight:800">Big Words+ members only</p>
     <h1 id="sqH">Side Quests with Sage the Wizard</h1>
-    <p class="sq-lead">39 subject quests, 5 big words each. Study the words, answer the trivia, and Sage casts a spell for every right answer. Members get a new quest at random every month until they've collected them all.</p>
+    <p class="sq-lead">39 subject quests, 5 new big words every day. Study the words, answer the trivia, and Sage casts a spell for every right answer. Members get a new quest at random every month until they've collected them all.</p>
     <div id="sqStatus"></div>
    </div>
    <div class="sq-stage" id="sqHubStage"></div>
@@ -125,11 +130,12 @@
 
 <section class="view" id="v-sq" aria-live="polite">
  <div class="wrap">
-  <div class="sq-qhead"><div><p class="sq-kick" id="sqKick"></p><h1 id="sqTitle"></h1></div><a href="#side-quests" style="font-weight:700">Back to Side Quests</a></div>
+  <div class="sq-qhead"><div><p class="sq-kick" id="sqKick"></p><h1 id="sqTitle"></h1><p class="sq-day" id="sqDay"></p></div><a href="#side-quests" style="font-weight:700">Back to Side Quests</a></div>
   <div class="sq-play">
    <div class="sq-stage" id="sqStage"></div>
    <div class="sq-panel" id="sqPanel"></div>
   </div>
+  <p class="sq-srcs" id="sqSrc"></p>
  </div>
 </section>
 <!--/HTML-->
@@ -194,7 +200,9 @@ function fumble(el,f){
 }
 
 // ---- spell progress (shared with the Side Quests page) ----
-let P=get('bwq-side-quests');if(!P||typeof P.best!=='object'||typeof P.spells!=='object')P={best:{},spells:{}};
+// best score per quest and set ("id:set"), spells learned ("id:word"), day each quest was last finished
+let P=get('bwq-side-quests');if(!P||!P.best||!P.spells)P={best:{},spells:{}};
+if(!P.done)P.done={};
 const saveP=()=>put('bwq-side-quests',P);
 
 // ---- hub ----
@@ -212,8 +220,8 @@ function hub(){
 function card(q){
  const o=M.member&&M.owned.find(x=>x.id===q.id);
  if(!o)return `<div class="sq-card locked" style="--c:${q.c}"><span class="sq-badge">${LOCK}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><span class="sq-lock">${LOCK} ${M.member?'Arrives in a future month':'Big Words+ only'}</span></div>`;
- const got=q.w.filter((_,i)=>P.spells[q.id+':'+i]).length;
- return `<a class="sq-card" href="#sq-${q.id}" style="--c:${q.c}"><span class="sq-badge">Month<br>${o.month}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><div class="sq-pips" aria-label="${got} of 5 spells learned">${q.w.map((_,i)=>`<i class="${P.spells[q.id+':'+i]?'on':''}"></i>`).join('')}</div></a>`;
+ const now=new Date(),got=Object.keys(P.spells).filter(k=>k.startsWith(q.id+':')).length,five=DW.today(q,DW.setNo(q,now));
+ return `<a class="sq-card" href="#sq-${q.id}" style="--c:${q.c}"><span class="sq-badge">Month<br>${o.month}</span><h3>${esc(q.name)}</h3><p>${esc(q.blurb)}</p><div class="sq-pips" role="img" aria-label="${five.filter(x=>P.spells[q.id+':'+x.i]).length} of today\u2019s 5 spells learned">${five.map(x=>`<i class="${P.spells[q.id+':'+x.i]?'on':''}"></i>`).join('')}</div><span class="sq-learned">${got}/100 words learned</span>${P.done[q.id]===DW.day(now)?'<span class="tick">\u2713 Done today</span>':''}</a>`;
 }
 
 // ---- Big Words+ page ----
@@ -242,31 +250,38 @@ function plus(){
 }
 
 // ---- quest play ----
-let st={qid:null,phase:'study',i:0,order:[],picks:[],score:0};
+// day and set are fixed when the quest opens
+let st={qid:null,day:0,set:0,phase:'study',i:0,order:[],picks:[],score:0};
+const items=q=>DW.today(q,st.set);
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const say=t=>{$('sqStage').querySelector('.sq-bubble').textContent=t};
 function quest(id){
  const q=byId[id];if(!q)return;
- if(st.qid!==id)st={qid:id,phase:'study',i:0,order:q.w.map(()=>shuffle([0,1,2,3])),picks:[],score:0};
+ const now=new Date(),day=DW.day(now);
+ // a quest kept open finishes its own set; opening it on a new day brings the new one
+ if(st.qid!==id||st.day!==day)st={qid:id,day,set:DW.setNo(q,now),phase:'study',i:0,order:[0,1,2,3,4].map(()=>shuffle([0,1,2,3])),picks:[],score:0};
  $('v-sq').style.setProperty('--qc',q.c);
  $('sqKick').textContent=q.grp+' side quest';$('sqTitle').textContent=q.name;
+ $('sqDay').textContent=`Today's 5 words \u00b7 Day ${st.set+1} of ${q.w.length/5}`;
+ $('sqSrc').innerHTML='Sources: '+q.src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>`).join(' \u00b7 ');
  stage($('sqStage'),'');draw();
  if(st.phase==='study')$('sqStage').querySelector('.sq-sage').classList.add('suitup');
 }
 let popI=-1;
 function draw(){
- const q=byId[st.qid],P2=$('sqPanel');
+ const q=byId[st.qid],P2=$('sqPanel'),five=items(q);
  MG.penta($('sqStage'),st.picks,popI);popI=-1;
  if(st.phase==='study'){
   say(`*Swish!* Sage swirls on a wizard robe. "Study these ${q.name.toLowerCase()} words. Each one you get right becomes a spell!"`);
-  P2.innerHTML=`<h2>Study the spellbook</h2><p class="sq-def">Read all five words and their meanings. The trivia comes next.</p><ul class="sq-vocab">${q.w.map(w=>`<li><b>${esc(w[0])}</b><span>${esc(w[1])}</span></li>`).join('')}</ul><button class="btn-main" id="sqBegin" style="width:100%">Begin the trivia</button>`;
+  P2.innerHTML=`<h2>Study the spellbook</h2><p class="sq-def">Read all five words and their meanings. The trivia comes next.</p><ul class="sq-vocab">${five.map(x=>`<li><b>${esc(x.word)}</b><span>${esc(x.meaning)}</span></li>`).join('')}</ul><button class="btn-main" id="sqBegin" style="width:100%">Begin the trivia</button>`;
   $('sqBegin').onclick=()=>{st.phase='play';st.i=0;st.picks=[];st.score=0;draw();P2.scrollIntoView({block:'nearest'})};
  }else if(st.phase==='play'){
-  const w=q.w[st.i],picked=st.picks[st.i];
+  const it=five[st.i],picked=st.picks[st.i];
+  const trivia=q.w[it.i].length>2; // a meaning question must not show the meaning
   if(picked===undefined)say(`Question ${st.i+1} of 5. Choose wisely, and I\u2019ll cast a spell!`);
-  P2.innerHTML=`<div class="meta"><span>Question ${st.i+1} of 5</span><div class="dots">${q.w.map((_,i)=>`<i class="${i<st.picks.length?(st.picks[i]===0?'ok':'no'):(i===st.i?'now':'')}"></i>`).join('')}</div></div>
-  <span class="sq-word">${esc(w[0])}</span><p class="sq-def">${esc(w[1])}</p><p class="sq-ques">${esc(w[2])}</p>
-  <div class="sq-opts">${st.order[st.i].map((o,k)=>`<button data-o="${o}"${picked!==undefined?' disabled':''} class="${picked!==undefined?(o===0?'right':(o===picked?'wrong':'')):''}"><em>${'ABCD'[k]}</em><span>${w[3+o]}</span></button>`).join('')}</div>
+  P2.innerHTML=`<div class="meta"><span>Question ${st.i+1} of 5</span><div class="dots">${five.map((_,i)=>`<i class="${i<st.picks.length?(st.picks[i]===0?'ok':'no'):(i===st.i?'now':'')}"></i>`).join('')}</div></div>
+  <span class="sq-word">${esc(it.word)}</span>${trivia?`<p class="sq-def">${esc(it.meaning)}</p>`:''}<p class="sq-ques">${esc(it.question)}</p>
+  <div class="sq-opts">${st.order[st.i].map((o,k)=>`<button data-o="${o}"${picked!==undefined?' disabled':''} class="${picked!==undefined?(o===0?'right':(o===picked?'wrong':'')):''}"><em>${'ABCD'[k]}</em><span>${esc(it.answers[o])}</span></button>`).join('')}</div>
   <div id="sqFb"></div>`;
   P2.querySelectorAll('.sq-opts button').forEach(b=>b.onclick=()=>answer(+b.dataset.o));
   if(picked!==undefined)feedback(picked,false);
@@ -274,7 +289,7 @@ function draw(){
   const s=st.score,mine=M.owned.map(o=>o.id),nx=mine[(mine.indexOf(q.id)+1)%mine.length];
   say(s===5?'A perfect quest! My spellbook is overflowing!':s>=3?'Well done! A few fizzles, but mostly magic.':'Hmm, my wand needs practice. Shall we try again?');
   P2.innerHTML=`<h2>Quest complete</h2><p class="sq-big">${s}/5</p><p class="sq-def">${s} spell${s===1?'':'s'} cast, ${5-s} fumble${5-s===1?'':'s'}.</p>
-  <ul class="sq-res">${q.w.map((w,i)=>`<li><span><b>${esc(w[0])}</b><br><span class="sample">${st.picks[i]===0?esc(w[7]):'Answer: '+w[3]}</span></span><span class="sq-pill ${st.picks[i]===0?'ok':'no'}">${st.picks[i]===0?'Spell cast':'Fumbled'}</span></li>`).join('')}</ul>
+  <ul class="sq-res">${five.map((x,i)=>`<li><span><b>${esc(x.word)}</b><br><span class="sample">${st.picks[i]===0?esc(x.spell):'Answer: '+esc(x.answers[0])}</span></span><span class="sq-pill ${st.picks[i]===0?'ok':'no'}">${st.picks[i]===0?'Spell cast':'Fumbled'}</span></li>`).join('')}</ul>
   <div class="sq-row"><button class="btn-main" id="sqAgain">Try this quest again</button>${nx&&nx!==q.id?`<a href="#sq-${nx}">Next quest: ${esc(byId[nx].name)}</a>`:'<a href="#side-quests">All my quests</a>'}</div>`;
   $('sqAgain').onclick=()=>{st.qid=null;quest(q.id)};
   if(s>=3)setTimeout(()=>cast($('sqStage'),s===5?'Grand Finale!':'Well Cast!',q.c),200);
@@ -282,17 +297,17 @@ function draw(){
 }
 function answer(o){
  const q=byId[st.qid];if(st.picks[st.i]!==undefined)return;
- st.picks[st.i]=o;if(o===0){st.score++;P.spells[q.id+':'+st.i]=1;saveP()}
+ st.picks[st.i]=o;if(o===0){st.score++;P.spells[q.id+':'+items(q)[st.i].i]=1;saveP()}
  popI=st.i;draw();feedback(o,true);
  if(o===0&&st.score===5)setTimeout(()=>MG.shoot($('sqStage')),700);
  if(innerWidth<860)$('sqStage').scrollIntoView({block:'center',behavior:'smooth'});
 }
 function feedback(o,live){
- const q=byId[st.qid],w=q.w[st.i],el=$('sqStage'),last=st.i===4;let h;
- if(o===0){const line=LINES[st.i%5];h=`<h3 class="ok">${line} Sage casts \u201C${esc(w[7])}\u201D</h3><p>${esc(w[0])}: ${esc(w[1])}</p>`;if(live){say(`\u201C${w[7]}\u201D \u2014 ${line}`);cast(el,w[7],q.c)}}
- else{const f=FUMBLES[(st.i+st.picks.filter(p=>p!==0).length)%5];h=`<h3 class="no">${f[1]} Sage fumbled the spell.</h3><p>${f[2]} The answer was <b>${w[3]}</b>.</p>`;if(live){say(`${f[1]} ${f[2]}`);fumble(el,f)}}
+ const q=byId[st.qid],it=items(q)[st.i],el=$('sqStage'),last=st.i===4;let h;
+ if(o===0){const line=LINES[st.i%5];h=`<h3 class="ok">${line} Sage casts \u201C${esc(it.spell)}\u201D</h3><p>${esc(it.word)}: ${esc(it.meaning)}</p>`;if(live){say(`\u201C${it.spell}\u201D \u2014 ${line}`);cast(el,it.spell,q.c)}}
+ else{const f=FUMBLES[(st.i+st.picks.filter(p=>p!==0).length)%5];h=`<h3 class="no">${f[1]} Sage fumbled the spell.</h3><p>${f[2]} The answer was <b>${esc(it.answers[0].replace(/\.$/,''))}</b>.</p>`;if(live){say(`${f[1]} ${f[2]}`);fumble(el,f)}}
  const fb=$('sqFb');fb.className='sq-fb';fb.innerHTML=h+`<div class="sq-row"><button class="btn-main" id="sqNext">${last?'See my results':'Next question'}</button></div>`;
- $('sqNext').onclick=()=>{if(last){st.phase='done';if(st.score>(P.best[q.id]||0)){P.best[q.id]=st.score;saveP()}}else st.i++;draw();$('sqPanel').scrollIntoView({block:'nearest'})};
+ $('sqNext').onclick=()=>{if(last){st.phase='done';const k=q.id+':'+st.set;P.best[k]=Math.max(st.score,P.best[k]||0);P.done[q.id]=st.day;saveP()}else st.i++;draw();$('sqPanel').scrollIntoView({block:'nearest'})};
  if(live)$('sqNext').focus({preventScroll:true});
 }
 window.SQ={hub,quest,plus,owns:id=>{M=loadM();sync();return owns(id)}};

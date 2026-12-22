@@ -65,6 +65,12 @@ async function daily(b) {
   const stored = p => p.evaluate(() => JSON.parse(localStorage.getItem('bwq-side-quests')));
   const wide = p => p.evaluate(() => document.documentElement.scrollWidth);
   const card = (p, id) => p.locator('#groups a[href="#q-' + id + '"]');
+  // The badge text stays inside its own box and clear of the card edge.
+  const badgeFits = c => c.evaluate(c => {
+    const ini = c.querySelector('.ini'), r = document.createRange(); r.selectNodeContents(ini);
+    const t = r.getBoundingClientRect();
+    return t.right <= c.getBoundingClientRect().right - 2 && t.width <= ini.getBoundingClientRect().width;
+  });
   // Plays the open quest, always picking answer o; calls each(n) while question n is on screen.
   const playAll = async (p, items, o, each) => {
     await p.click('#begin');
@@ -109,6 +115,24 @@ async function daily(b) {
   ok((await stored(p)).best['astronomy:2'] === 5, 'daily: per-set best survives a reload');
   await p.context().close();
 
+  // leaving a quest mid-trivia: same day resumes it, a later day brings the new set
+  p = await open('#q-astronomy', '2026-12-23T23:59:00');
+  await p.click('#begin'); await p.click('.opts button[data-o="0"]');
+  await go(p, 'map'); await go(p, 'q-astronomy');
+  ok(await p.locator('#nxt').count() === 1 && (await head(p)).includes('Day 3 of 20'), 'daily: leaving and returning the same day resumes the quest');
+  await go(p, 'map'); await p.clock.setFixedTime(at('2026-12-24T00:01:00')); await go(p, 'q-astronomy');
+  ok((await head(p)).includes('Day 4 of 20') && same(await studied(p), DW.today(astro, 3).map(x => x.word)), 'daily: returning after midnight gives the new day\'s set');
+  await p.context().close();
+
+  // 100 of 100: the badge still fits its card
+  const full = {best: {}, spells: Object.fromEntries(astro.w.map((_, i) => ['astronomy:' + i, 1]))};
+  for (const width of [1200, 390]) {
+    p = await open('#map', '2026-12-21T12:00:00', {width, save: full});
+    ok((await card(p, 'astronomy').innerText()).includes('100/100') && await badgeFits(card(p, 'astronomy')), 'daily: the 100/100 badge fits inside its card at ' + width + 'px');
+    if (shots) await card(p, 'astronomy').screenshot({path: shots + '/badge-' + width + '.png'});
+    await p.context().close();
+  }
+
   // clock before the start, 5-word quest, legacy save
   p = await open('#map', '2026-12-01T12:00:00', {save: {best: {geology: 5}, spells: {}}});
   ok(await p.locator('#tQuests').textContent() === '0' && (await card(p, 'geology').innerText()).includes('0/100')
@@ -139,6 +163,7 @@ async function daily(b) {
   // answers are escaped wherever they are printed
   const tmp = path.join(os.tmpdir(), 'bwq-escape-' + process.pid + '.html');
   const evil = '<i id="evil">&amp;</i>';
+  try {
   fs.writeFileSync(tmp, html.replace("'" + geo.w[0][3].replace(/’/g, '\\u2019') + "'", () => "'" + evil + "'"));
   p = await open('#q-geology', '2026-12-21T12:00:00', {url: 'file://' + tmp});
   await p.click('#begin');
@@ -148,7 +173,8 @@ async function daily(b) {
   await p.click('#nxt');
   for (let n = 1; n < 5; n++) { await p.click('.opts button[data-o="1"]'); await p.click('#nxt'); }
   ok((await p.locator('.res').textContent()).includes(evil) && await p.locator('#evil').count() === 0, 'daily: results show the answer as text');
-  await p.context().close(); fs.unlinkSync(tmp);
+  await p.context().close();
+  } finally { fs.rmSync(tmp, {force: true}); }
 
   // phone: the longest choices wrap, nothing scrolls sideways
   const size = set => DW.today(astro, set).reduce((n, x) => n + x.answers.join('').length, 0);
@@ -167,7 +193,7 @@ async function daily(b) {
     if (shots) await p.screenshot({path: shots + '/daily-phone-' + view + '.png'});
   }
   await go(p, 'map');
-  ok(await card(p, 'astronomy').evaluate(c => { const r = document.createRange(); r.selectNodeContents(c.querySelector('.ini')); return r.getBoundingClientRect().right <= c.getBoundingClientRect().right - 2; }), 'daily: the /100 badge fits inside its card');
+  ok(await badgeFits(card(p, 'astronomy')), 'daily: the /100 badge fits inside its card');
   await go(p, 'q-astronomy'); await p.click('#again'); await p.click('#begin');
   for (let n = 0; n < 2; n++) { await p.click('.opts button[data-o="0"]'); await p.click('#nxt'); }
   await p.click('.opts button[data-o="1"]');
